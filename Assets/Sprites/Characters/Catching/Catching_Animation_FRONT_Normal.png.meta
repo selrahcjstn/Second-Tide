@@ -1,46 +1,61 @@
 fileFormatVersion: 2
-guid: 8a5bae4732baf7b469b0ae0cfac4fab3
+guid: 0f1e43bd50256eb4a8b59168a3517a55
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7996635009805542231
-    second: MC_Back_Dropping_Rod_0
+      213: -941608370111200765
+    second: Catching_Animation_FRONT_Normal_0
   - first:
-      213: -2370952926009226686
-    second: MC_Back_Dropping_Rod_1
+      213: -6415631996289736014
+    second: Catching_Animation_FRONT_Normal_1
   - first:
-      213: -2932308846316887055
-    second: MC_Back_Dropping_Rod_2
+      213: 7184459261589723461
+    second: Catching_Animation_FRONT_Normal_2
   - first:
-      213: 296553717432338271
-    second: MC_Back_Dropping_Rod_3
+      213: 274632112112033954
+    second: Catching_Animation_FRONT_Normal_3
   - first:
-      213: 7494102182121618460
-    second: MC_Back_Dropping_Rod_4
+      213: 4606441545842864523
+    second: Catching_Animation_FRONT_Normal_4
   - first:
-      213: -4085764960222904494
-    second: MC_Back_Dropping_Rod_5
+      213: 8173166153454756539
+    second: Catching_Animation_FRONT_Normal_5
   - first:
-      213: -1664681472867086967
-    second: MC_Back_Dropping_Rod_6
+      213: -604820582492613977
+    second: Catching_Animation_FRONT_Normal_6
   - first:
-      213: 3983537432628371309
-    second: MC_Back_Dropping_Rod_7
+      213: 153785234436686026
+    second: Catching_Animation_FRONT_Normal_7
   - first:
-      213: -3321927517757427471
-    second: MC_Back_Dropping_Rod_8
+      213: -5675878592287219340
+    second: Catching_Animation_FRONT_Normal_8
   - first:
-      213: 6264260475072228381
-    second: MC_Back_Dropping_Rod_9
+      213: -5081436102943265267
+    second: Catching_Animation_FRONT_Normal_9
   - first:
-      213: -3116006851789343557
-    second: MC_Back_Dropping_Rod_10
+      213: 2933444346595784538
+    second: Catching_Animation_FRONT_Normal_10
   - first:
-      213: 5302851461093970160
-    second: MC_Back_Dropping_Rod_11
+      213: 5164266961747065427
+    second: Catching_Animation_FRONT_Normal_11
   - first:
-      213: -3105750214419703465
-    second: MC_Back_Dropping_Rod_12
+      213: 8718147905312790740
+    second: Catching_Animation_FRONT_Normal_12
+  - first:
+      213: 919808255004669932
+    second: Catching_Animation_FRONT_Normal_13
+  - first:
+      213: 4394268575592528861
+    second: Catching_Animation_FRONT_Normal_14
+  - first:
+      213: 5043800052415422477
+    second: Catching_Animation_FRONT_Normal_15
+  - first:
+      213: 5221002642777320049
+    second: Catching_Animation_FRONT_Normal_16
+  - first:
+      213: 5181675898981628165
+    second: Catching_Animation_FRONT_Normal_17
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -133,7 +148,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: WebGL
+    buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -149,7 +164,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_0
+      name: Catching_Animation_FRONT_Normal_0
       rect:
         serializedVersion: 2
         x: 0
@@ -157,21 +172,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.43943816, y: 0.3811276}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9ac961a93de360190800000000000000
-      internalID: -7996635009805542231
+      spriteID: 302ccfd1d2cbee2f0800000000000000
+      internalID: -941608370111200765
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_1
+      name: Catching_Animation_FRONT_Normal_1
       rect:
         serializedVersion: 2
         x: 128
@@ -179,21 +194,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.44079614, y: 0.38614655}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 24a0c0a20eea81fd0800000000000000
-      internalID: -2370952926009226686
+      spriteID: 2b2258bd0b817f6a0800000000000000
+      internalID: -6415631996289736014
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_2
+      name: Catching_Animation_FRONT_Normal_2
       rect:
         serializedVersion: 2
         x: 256
@@ -201,21 +216,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.4407961, y: 0.38766456}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1f3eb8be3a85e47d0800000000000000
-      internalID: -2932308846316887055
+      spriteID: 549125e22a354b360800000000000000
+      internalID: 7184459261589723461
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_3
+      name: Catching_Animation_FRONT_Normal_3
       rect:
         serializedVersion: 2
         x: 384
@@ -223,21 +238,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.44079638, y: 0.38766456}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f574068e8029d1400800000000000000
-      internalID: 296553717432338271
+      spriteID: 2a06a5e6370bfc300800000000000000
+      internalID: 274632112112033954
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_4
+      name: Catching_Animation_FRONT_Normal_4
       rect:
         serializedVersion: 2
         x: 0
@@ -245,21 +260,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.43776003, y: 0.3937366}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c1cb6dbaa36600860800000000000000
-      internalID: 7494102182121618460
+      spriteID: b81b0921e2e5def30800000000000000
+      internalID: 4606441545842864523
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_5
+      name: Catching_Animation_FRONT_Normal_5
       rect:
         serializedVersion: 2
         x: 128
@@ -267,21 +282,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.4377601, y: 0.39677286}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 25ffc2e7a627c47c0800000000000000
-      internalID: -4085764960222904494
+      spriteID: bb2aae2305bec6170800000000000000
+      internalID: 8173166153454756539
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_6
+      name: Catching_Animation_FRONT_Normal_6
       rect:
         serializedVersion: 2
         x: 256
@@ -289,21 +304,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.4377601, y: 0.39677262}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 98d4591350dd5e8e0800000000000000
-      internalID: -1664681472867086967
+      spriteID: 7a2deab72ee3b97f0800000000000000
+      internalID: -604820582492613977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_7
+      name: Catching_Animation_FRONT_Normal_7
       rect:
         serializedVersion: 2
         x: 384
@@ -311,21 +326,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.43927813, y: 0.3952546}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d6f1945703e584730800000000000000
-      internalID: 3983537432628371309
+      spriteID: ac08c4e1bda522200800000000000000
+      internalID: 153785234436686026
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_8
+      name: Catching_Animation_FRONT_Normal_8
       rect:
         serializedVersion: 2
         x: 0
@@ -333,21 +348,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.43927807, y: 0.3937366}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1f0397ed58426e1d0800000000000000
-      internalID: -3321927517757427471
+      spriteID: 471e97e0e7a3b31b0800000000000000
+      internalID: -5675878592287219340
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_9
+      name: Catching_Animation_FRONT_Normal_9
       rect:
         serializedVersion: 2
         x: 128
@@ -355,21 +370,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.4377601, y: 0.3937366}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d1c233d66bf1fe650800000000000000
-      internalID: 6264260475072228381
+      spriteID: d0ea83779cc1b79b0800000000000000
+      internalID: -5081436102943265267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_10
+      name: Catching_Animation_FRONT_Normal_10
       rect:
         serializedVersion: 2
         x: 256
@@ -377,21 +392,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.43927813, y: 0.3952546}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bb4b9611748b1c4d0800000000000000
-      internalID: -3116006851789343557
+      spriteID: a5738375710b5b820800000000000000
+      internalID: 2933444346595784538
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_11
+      name: Catching_Animation_FRONT_Normal_11
       rect:
         serializedVersion: 2
         x: 384
@@ -399,21 +414,21 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.43927813, y: 0.3952546}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0f0da23ee43879940800000000000000
-      internalID: 5302851461093970160
+      spriteID: 35a3834b0792ba740800000000000000
+      internalID: 5164266961747065427
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Back_Dropping_Rod_12
+      name: Catching_Animation_FRONT_Normal_12
       rect:
         serializedVersion: 2
         x: 0
@@ -421,15 +436,59 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 9
-      pivot: {x: 0.43927807, y: 0.3922185}
+      pivot: {x: 0.4363751, y: 0.3973734}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7599b6c82a826e4d0800000000000000
-      internalID: -3105750214419703465
+      spriteID: 4d81c7344551df870800000000000000
+      internalID: 8718147905312790740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Catching_Animation_FRONT_Normal_13
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4363751, y: 0.3973734}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7760d0cb0d3cc00800000000000000
+      internalID: 919808255004669932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Catching_Animation_FRONT_Normal_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4363751, y: 0.3973734}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddbbad7dcf39bfc30800000000000000
+      internalID: 4394268575592528861
       vertices: []
       indices: 
       edges: []
@@ -438,7 +497,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1f51c13a202a4044c98199bfc6b7305d
+    spriteID: fe366f0ffb10d764a8a9567fd4466ff6
     internalID: 0
     vertices: []
     indices: 
@@ -448,21 +507,23 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":4.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":4.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.43637511134147646,"y":0.39737340807914736},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      MC_Back_Dropping_Rod_0: -7996635009805542231
-      MC_Back_Dropping_Rod_1: -2370952926009226686
-      MC_Back_Dropping_Rod_10: -3116006851789343557
-      MC_Back_Dropping_Rod_11: 5302851461093970160
-      MC_Back_Dropping_Rod_12: -3105750214419703465
-      MC_Back_Dropping_Rod_2: -2932308846316887055
-      MC_Back_Dropping_Rod_3: 296553717432338271
-      MC_Back_Dropping_Rod_4: 7494102182121618460
-      MC_Back_Dropping_Rod_5: -4085764960222904494
-      MC_Back_Dropping_Rod_6: -1664681472867086967
-      MC_Back_Dropping_Rod_7: 3983537432628371309
-      MC_Back_Dropping_Rod_8: -3321927517757427471
-      MC_Back_Dropping_Rod_9: 6264260475072228381
+      Catching_Animation_FRONT_Normal_0: -941608370111200765
+      Catching_Animation_FRONT_Normal_1: -6415631996289736014
+      Catching_Animation_FRONT_Normal_10: 2933444346595784538
+      Catching_Animation_FRONT_Normal_11: 5164266961747065427
+      Catching_Animation_FRONT_Normal_12: 8718147905312790740
+      Catching_Animation_FRONT_Normal_13: 919808255004669932
+      Catching_Animation_FRONT_Normal_14: 4394268575592528861
+      Catching_Animation_FRONT_Normal_2: 7184459261589723461
+      Catching_Animation_FRONT_Normal_3: 274632112112033954
+      Catching_Animation_FRONT_Normal_4: 4606441545842864523
+      Catching_Animation_FRONT_Normal_5: 8173166153454756539
+      Catching_Animation_FRONT_Normal_6: -604820582492613977
+      Catching_Animation_FRONT_Normal_7: 153785234436686026
+      Catching_Animation_FRONT_Normal_8: -5675878592287219340
+      Catching_Animation_FRONT_Normal_9: -5081436102943265267
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

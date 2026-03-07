@@ -1,64 +1,76 @@
 fileFormatVersion: 2
-guid: 9675a19b951b835499d6ce46c52fdfb2
+guid: 21c2929709760cb4da352a0083b7e0d8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1999031831158527982
-    second: MC_Front_Dropping_Rod 1_0
+      213: -8125461138422015387
+    second: MC_Right_Dropping_Rod_0
   - first:
-      213: -2398832239853311291
-    second: MC_Front_Dropping_Rod 1_1
+      213: -5795954894817380154
+    second: MC_Right_Dropping_Rod_1
   - first:
-      213: 1881328625397688773
-    second: MC_Front_Dropping_Rod 1_2
+      213: 1261277995416754916
+    second: MC_Right_Dropping_Rod_2
   - first:
-      213: -2084652962806856459
-    second: MC_Front_Dropping_Rod 1_3
+      213: 739023039600102272
+    second: MC_Right_Dropping_Rod_3
   - first:
-      213: -4004841404002857994
-    second: MC_Front_Dropping_Rod 1_4
+      213: 6841158097185510061
+    second: MC_Right_Dropping_Rod_4
   - first:
-      213: -9137774237272316171
-    second: MC_Front_Dropping_Rod 1_5
+      213: 6317984042548925184
+    second: MC_Right_Dropping_Rod_5
   - first:
-      213: 4420747781830050310
-    second: MC_Front_Dropping_Rod 1_6
+      213: -1710215464012551021
+    second: MC_Right_Dropping_Rod_6
   - first:
-      213: 3667418901717141552
-    second: MC_Front_Dropping_Rod 1_7
+      213: 2816258030319122377
+    second: MC_Right_Dropping_Rod_7
   - first:
-      213: 2546964437051739826
-    second: MC_Front_Dropping_Rod 1_8
+      213: -1475586761639593055
+    second: MC_Right_Dropping_Rod_8
   - first:
-      213: -7358707887460134580
-    second: MC_Front_Dropping_Rod 1_9
+      213: 332701089771325281
+    second: MC_Right_Dropping_Rod_9
   - first:
-      213: 6248581936228005026
-    second: MC_Front_Dropping_Rod 1_10
+      213: 1165067277760619203
+    second: MC_Right_Dropping_Rod_10
   - first:
-      213: 6494897339250848636
-    second: MC_Front_Dropping_Rod 1_11
+      213: 6964776855757429512
+    second: MC_Right_Dropping_Rod_11
   - first:
-      213: 3910220429495004803
-    second: MC_Front_Dropping_Rod 1_12
+      213: 2950932266894166440
+    second: MC_Right_Dropping_Rod_12
   - first:
-      213: -1414318942916326813
-    second: MC_Front_Dropping_Rod 1_13
+      213: 3307734903963576748
+    second: MC_Right_Dropping_Rod_13
   - first:
-      213: 9209949456449042493
-    second: MC_Front_Dropping_Rod 1_14
+      213: -7849338516044042949
+    second: MC_Right_Dropping_Rod_14
   - first:
-      213: 8799584200369492305
-    second: MC_Front_Dropping_Rod 1_15
+      213: 1902762074881002044
+    second: MC_Right_Dropping_Rod_15
   - first:
-      213: -4421941876235397294
-    second: MC_Front_Dropping_Rod 1_16
+      213: 3372443808466732941
+    second: MC_Right_Dropping_Rod_16
   - first:
-      213: 3668187076514492584
-    second: MC_Front_Dropping_Rod 1_17
+      213: -6448012334103868178
+    second: MC_Right_Dropping_Rod_17
   - first:
-      213: -2576360043370435879
-    second: MC_Front_Dropping_Rod 1_18
+      213: -8721649677441655403
+    second: MC_Right_Dropping_Rod_18
+  - first:
+      213: -5952502132243130411
+    second: MC_Right_Dropping_Rod_19
+  - first:
+      213: -6396501909530963216
+    second: MC_Right_Dropping_Rod_20
+  - first:
+      213: -2971258480309450485
+    second: MC_Right_Dropping_Rod_21
+  - first:
+      213: 2971511125579342136
+    second: MC_Right_Dropping_Rod_22
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -163,357 +175,370 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_0
+      name: MC_Right_Dropping_Rod_0
       rect:
         serializedVersion: 2
         x: 0
         y: 384
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.30177906, y: 0.64294744}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ee717eeebdcfdbb10800000000000000
-      internalID: 1999031831158527982
+      spriteID: 56a5d1825209c3f80800000000000000
+      internalID: -8125461138422015387
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_1
+      name: MC_Right_Dropping_Rod_1
       rect:
         serializedVersion: 2
         x: 128
         y: 384
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.30177903, y: 0.64485335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5cae9c399c2a5bed0800000000000000
-      internalID: -2398832239853311291
+      spriteID: 6c839304bb1a09fa0800000000000000
+      internalID: -5795954894817380154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_2
+      name: MC_Right_Dropping_Rod_2
       rect:
         serializedVersion: 2
         x: 256
         y: 384
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.29987288, y: 0.64294744}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5c96a96ca62db1a10800000000000000
-      internalID: 1881328625397688773
+      spriteID: 4ea15df77a5f08110800000000000000
+      internalID: 1261277995416754916
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_3
+      name: MC_Right_Dropping_Rod_3
       rect:
         serializedVersion: 2
         x: 384
         y: 384
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.3074968, y: 0.6410415}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5f48eefdc23d113e0800000000000000
-      internalID: -2084652962806856459
+      spriteID: 08b813cf989814a00800000000000000
+      internalID: 739023039600102272
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_4
+      name: MC_Right_Dropping_Rod_4
       rect:
         serializedVersion: 2
         x: 0
         y: 256
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.303685, y: 0.6429477}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6fb02ac26f1fb68c0800000000000000
-      internalID: -4004841404002857994
+      spriteID: da2970b1b0da0fe50800000000000000
+      internalID: 6841158097185510061
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_5
+      name: MC_Right_Dropping_Rod_5
       rect:
         serializedVersion: 2
         x: 128
         y: 256
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.30368495, y: 0.6524775}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5f6eaa5ceba103180800000000000000
-      internalID: -9137774237272316171
+      spriteID: 00317b8330dfda750800000000000000
+      internalID: 6317984042548925184
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_6
+      name: MC_Right_Dropping_Rod_6
       rect:
         serializedVersion: 2
         x: 256
         y: 256
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.3074968, y: 0.6677251}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 60283997fa6a95d30800000000000000
-      internalID: 4420747781830050310
+      spriteID: 39ce62ab8181448e0800000000000000
+      internalID: -1710215464012551021
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_7
+      name: MC_Right_Dropping_Rod_7
       rect:
         serializedVersion: 2
         x: 384
         y: 256
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.30559087, y: 0.66963124}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 038476f6f0a45e230800000000000000
-      internalID: 3667418901717141552
+      spriteID: 9c73305e1cb551720800000000000000
+      internalID: 2816258030319122377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_8
+      name: MC_Right_Dropping_Rod_8
       rect:
         serializedVersion: 2
         x: 0
         y: 128
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.303685, y: 0.6467596}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2be850e39a2a85320800000000000000
-      internalID: 2546964437051739826
+      spriteID: 1abf33588a9a58be0800000000000000
+      internalID: -1475586761639593055
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_9
+      name: MC_Right_Dropping_Rod_9
       rect:
         serializedVersion: 2
         x: 128
         y: 128
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.31321478, y: 0.6448536}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c41d21a1a2e90e990800000000000000
-      internalID: -7358707887460134580
+      spriteID: 1678430e0edfd9400800000000000000
+      internalID: 332701089771325281
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_10
+      name: MC_Right_Dropping_Rod_10
       rect:
         serializedVersion: 2
         x: 256
         y: 128
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.31321454, y: 0.64104164}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2a4fac22a2c67b650800000000000000
-      internalID: 6248581936228005026
+      spriteID: 3c26a5e24862b2010800000000000000
+      internalID: 1165067277760619203
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_11
+      name: MC_Right_Dropping_Rod_11
       rect:
         serializedVersion: 2
         x: 384
         y: 128
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.31318402, y: 0.6334164}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c733da6f7b2822a50800000000000000
-      internalID: 6494897339250848636
+      spriteID: 80b984b36abd7a060800000000000000
+      internalID: 6964776855757429512
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_12
+      name: MC_Right_Dropping_Rod_12
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.31349638, y: 0.63347954}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 38e668d63c4e34630800000000000000
-      internalID: 3910220429495004803
+      spriteID: 8a907741341d3f820800000000000000
+      internalID: 2950932266894166440
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_13
+      name: MC_Right_Dropping_Rod_13
       rect:
         serializedVersion: 2
         x: 128
         y: 0
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.31337106, y: 0.63328046}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 36acd503a645f5ce0800000000000000
-      internalID: -1414318942916326813
+      spriteID: ca9e8e9be5f67ed20800000000000000
+      internalID: 3307734903963576748
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_14
+      name: MC_Right_Dropping_Rod_14
       rect:
         serializedVersion: 2
         x: 256
         y: 0
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.31391716, y: 0.634014}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d3872f6fb3050df70800000000000000
-      internalID: 9209949456449042493
+      spriteID: b3d276d053c811390800000000000000
+      internalID: -7849338516044042949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC_Front_Dropping_Rod 1_15
+      name: MC_Right_Dropping_Rod_15
       rect:
         serializedVersion: 2
         x: 384
         y: 0
         width: 128
         height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.31351256, y: 0.6338118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 151d92245376e1a70800000000000000
-      internalID: 8799584200369492305
+      spriteID: c3a0e5d9608f76a10800000000000000
+      internalID: 1902762074881002044
       vertices: []
       indices: 
       edges: []
@@ -522,7 +547,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: c135af62cfb1f544ba74b5eb129c9434
+    spriteID: 3e4ec50e8d2358546a179ec0da13c36f
     internalID: 0
     vertices: []
     indices: 
@@ -534,22 +559,22 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":4.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      MC_Front_Dropping_Rod 1_0: 1999031831158527982
-      MC_Front_Dropping_Rod 1_1: -2398832239853311291
-      MC_Front_Dropping_Rod 1_10: 6248581936228005026
-      MC_Front_Dropping_Rod 1_11: 6494897339250848636
-      MC_Front_Dropping_Rod 1_12: 3910220429495004803
-      MC_Front_Dropping_Rod 1_13: -1414318942916326813
-      MC_Front_Dropping_Rod 1_14: 9209949456449042493
-      MC_Front_Dropping_Rod 1_15: 8799584200369492305
-      MC_Front_Dropping_Rod 1_2: 1881328625397688773
-      MC_Front_Dropping_Rod 1_3: -2084652962806856459
-      MC_Front_Dropping_Rod 1_4: -4004841404002857994
-      MC_Front_Dropping_Rod 1_5: -9137774237272316171
-      MC_Front_Dropping_Rod 1_6: 4420747781830050310
-      MC_Front_Dropping_Rod 1_7: 3667418901717141552
-      MC_Front_Dropping_Rod 1_8: 2546964437051739826
-      MC_Front_Dropping_Rod 1_9: -7358707887460134580
+      MC_Right_Dropping_Rod_0: -8125461138422015387
+      MC_Right_Dropping_Rod_1: -5795954894817380154
+      MC_Right_Dropping_Rod_10: 1165067277760619203
+      MC_Right_Dropping_Rod_11: 6964776855757429512
+      MC_Right_Dropping_Rod_12: 2950932266894166440
+      MC_Right_Dropping_Rod_13: 3307734903963576748
+      MC_Right_Dropping_Rod_14: -7849338516044042949
+      MC_Right_Dropping_Rod_15: 1902762074881002044
+      MC_Right_Dropping_Rod_2: 1261277995416754916
+      MC_Right_Dropping_Rod_3: 739023039600102272
+      MC_Right_Dropping_Rod_4: 6841158097185510061
+      MC_Right_Dropping_Rod_5: 6317984042548925184
+      MC_Right_Dropping_Rod_6: -1710215464012551021
+      MC_Right_Dropping_Rod_7: 2816258030319122377
+      MC_Right_Dropping_Rod_8: -1475586761639593055
+      MC_Right_Dropping_Rod_9: 332701089771325281
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

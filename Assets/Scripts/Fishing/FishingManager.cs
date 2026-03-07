@@ -11,40 +11,64 @@ public class FishingManager : MonoBehaviour
     public float movementThreshold = 0.2f;
     public bool forceCommonOnly = true;
 
+    [Header("Visuals")]
+    public GameObject biteIndicator;
+
     public enum FishingState { Idle, Waiting, Reacting }
     public FishingState currentState = FishingState.Idle;
 
     Coroutine fishingCoroutine;
     Vector3 startingPosition;
 
+    // Tracks the mouse click perfectly every frame
+    private bool hasClickedToCatch = false;
+
     void Awake()
     {
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
+
+        if (biteIndicator != null)
+            biteIndicator.SetActive(false);
+    }
+
+    // Guarantees we never miss a fast mouse click!
+    void Update()
+    {
+        if (currentState == FishingState.Reacting)
+        {
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                hasClickedToCatch = true;
+            }
+        }
     }
 
     public void TryStartFishing()
     {
         if (currentLocation == null)
         {
-            Debug.LogError("Assign a LocationData asset to the FishingManager!");
+            Debug.LogError("No LocationData assigned!");
             return;
         }
 
         if (currentState != FishingState.Idle)
             return;
 
+        Debug.Log($"[{Time.time:F2}] Starting to fish at {currentLocation.locationName}...");
+
         startingPosition = transform.position;
         currentState = FishingState.Waiting;
 
         if (animator != null)
+        {
+            animator.ResetTrigger("Caught");
+            animator.ResetTrigger("Cancel");
             animator.SetBool("IsFishing", true);
+        }
 
         if (fishingCoroutine != null)
-        {
             StopCoroutine(fishingCoroutine);
-            fishingCoroutine = null;
-        }
 
         fishingCoroutine = StartCoroutine(SimulateFishing());
     }
@@ -54,11 +78,13 @@ public class FishingManager : MonoBehaviour
         float waitTime = Random.Range(3f, 7f);
         float elapsed = 0f;
 
+        Debug.Log($"[{Time.time:F2}] Waiting for a bite... (Wait time: {waitTime:F2}s)");
+
         while (elapsed < waitTime)
         {
             if (Vector3.Distance(transform.position, startingPosition) > movementThreshold)
             {
-                CancelFishing("You moved!");
+                CancelFishing("You moved! Fishing canceled.");
                 yield break;
             }
 
@@ -67,16 +93,21 @@ public class FishingManager : MonoBehaviour
         }
 
         currentState = FishingState.Reacting;
+        hasClickedToCatch = false; // Reset click tracker
+
+        Debug.Log($"[{Time.time:F2}] A fish is biting! Click now!");
+
+        if (biteIndicator != null)
+            biteIndicator.SetActive(true);
 
         float timer = 0f;
         while (timer < 3f)
         {
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            if (hasClickedToCatch)
             {
-                if (animator != null)
-                    animator.SetTrigger("Pull");
-
+                Debug.Log($"[{Time.time:F2}] Player reacted in {timer:F2} seconds! Catching fish...");
                 CompleteFishing();
+                fishingCoroutine = null;
                 yield break;
             }
 
@@ -84,18 +115,13 @@ public class FishingManager : MonoBehaviour
             yield return null;
         }
 
-        CancelFishing("Fish got away...");
+        CancelFishing("Too slow! The fish got away...");
     }
 
     void CompleteFishing()
     {
-        if (fishingCoroutine != null)
-        {
-            StopCoroutine(fishingCoroutine);
-            fishingCoroutine = null;
-        }
-
-        currentState = FishingState.Idle;
+        if (biteIndicator != null)
+            biteIndicator.SetActive(false);
 
         FishData.Rarity finalRarity = forceCommonOnly ? FishData.Rarity.Common : RollRarity();
 
@@ -106,8 +132,9 @@ public class FishingManager : MonoBehaviour
         FishData species = GetRandomFromList(possibleFish);
         if (species == null)
         {
-            Debug.LogError($"Fish list is empty for location '{currentLocation.locationName}' (rarity={finalRarity}).");
+            Debug.LogError($"Could not find any fish of rarity {finalRarity} in {currentLocation.locationName}!");
             EndFishingAnim();
+            currentState = FishingState.Idle;
             return;
         }
 
@@ -115,13 +142,31 @@ public class FishingManager : MonoBehaviour
         float price = species.basePrice * (float)quality * (float)finalRarity;
         Sprite look = GetSpriteByQuality(species, quality);
 
-        if (playerInventory != null)
-            playerInventory.AddFishToInventory(species, quality, price, look);
+        Debug.Log($"[{Time.time:F2}] SUCCESS: Caught a {quality} {finalRarity} {species.fishName}! Base Price: {species.basePrice} | Multiplier: {(float)quality * (float)finalRarity} | Final Value: {price}");
 
-        EndFishingAnim();
+        try
+        {
+            if (playerInventory != null)
+                playerInventory.AddFishToInventory(species, quality, price, look);
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"Inventory Error: {e.Message}");
+        }
 
         if (animator != null)
             animator.SetTrigger("Caught");
+
+        StartCoroutine(ResetAfterCatching());
+    }
+
+    IEnumerator ResetAfterCatching()
+    {
+        yield return new WaitForSeconds(1.0f);
+
+        Debug.Log($"[{Time.time:F2}] Fishing cycle complete. Returning to Idle.");
+        currentState = FishingState.Idle;
+        EndFishingAnim();
     }
 
     void EndFishingAnim()
@@ -196,14 +241,16 @@ public class FishingManager : MonoBehaviour
             fishingCoroutine = null;
         }
 
+        if (biteIndicator != null)
+            biteIndicator.SetActive(false);
+
         currentState = FishingState.Idle;
+        Debug.Log($"[{Time.time:F2}] Canceled: {msg}");
 
         if (animator != null)
         {
             animator.SetBool("IsFishing", false);
             animator.SetTrigger("Cancel");
         }
-
-        Debug.Log(msg);
     }
 }

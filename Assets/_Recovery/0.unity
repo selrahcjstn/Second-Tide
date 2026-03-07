@@ -184,6 +184,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   movementThreshold: 0.2
   forceCommonOnly: 1
+  biteIndicator: {fileID: 0}
   currentState: 0
 --- !u!4 &421771209
 Transform:
@@ -5101,6 +5102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   moveSpeed: 4
+  fishingManager: {fileID: 0}
 --- !u!114 &1763644343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5392,6 +5394,7 @@ MonoBehaviour:
   animator: {fileID: 1763644348}
   movementThreshold: 0.2
   forceCommonOnly: 1
+  biteIndicator: {fileID: 0}
   currentState: 0
 --- !u!70 &1763644352
 CapsuleCollider2D:
