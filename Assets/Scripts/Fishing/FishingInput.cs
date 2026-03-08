@@ -28,10 +28,27 @@ public class FishingInput : MonoBehaviour
             return;
         }
 
-        bool isAtEdge = Physics2D.OverlapCircle(detectionPoint.position, detectionRadius, waterEdgeLayer) != null;
+        // Check WHAT exactly we are hitting
+        Collider2D waterHit = Physics2D.OverlapCircle(detectionPoint.position, detectionRadius, waterEdgeLayer);
+        bool isAtEdge = waterHit != null;
 
         if (Mouse.current.leftButton.wasPressedThisFrame && isAtEdge)
         {
+            // Check if the water we hit is a pond
+            Pond hitPond = waterHit.GetComponent<Pond>();
+
+            if (hitPond != null && hitPond.currentFishCount <= 0)
+            {
+                Debug.LogWarning("You can't fish here! There are no fish planted in this pond.");
+                return; // Stop them from casting entirely!
+            }
+
+            // Tell the manager exactly where we are fishing
+            if (fishingManager != null)
+            {
+                fishingManager.SetDynamicLocation(hitPond);
+            }
+
             isHolding = true;
             holdTimer = 0f;
         }

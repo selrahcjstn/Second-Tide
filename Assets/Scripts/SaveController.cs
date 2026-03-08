@@ -1,17 +1,18 @@
+using System.Collections;
 using System.IO;
 using Unity.Cinemachine;
 using UnityEngine;
 
 public class GameController : MonoBehaviour
 {
-    // Caching these references in the Inspector is much better for performance
     [SerializeField] private Transform playerTransform;
     [SerializeField] private CinemachineConfiner2D confiner;
 
     private string saveLocation;
     private InventoryController inventoryController;
 
-    void Start()
+    // CHANGED TO IEnumerator: This allows us to pause the code!
+    IEnumerator Start()
     {
         saveLocation = Path.Combine(Application.persistentDataPath, "savefile.json");
         inventoryController = Object.FindFirstObjectByType<InventoryController>();
@@ -26,6 +27,10 @@ public class GameController : MonoBehaviour
         {
             confiner = Object.FindFirstObjectByType<CinemachineConfiner2D>();
         }
+
+        // THE MAGIC FIX: Wait a fraction of a second for the UI Canvas to finish 
+        // building before we try to spawn items and change their graphics!
+        yield return new WaitForSeconds(0.1f);
 
         LoadGame();
     }
@@ -53,13 +58,29 @@ public class GameController : MonoBehaviour
 
     public void LoadGame()
     {
-        if(File.Exists(saveLocation))
+        if (File.Exists(saveLocation))
         {
             SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation));
-            GameObject.FindGameObjectWithTag("Player").transform.position = saveData.playerPosition;
-            Object.FindFirstObjectByType<CinemachineConfiner2D>().BoundingShape2D = GameObject.Find(saveData.mapBoundary).GetComponent<PolygonCollider2D>();
 
-            inventoryController.SetInventoryItems(saveData.inventorySaveData);
+            if (playerTransform != null && saveData.playerPosition != Vector2.zero)
+            {
+                playerTransform.position = saveData.playerPosition;
+            }
+
+            // SAFETY CHECK: Prevents the loader from crashing if mapBoundary is empty!
+            if (!string.IsNullOrEmpty(saveData.mapBoundary))
+            {
+                GameObject boundaryObj = GameObject.Find(saveData.mapBoundary);
+                if (boundaryObj != null && confiner != null)
+                {
+                    confiner.BoundingShape2D = boundaryObj.GetComponent<PolygonCollider2D>();
+                }
+            }
+
+            if (inventoryController != null)
+            {
+                inventoryController.SetInventoryItems(saveData.inventorySaveData);
+            }
         }
         else
         {

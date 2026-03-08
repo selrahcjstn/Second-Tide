@@ -13,9 +13,17 @@ MonoBehaviour:
   m_Name: Loc_Main Island Pond
   m_EditorClassIdentifier: Assembly-CSharp::Map
   locationName: Main Island Ocean
+  commonChance: 60
+  rareChance: 25
+  epicChance: 10
+  legendaryChance: 5
+  normalChance: 80
+  goldenChance: 15
+  mysticChance: 4
+  divineChance: 1
   commonFish:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: b0d952116b03eaf43b0e0ecbe9edc6e6, type: 2}
   - {fileID: 11400000, guid: 029b2e5776900084b894bad72ed080a7, type: 2}
   rareFish: []
   epicFish: []
-  LegendaryFish: []
+  legendaryFish: []

@@ -15,6 +15,10 @@ public class FishData : ScriptableObject
     [Header("Formula Settings")]
     public float basePrice;
 
+    [Header("Farming Mechanics")]
+    public int daysToMature = 3; 
+    public bool isStarving = false; 
+
     public enum Rarity { Common = 1, Rare = 2, Epic = 5, Legendary = 10 }
     public Rarity rarity;
 

@@ -11,39 +11,35 @@ public class FishingManager : MonoBehaviour
     public float movementThreshold = 0.2f;
     public bool forceCommonOnly = true;
 
+    [Header("Locations")]
+    public LocationData oceanLocation;
+    public LocationData pondLocation;
+    private Pond currentPond;
+
     [Header("Visuals")]
     public GameObject biteIndicator;
-
     public enum FishingState { Idle, Waiting, Reacting }
     public FishingState currentState = FishingState.Idle;
 
-    Coroutine fishingCoroutine;
-    Vector3 startingPosition;
+    private Coroutine fishingCoroutine;
+    private Vector3 startingPosition;
     private bool hasClickedToCatch = false;
 
     void Awake()
     {
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
-
-        if (biteIndicator != null)
-            biteIndicator.SetActive(false);
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+        if (biteIndicator != null) biteIndicator.SetActive(false);
     }
 
     void Update()
     {
-        if (currentState == FishingState.Reacting)
-        {
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                hasClickedToCatch = true;
-            }
-        }
+        if (currentState == FishingState.Reacting && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            hasClickedToCatch = true;
     }
 
     public void TryStartFishing()
     {
-        if (currentLocation == null) return;
+        if (currentLocation == null) { CancelFishing("No Location assigned!"); return; }
         if (currentState != FishingState.Idle) return;
 
         startingPosition = transform.position;
@@ -56,9 +52,7 @@ public class FishingManager : MonoBehaviour
             animator.SetBool("IsFishing", true);
         }
 
-        if (fishingCoroutine != null)
-            StopCoroutine(fishingCoroutine);
-
+        if (fishingCoroutine != null) StopCoroutine(fishingCoroutine);
         fishingCoroutine = StartCoroutine(SimulateFishing());
     }
 
@@ -74,16 +68,13 @@ public class FishingManager : MonoBehaviour
                 CancelFishing("You moved! Fishing canceled.");
                 yield break;
             }
-
             elapsed += Time.deltaTime;
             yield return null;
         }
 
         currentState = FishingState.Reacting;
         hasClickedToCatch = false;
-
-        if (biteIndicator != null)
-            biteIndicator.SetActive(true);
+        if (biteIndicator != null) biteIndicator.SetActive(true);
 
         float timer = 0f;
         while (timer < 3f)
@@ -94,96 +85,84 @@ public class FishingManager : MonoBehaviour
                 fishingCoroutine = null;
                 yield break;
             }
-
             timer += Time.deltaTime;
             yield return null;
         }
-
         CancelFishing("Too slow! The fish got away...");
     }
 
     void CompleteFishing()
     {
-        if (biteIndicator != null)
-            biteIndicator.SetActive(false);
+        if (biteIndicator != null) biteIndicator.SetActive(false);
+        FishData species = null;
 
-        FishData.Rarity finalRarity = forceCommonOnly ? FishData.Rarity.Common : RollRarity();
+        if (currentPond != null && currentPond.plantedFishIDs.Count > 0)
+        {
+            int randomIndex = Random.Range(0, currentPond.plantedFishIDs.Count);
+            int plantedId = currentPond.plantedFishIDs[randomIndex];
+            currentPond.plantedFishIDs.RemoveAt(randomIndex);
+            species = FindFishDataById(plantedId);
+        }
+        else
+        {
+            FishData.Rarity finalRarity = forceCommonOnly ? FishData.Rarity.Common : RollRarity();
+            List<FishData> possibleFish = finalRarity == FishData.Rarity.Common ? currentLocation.commonFish : GetListByRarity(finalRarity);
+            species = GetRandomFromList(possibleFish);
+        }
 
-        List<FishData> possibleFish = finalRarity == FishData.Rarity.Common
-            ? currentLocation.commonFish
-            : GetListByRarity(finalRarity);
-
-        FishData species = GetRandomFromList(possibleFish);
         if (species == null)
         {
-            EndFishingAnim();
-            currentState = FishingState.Idle;
+            CancelFishing("No fish available to catch here!");
             return;
         }
 
         FishData.FishType quality = RollQuality();
-        float price = species.basePrice * (float)quality * (float)finalRarity;
+        float price = species.basePrice * (float)quality * (float)species.rarity;
         Sprite look = GetSpriteByQuality(species, quality);
 
         if (inventoryController != null)
         {
-            bool addedToInventory = inventoryController.AddCaughtFish(species.itemId, look, price);
-            if (!addedToInventory)
-            {
-                Debug.LogWarning("Inventory is full! Fish dropped/lost.");
-            }
+            bool added = inventoryController.AddCaughtFish(species.itemId, look, price, (int)quality);
+            if (!added) Debug.LogWarning("Inventory full! Fish dropped.");
+            else Debug.Log($"Caught {quality} {species.fishName}! (Price: {price})");
         }
 
-        if (animator != null)
-            animator.SetTrigger("Caught");
-
+        if (animator != null) animator.SetTrigger("Caught");
         StartCoroutine(ResetAfterCatching());
+    }
+
+    FishData FindFishDataById(int id)
+    {
+        if (currentLocation == null) return null;
+        if (currentLocation.commonFish != null) foreach (var f in currentLocation.commonFish) if (f.itemId == id) return f;
+        if (currentLocation.rareFish != null) foreach (var f in currentLocation.rareFish) if (f.itemId == id) return f;
+        if (currentLocation.epicFish != null) foreach (var f in currentLocation.epicFish) if (f.itemId == id) return f;
+        if (currentLocation.legendaryFish != null) foreach (var f in currentLocation.legendaryFish) if (f.itemId == id) return f;
+        return null;
     }
 
     IEnumerator ResetAfterCatching()
     {
         yield return new WaitForSeconds(1.0f);
         currentState = FishingState.Idle;
-        EndFishingAnim();
-    }
-
-    void EndFishingAnim()
-    {
-        if (animator != null)
-            animator.SetBool("IsFishing", false);
+        if (animator != null) animator.SetBool("IsFishing", false);
     }
 
     FishData.Rarity RollRarity()
     {
         int roll = Random.Range(0, 100);
-
-        if (roll < currentLocation.commonChance) return FishData.Rarity.Common;
-        roll -= currentLocation.commonChance;
-
-        if (roll < currentLocation.rareChance) return FishData.Rarity.Rare;
-        roll -= currentLocation.rareChance;
-
-        if (roll < currentLocation.epicChance) return FishData.Rarity.Epic;
-
-        return FishData.Rarity.Legendary;
+        if (roll < currentLocation.commonChance) return FishData.Rarity.Common; roll -= currentLocation.commonChance;
+        if (roll < currentLocation.rareChance) return FishData.Rarity.Rare; roll -= currentLocation.rareChance;
+        if (roll < currentLocation.epicChance) return FishData.Rarity.Epic; return FishData.Rarity.Legendary;
     }
 
     FishData.FishType RollQuality()
     {
         int roll = Random.Range(0, 100);
-
-        if (roll < currentLocation.normalChance) return FishData.FishType.Normal;
-        roll -= currentLocation.normalChance;
-
-        if (roll < currentLocation.goldenChance) return FishData.FishType.Golden;
-        roll -= currentLocation.goldenChance;
-
-        if (roll < currentLocation.mysticChance) return FishData.FishType.Mystic;
-        roll -= currentLocation.mysticChance;
-
-        if (roll < currentLocation.divineChance) return FishData.FishType.Divine;
-
-        return FishData.FishType.Normal;
+        if (roll < currentLocation.normalChance) return FishData.FishType.Normal; roll -= currentLocation.normalChance;
+        if (roll < currentLocation.goldenChance) return FishData.FishType.Golden; roll -= currentLocation.goldenChance;
+        if (roll < currentLocation.mysticChance) return FishData.FishType.Mystic; roll -= currentLocation.mysticChance;
+        if (roll < currentLocation.divineChance) return FishData.FishType.Divine; return FishData.FishType.Normal;
     }
 
     List<FishData> GetListByRarity(FishData.Rarity r)
@@ -208,26 +187,30 @@ public class FishingManager : MonoBehaviour
         }
     }
 
-    FishData GetRandomFromList(List<FishData> list)
-        => (list != null && list.Count > 0) ? list[Random.Range(0, list.Count)] : null;
+    FishData GetRandomFromList(List<FishData> list) => (list != null && list.Count > 0) ? list[Random.Range(0, list.Count)] : null;
 
     public void CancelFishing(string msg)
     {
-        if (fishingCoroutine != null)
-        {
-            StopCoroutine(fishingCoroutine);
-            fishingCoroutine = null;
-        }
-
-        if (biteIndicator != null)
-            biteIndicator.SetActive(false);
-
+        if (fishingCoroutine != null) { StopCoroutine(fishingCoroutine); fishingCoroutine = null; }
+        if (biteIndicator != null) biteIndicator.SetActive(false);
         currentState = FishingState.Idle;
+        if (animator != null) { animator.SetBool("IsFishing", false); animator.SetTrigger("Cancel"); }
+        Debug.Log(msg);
+    }
 
-        if (animator != null)
+    public void SetDynamicLocation(Pond clickedPond)
+    {
+        if (clickedPond != null)
         {
-            animator.SetBool("IsFishing", false);
-            animator.SetTrigger("Cancel");
+            currentLocation = pondLocation;
+            forceCommonOnly = false;
+            currentPond = clickedPond;
+        }
+        else
+        {
+            currentLocation = oceanLocation;
+            forceCommonOnly = true;
+            currentPond = null;
         }
     }
 }

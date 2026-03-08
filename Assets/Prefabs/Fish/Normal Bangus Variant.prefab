@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: category
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: -7584680798709044338, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
+      propertyPath: fishDataAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: b0d952116b03eaf43b0e0ecbe9edc6e6, type: 2}
     - target: {fileID: 157242149130922055, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
       propertyPath: m_Sprite
       value: 

@@ -4,15 +4,17 @@ public enum ItemCategory
 {
     None,
     Fish,
-    Binhi, 
+    Binhi,
     Material
 }
 
 public class Item : MonoBehaviour
 {
     public int Id;
-    public float currentPrice;
-
     public ItemCategory category;
 
+    [Header("Dynamic Data")]
+    public float currentPrice;
+    public int qualityIndex;
+    public FishData fishDataAsset; 
 }

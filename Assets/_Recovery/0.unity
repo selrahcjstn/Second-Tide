@@ -968,6 +968,8 @@ MonoBehaviour:
   animator: {fileID: 0}
   movementThreshold: 0.2
   forceCommonOnly: 1
+  oceanLocation: {fileID: 0}
+  pondLocation: {fileID: 0}
   biteIndicator: {fileID: 0}
   currentState: 0
 --- !u!4 &421771209
@@ -3860,7 +3862,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76d667fe9a5c22649b11eff3ab15a18e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  currentFishCount: 0
+  plantedFishIDs: 
   pondLevel: 1
 --- !u!1001 &827914072
 PrefabInstance:
@@ -8075,6 +8077,8 @@ MonoBehaviour:
   animator: {fileID: 1763644348}
   movementThreshold: 0.2
   forceCommonOnly: 1
+  oceanLocation: {fileID: 11400000, guid: b0006deca5e87f747ab0a0a578332ec6, type: 2}
+  pondLocation: {fileID: 11400000, guid: 8e472b4bfe8a5be4d8bd367df4cf8daf, type: 2}
   biteIndicator: {fileID: 0}
   currentState: 0
 --- !u!70 &1763644352

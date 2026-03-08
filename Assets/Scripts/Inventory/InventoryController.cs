@@ -13,71 +13,47 @@ public class InventoryController : MonoBehaviour
 
     [Header("Item Prefabs")]
     public GameObject[] itemPrefabs;
-
     public List<Slot> allSlots = new List<Slot>();
 
     void Awake()
     {
         itemDictionary = Object.FindFirstObjectByType<ItemDictionary>();
-
-        if (itemDictionary == null)
+        if (itemDictionary != null)
         {
-            Debug.LogError("[InventoryController] No ItemDictionary found in scene.");
-            return;
+            itemDictionary.BuildDictionary(itemPrefabs);
+            BuildEmptySlots();
         }
-
-        itemDictionary.BuildDictionary(itemPrefabs);
-        BuildEmptySlots();
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.T))
-        {
-            AddItemToFirstEmptySlot(0);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Y))
-        {
-            AddItemToFirstEmptySlot(1);
-        }
+        if (Input.GetKeyDown(KeyCode.T)) AddItemToFirstEmptySlot(0);
+        if (Input.GetKeyDown(KeyCode.Y)) AddItemToFirstEmptySlot(1);
     }
 
     public void BuildEmptySlots()
     {
         allSlots.Clear();
-
-        if (hotbarUI != null)
-        {
-            Slot[] hotbarSlots = hotbarUI.GetComponentsInChildren<Slot>();
-            allSlots.AddRange(hotbarSlots);
-        }
+        if (hotbarUI != null) allSlots.AddRange(hotbarUI.GetComponentsInChildren<Slot>());
 
         ClearSlots();
         for (int i = 0; i < inventorySize; i++)
         {
             GameObject slotGO = Instantiate(slotPrefab, inventoryUI, false);
             Slot slot = slotGO.GetComponent<Slot>();
-            if (slot != null)
-            {
-                allSlots.Add(slot);
-            }
+            if (slot != null) allSlots.Add(slot);
         }
     }
 
     private void ClearSlots()
     {
-        foreach (Transform child in inventoryUI)
-        {
-            Destroy(child.gameObject);
-        }
+        foreach (Transform child in inventoryUI) Destroy(child.gameObject);
         inventoryUI.DetachChildren();
     }
 
     public bool SpawnItemIntoSlot(int itemId, Slot slot, bool replaceIfOccupied)
     {
         if (slot == null) return false;
-
         GameObject prefab = itemDictionary.GetItemPrefab(itemId);
         if (prefab == null) return false;
 
@@ -89,18 +65,11 @@ public class InventoryController : MonoBehaviour
         }
 
         GameObject item = Instantiate(prefab, slot.transform, false);
-
         RectTransform rt = item.GetComponent<RectTransform>();
-        if (rt == null)
-        {
-            Destroy(item);
-            return false;
-        }
+        if (rt == null) { Destroy(item); return false; }
 
-        if (item.GetComponent<ItemDragHandler>() == null)
-            item.AddComponent<ItemDragHandler>();
-        if (item.GetComponent<CanvasGroup>() == null)
-            item.AddComponent<CanvasGroup>();
+        if (item.GetComponent<ItemDragHandler>() == null) item.AddComponent<ItemDragHandler>();
+        if (item.GetComponent<CanvasGroup>() == null) item.AddComponent<CanvasGroup>();
 
         rt.anchorMin = new Vector2(0.5f, 0.5f);
         rt.anchorMax = new Vector2(0.5f, 0.5f);
@@ -127,7 +96,6 @@ public class InventoryController : MonoBehaviour
     public void HandleItemDroppedOnSlot(ItemDragHandler draggedItem, Slot targetSlot)
     {
         if (draggedItem == null || targetSlot == null) return;
-
         Slot fromSlot = draggedItem.OriginalSlot;
         if (fromSlot == null) return;
 
@@ -141,7 +109,6 @@ public class InventoryController : MonoBehaviour
         if (targetSlot.currentItem != null)
         {
             GameObject targetItemGO = targetSlot.currentItem;
-
             draggedItem.SnapToSlot(targetSlot);
             targetSlot.currentItem = draggedItem.gameObject;
 
@@ -169,16 +136,20 @@ public class InventoryController : MonoBehaviour
     public List<InventorySaveData> GetInventoryItems()
     {
         List<InventorySaveData> list = new List<InventorySaveData>();
-
         for (int i = 0; i < allSlots.Count; i++)
         {
             Slot slot = allSlots[i];
             if (slot == null || slot.currentItem == null) continue;
-
             Item item = slot.currentItem.GetComponent<Item>();
             if (item == null) continue;
 
-            list.Add(new InventorySaveData { itemId = item.Id, slotIndex = i });
+            list.Add(new InventorySaveData
+            {
+                itemId = item.Id,
+                slotIndex = i,
+                price = item.currentPrice,
+                qualityIndex = item.qualityIndex
+            });
         }
         return list;
     }
@@ -191,15 +162,43 @@ public class InventoryController : MonoBehaviour
         foreach (InventorySaveData entry in data)
         {
             if (entry.slotIndex < 0 || entry.slotIndex >= allSlots.Count) continue;
-
             Slot slot = allSlots[entry.slotIndex];
             if (slot == null) continue;
 
-            SpawnItemIntoSlot(entry.itemId, slot, replaceIfOccupied: true);
+            if (SpawnItemIntoSlot(entry.itemId, slot, replaceIfOccupied: true))
+            {
+                Item itemData = slot.currentItem.GetComponent<Item>();
+                if (itemData != null)
+                {
+                    itemData.currentPrice = entry.price;
+                    itemData.qualityIndex = entry.qualityIndex;
+
+                    // --- THE TRUTH TELLER LOGS ---
+                    Debug.Log($"[LOAD TEST] Loaded Fish ID: {entry.itemId}. Saved Quality Index is: {entry.qualityIndex}");
+
+                    if (itemData.fishDataAsset == null)
+                    {
+                        Debug.LogError($"[LOAD TEST FAILED] The Prefab for ID {entry.itemId} is missing its FishData Asset! It doesn't know what its divine sprite looks like. Go to the Project folder and assign it!");
+                    }
+                    else
+                    {
+                        Sprite restoredSprite = itemData.fishDataAsset.normalSprite;
+                        if (entry.qualityIndex == 1) restoredSprite = itemData.fishDataAsset.goldenSprite;
+                        else if (entry.qualityIndex == 2) restoredSprite = itemData.fishDataAsset.mysticSprite;
+                        else if (entry.qualityIndex == 3) restoredSprite = itemData.fishDataAsset.divineSprite;
+
+                        if (restoredSprite != null)
+                        {
+                            slot.currentItem.GetComponent<UnityEngine.UI.Image>().sprite = restoredSprite;
+                            Debug.Log("[LOAD TEST SUCCESS] Sprite restored perfectly!");
+                        }
+                    }
+                }
+            }
         }
     }
 
-    public bool AddCaughtFish(int itemId, Sprite dynamicSprite, float dynamicPrice)
+    public bool AddCaughtFish(int itemId, Sprite dynamicSprite, float dynamicPrice, int qualityIndex)
     {
         for (int i = 0; i < allSlots.Count; i++)
         {
@@ -208,13 +207,19 @@ public class InventoryController : MonoBehaviour
             {
                 if (SpawnItemIntoSlot(itemId, slot, replaceIfOccupied: false))
                 {
-                    UnityEngine.UI.Image img = slot.currentItem.GetComponent<UnityEngine.UI.Image>();
-                    if (img != null && dynamicSprite != null)
-                        img.sprite = dynamicSprite;
-
                     Item itemData = slot.currentItem.GetComponent<Item>();
                     if (itemData != null)
+                    {
                         itemData.currentPrice = dynamicPrice;
+                        itemData.qualityIndex = qualityIndex;
+                    }
+
+                    // INSTANTLY FORCE THE PICTURE ON CATCH
+                    UnityEngine.UI.Image img = slot.currentItem.GetComponent<UnityEngine.UI.Image>();
+                    if (img != null && dynamicSprite != null)
+                    {
+                        img.sprite = dynamicSprite;
+                    }
 
                     return true;
                 }
