@@ -1,20 +1,33 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+[RequireComponent(typeof(CanvasGroup))]
 public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    Transform originalParent;
-    CanvasGroup canvasGroup;
+    public Slot OriginalSlot { get; private set; }
 
-    void Start()
+    private CanvasGroup canvasGroup;
+    private Transform dragLayer;
+
+    void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
     }
 
+    void Start()
+    {
+        Canvas canvas = GetComponentInParent<Canvas>();
+        dragLayer = (canvas != null) ? canvas.transform : transform.root;
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
-        originalParent = transform.parent;
-        transform.SetParent(transform.root);
+        OriginalSlot = GetComponentInParent<Slot>();
+
+        if (OriginalSlot == null) return;
+
+        transform.SetParent(dragLayer, true);
+
         canvasGroup.blocksRaycasts = false;
         canvasGroup.alpha = 0.6f;
     }
@@ -29,32 +42,32 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
 
-        Slot dropSlot = eventData.pointerEnter?.GetComponentInParent<Slot>();
-        Slot originalSlot = originalParent.GetComponent<Slot>();
-
-        if (dropSlot != null)
+        if (transform.parent == dragLayer)
         {
-            if (dropSlot.currentItem != null)
+            if (OriginalSlot != null)
             {
-                dropSlot.currentItem.transform.SetParent(originalSlot.transform);
-                originalSlot.currentItem = dropSlot.currentItem;
-                dropSlot.currentItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-
-                transform.SetParent(dropSlot.transform);
-                dropSlot.currentItem = gameObject;
-            }
-            else
-            {
-                originalSlot.currentItem = null;
-                transform.SetParent(dropSlot.transform);
-                dropSlot.currentItem = gameObject;
+                SnapToSlot(OriginalSlot);
+                OriginalSlot.currentItem = gameObject;
             }
         }
-        else
-        {
-            transform.SetParent(originalParent);
-        }
+    }
 
-        GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+    public void SnapToSlot(Slot slot)
+    {
+        if (slot == null) return;
+
+        transform.SetParent(slot.transform, false);
+
+        RectTransform rt = GetComponent<RectTransform>();
+        if (rt != null)
+        {
+            // Forces perfect center alignment inside the new slot
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = Vector2.zero;
+            rt.localRotation = Quaternion.identity;
+            rt.localScale = Vector3.one;
+        }
     }
 }

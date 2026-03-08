@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: 157242149130922055}
   - component: {fileID: 5501406898200016314}
   - component: {fileID: 7770641531847047328}
+  - component: {fileID: -7584680798709044338}
   m_Layer: 5
-  m_Name: Item
+  m_Name: Rose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99,5 +100,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 33055660211483a4f9bc0c0ecb541a62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!114 &-7584680798709044338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4756454461894530113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7c964102ad63dd42b2279be95063578, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'

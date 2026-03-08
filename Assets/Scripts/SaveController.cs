@@ -9,10 +9,12 @@ public class GameController : MonoBehaviour
     [SerializeField] private CinemachineConfiner2D confiner;
 
     private string saveLocation;
+    private InventoryController inventoryController;
 
     void Start()
     {
         saveLocation = Path.Combine(Application.persistentDataPath, "savefile.json");
+        inventoryController = Object.FindFirstObjectByType<InventoryController>();
 
         if (playerTransform == null)
         {
@@ -41,7 +43,8 @@ public class GameController : MonoBehaviour
         SaveData data = new SaveData()
         {
             playerPosition = playerTransform.position,
-            mapBoundary = boundaryName
+            mapBoundary = boundaryName,
+            inventorySaveData = inventoryController.GetInventoryItems()
         };
 
         File.WriteAllText(saveLocation, JsonUtility.ToJson(data));
@@ -50,38 +53,13 @@ public class GameController : MonoBehaviour
 
     public void LoadGame()
     {
-        if (File.Exists(saveLocation))
+        if(File.Exists(saveLocation))
         {
             SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation));
+            GameObject.FindGameObjectWithTag("Player").transform.position = saveData.playerPosition;
+            Object.FindFirstObjectByType<CinemachineConfiner2D>().BoundingShape2D = GameObject.Find(saveData.mapBoundary).GetComponent<PolygonCollider2D>();
 
-            if (playerTransform != null)
-            {
-                playerTransform.position = saveData.playerPosition;
-            }
-
-            if (confiner != null && !string.IsNullOrEmpty(saveData.mapBoundary))
-            {
-                GameObject boundaryObj = GameObject.Find(saveData.mapBoundary);
-                if (boundaryObj != null)
-                {
-                    PolygonCollider2D col = boundaryObj.GetComponent<PolygonCollider2D>();
-                    if (col != null)
-                    {
-                        confiner.BoundingShape2D = col;
-
-                        confiner.InvalidateBoundingShapeCache();
-                    }
-                    else
-                    {
-                        Debug.LogWarning($"Object '{saveData.mapBoundary}' is missing a PolygonCollider2D.");
-                    }
-                }
-                else
-                {
-                    Debug.LogWarning($"Boundary object '{saveData.mapBoundary}' not found in scene.");
-                }
-            }
-            Debug.Log("Game Loaded!");
+            inventoryController.SetInventoryItems(saveData.inventorySaveData);
         }
         else
         {
