@@ -7,14 +7,15 @@ public class InventoryController : MonoBehaviour
 
     [Header("Inventory UI")]
     public Transform inventoryUI;
+    public Transform hotbarUI;
     public GameObject slotPrefab;
     public int inventorySize = 20;
 
-    [Header("Item Prefabs  (index = itemId)")]
+    [Header("Item Prefabs")]
     public GameObject[] itemPrefabs;
 
-    // CHANGED TO AWAKE: This guarantees the slots and dictionary are built 
-    // BEFORE your Save system tries to load items into them!
+    public List<Slot> allSlots = new List<Slot>();
+
     void Awake()
     {
         itemDictionary = Object.FindFirstObjectByType<ItemDictionary>();
@@ -44,10 +45,23 @@ public class InventoryController : MonoBehaviour
 
     public void BuildEmptySlots()
     {
+        allSlots.Clear();
+
+        if (hotbarUI != null)
+        {
+            Slot[] hotbarSlots = hotbarUI.GetComponentsInChildren<Slot>();
+            allSlots.AddRange(hotbarSlots);
+        }
+
         ClearSlots();
         for (int i = 0; i < inventorySize; i++)
         {
-            Instantiate(slotPrefab, inventoryUI, false);
+            GameObject slotGO = Instantiate(slotPrefab, inventoryUI, false);
+            Slot slot = slotGO.GetComponent<Slot>();
+            if (slot != null)
+            {
+                allSlots.Add(slot);
+            }
         }
     }
 
@@ -57,7 +71,6 @@ public class InventoryController : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
-        // CRITICAL FIX: Instantly clears the hierarchy so index counting doesn't break
         inventoryUI.DetachChildren();
     }
 
@@ -89,7 +102,6 @@ public class InventoryController : MonoBehaviour
         if (item.GetComponent<CanvasGroup>() == null)
             item.AddComponent<CanvasGroup>();
 
-        // Forces absolute center alignment, fixing the "invisible/flying item" bug
         rt.anchorMin = new Vector2(0.5f, 0.5f);
         rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.pivot = new Vector2(0.5f, 0.5f);
@@ -103,9 +115,9 @@ public class InventoryController : MonoBehaviour
 
     public bool AddItemToFirstEmptySlot(int itemId)
     {
-        for (int i = 0; i < inventoryUI.childCount; i++)
+        for (int i = 0; i < allSlots.Count; i++)
         {
-            Slot slot = inventoryUI.GetChild(i).GetComponent<Slot>();
+            Slot slot = allSlots[i];
             if (slot != null && slot.currentItem == null)
                 return SpawnItemIntoSlot(itemId, slot, replaceIfOccupied: false);
         }
@@ -128,7 +140,6 @@ public class InventoryController : MonoBehaviour
 
         if (targetSlot.currentItem != null)
         {
-            // SWAP
             GameObject targetItemGO = targetSlot.currentItem;
 
             draggedItem.SnapToSlot(targetSlot);
@@ -149,7 +160,6 @@ public class InventoryController : MonoBehaviour
         }
         else
         {
-            // MOVE
             fromSlot.currentItem = null;
             draggedItem.SnapToSlot(targetSlot);
             targetSlot.currentItem = draggedItem.gameObject;
@@ -160,9 +170,9 @@ public class InventoryController : MonoBehaviour
     {
         List<InventorySaveData> list = new List<InventorySaveData>();
 
-        for (int i = 0; i < inventoryUI.childCount; i++)
+        for (int i = 0; i < allSlots.Count; i++)
         {
-            Slot slot = inventoryUI.GetChild(i).GetComponent<Slot>();
+            Slot slot = allSlots[i];
             if (slot == null || slot.currentItem == null) continue;
 
             Item item = slot.currentItem.GetComponent<Item>();
@@ -180,9 +190,9 @@ public class InventoryController : MonoBehaviour
 
         foreach (InventorySaveData entry in data)
         {
-            if (entry.slotIndex < 0 || entry.slotIndex >= inventoryUI.childCount) continue;
+            if (entry.slotIndex < 0 || entry.slotIndex >= allSlots.Count) continue;
 
-            Slot slot = inventoryUI.GetChild(entry.slotIndex).GetComponent<Slot>();
+            Slot slot = allSlots[entry.slotIndex];
             if (slot == null) continue;
 
             SpawnItemIntoSlot(entry.itemId, slot, replaceIfOccupied: true);

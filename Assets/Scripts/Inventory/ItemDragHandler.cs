@@ -42,6 +42,30 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
 
+        Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
+        Collider2D[] hits = Physics2D.OverlapPointAll(mouseWorldPos);
+
+        foreach (Collider2D hit in hits)
+        {
+            Pond pond = hit.GetComponent<Pond>();
+            if (pond != null)
+            {
+                Item item = GetComponent<Item>();
+
+                if (pond.TryPlantFish(item))
+                {
+                    if (OriginalSlot != null)
+                    {
+                        OriginalSlot.currentItem = null;
+                    }
+
+                    Destroy(gameObject);
+                    return;
+                }
+            }
+        }
+
         if (transform.parent == dragLayer)
         {
             if (OriginalSlot != null)
@@ -52,6 +76,7 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         }
     }
 
+
     public void SnapToSlot(Slot slot)
     {
         if (slot == null) return;
@@ -61,7 +86,6 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         RectTransform rt = GetComponent<RectTransform>();
         if (rt != null)
         {
-            // Forces perfect center alignment inside the new slot
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0.5f, 0.5f);
