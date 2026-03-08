@@ -17,8 +17,8 @@ MonoBehaviour:
   rareChance: 25
   epicChance: 10
   legendaryChance: 5
-  normalChance: 23
-  goldenChance: 100
+  normalChance: 60
+  goldenChance: 25
   mysticChance: 10
   divineChance: 5
   commonFish:
