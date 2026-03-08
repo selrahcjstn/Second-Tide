@@ -4,6 +4,7 @@ using UnityEngine;
 public class FishData : ScriptableObject
 {
     public string fishName;
+    public int itemId;
 
     [Header("Sprites by Quality")]
     public Sprite normalSprite;

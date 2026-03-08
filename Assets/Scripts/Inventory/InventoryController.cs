@@ -198,4 +198,28 @@ public class InventoryController : MonoBehaviour
             SpawnItemIntoSlot(entry.itemId, slot, replaceIfOccupied: true);
         }
     }
+
+    public bool AddCaughtFish(int itemId, Sprite dynamicSprite, float dynamicPrice)
+    {
+        for (int i = 0; i < allSlots.Count; i++)
+        {
+            Slot slot = allSlots[i];
+            if (slot != null && slot.currentItem == null)
+            {
+                if (SpawnItemIntoSlot(itemId, slot, replaceIfOccupied: false))
+                {
+                    UnityEngine.UI.Image img = slot.currentItem.GetComponent<UnityEngine.UI.Image>();
+                    if (img != null && dynamicSprite != null)
+                        img.sprite = dynamicSprite;
+
+                    Item itemData = slot.currentItem.GetComponent<Item>();
+                    if (itemData != null)
+                        itemData.currentPrice = dynamicPrice;
+
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

@@ -964,7 +964,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishingManager
   currentLocation: {fileID: 0}
-  playerInventory: {fileID: 0}
+  inventoryController: {fileID: 0}
   animator: {fileID: 0}
   movementThreshold: 0.2
   forceCommonOnly: 1
@@ -8071,7 +8071,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishingManager
   currentLocation: {fileID: 11400000, guid: b0006deca5e87f747ab0a0a578332ec6, type: 2}
-  playerInventory: {fileID: 1763644353}
+  inventoryController: {fileID: 429473773}
   animator: {fileID: 1763644348}
   movementThreshold: 0.2
   forceCommonOnly: 1

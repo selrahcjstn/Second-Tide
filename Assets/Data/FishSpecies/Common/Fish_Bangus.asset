@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Fish_Bangus
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: Bangus
+  itemId: 0
   normalSprite: {fileID: 0}
-  goldenSprite: {fileID: 0}
-  mysticSprite: {fileID: 0}
+  goldenSprite: {fileID: 1987021395, guid: 3a2961d52c8ac444185904df8a8eec33, type: 3}
+  mysticSprite: {fileID: 2008253050, guid: 3a2961d52c8ac444185904df8a8eec33, type: 3}
   divineSprite: {fileID: 0}
   basePrice: 10
   rarity: 2
