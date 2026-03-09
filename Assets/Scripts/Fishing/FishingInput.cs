@@ -28,22 +28,37 @@ public class FishingInput : MonoBehaviour
             return;
         }
 
-        // Check WHAT exactly we are hitting
         Collider2D waterHit = Physics2D.OverlapCircle(detectionPoint.position, detectionRadius, waterEdgeLayer);
         bool isAtEdge = waterHit != null;
 
         if (Mouse.current.leftButton.wasPressedThisFrame && isAtEdge)
         {
-            // Check if the water we hit is a pond
             Pond hitPond = waterHit.GetComponent<Pond>();
+            Item heldItem = null;
 
-            if (hitPond != null && hitPond.currentFishCount <= 0)
+            if (fishingManager != null && fishingManager.inventoryController != null)
             {
-                Debug.LogWarning("You can't fish here! There are no fish planted in this pond.");
-                return; // Stop them from casting entirely!
+                heldItem = fishingManager.inventoryController.GetSelectedItem();
             }
 
-            // Tell the manager exactly where we are fishing
+            if (hitPond != null)
+            {
+                if (heldItem != null && heldItem.category == ItemCategory.Binhi)
+                {
+                    hitPond.TryPlantFish(heldItem);
+                    return;
+                }
+
+                // CHANGED: Now we specifically check if there are MATURE fish, not just ANY fish!
+                if (hitPond.GetMatureFishCount() <= 0)
+                {
+                    Debug.LogWarning("There are no mature fish ready to catch right now!");
+                    return;
+                }
+            }
+
+            // (I removed the strict "Fishing Rod" check that was blocking your animation!)
+
             if (fishingManager != null)
             {
                 fishingManager.SetDynamicLocation(hitPond);

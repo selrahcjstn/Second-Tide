@@ -27,8 +27,8 @@ public class InventoryController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.T)) AddItemToFirstEmptySlot(0);
-        if (Input.GetKeyDown(KeyCode.Y)) AddItemToFirstEmptySlot(1);
+        if (Input.GetKeyDown(KeyCode.T)) AddItemToFirstEmptySlot(3);
+        if (Input.GetKeyDown(KeyCode.Y)) AddItemToFirstEmptySlot(4);
     }
 
     public void BuildEmptySlots()
@@ -226,5 +226,30 @@ public class InventoryController : MonoBehaviour
             }
         }
         return false;
+    }
+
+    public Item GetSelectedItem()
+    {
+        if (allSlots.Count > 0 && allSlots[0].currentItem != null)
+        {
+            return allSlots[0].currentItem.GetComponent<Item>();
+        }
+        return null;
+    }
+
+    public Slot FindEmptySlot()
+    {
+        for (int i = 0; i < allSlots.Count; i++)
+        {
+            if (allSlots[i] != null && allSlots[i].currentItem == null)
+            {
+                return allSlots[i];
+            }
+        }
+        return null;
+    }
+    public bool IsInventoryFull()
+    {
+        return FindEmptySlot() == null;
     }
 }

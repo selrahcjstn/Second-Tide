@@ -39,7 +39,11 @@ public class FishingManager : MonoBehaviour
 
     public void TryStartFishing()
     {
-        if (currentLocation == null) { CancelFishing("No Location assigned!"); return; }
+        if (currentLocation == null)
+        {
+            CancelFishing("No Location assigned!");
+            return;
+        }
         if (currentState != FishingState.Idle) return;
 
         startingPosition = transform.position;
@@ -96,12 +100,13 @@ public class FishingManager : MonoBehaviour
         if (biteIndicator != null) biteIndicator.SetActive(false);
         FishData species = null;
 
-        if (currentPond != null && currentPond.plantedFishIDs.Count > 0)
+        if (currentPond != null)
         {
-            int randomIndex = Random.Range(0, currentPond.plantedFishIDs.Count);
-            int plantedId = currentPond.plantedFishIDs[randomIndex];
-            currentPond.plantedFishIDs.RemoveAt(randomIndex);
-            species = FindFishDataById(plantedId);
+            int caughtID = currentPond.CatchMatureFish();
+            if (caughtID != -1)
+            {
+                species = FindFishDataById(caughtID);
+            }
         }
         else
         {
@@ -112,11 +117,13 @@ public class FishingManager : MonoBehaviour
 
         if (species == null)
         {
-            CancelFishing("No fish available to catch here!");
+            CancelFishing("Nothing bit... The fish might not be fully grown yet!");
             return;
         }
 
+        // THE THRILL: Even in a pond, we roll for Quality (Normal, Golden, Mystic, Divine)!
         FishData.FishType quality = RollQuality();
+
         float price = species.basePrice * (float)quality * (float)species.rarity;
         Sprite look = GetSpriteByQuality(species, quality);
 
@@ -124,7 +131,7 @@ public class FishingManager : MonoBehaviour
         {
             bool added = inventoryController.AddCaughtFish(species.itemId, look, price, (int)quality);
             if (!added) Debug.LogWarning("Inventory full! Fish dropped.");
-            else Debug.Log($"Caught {quality} {species.fishName}! (Price: {price})");
+            else Debug.Log($"Caught a {quality} {species.fishName}! (Price: {price})");
         }
 
         if (animator != null) animator.SetTrigger("Caught");
