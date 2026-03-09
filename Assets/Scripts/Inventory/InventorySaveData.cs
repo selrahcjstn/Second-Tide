@@ -5,4 +5,5 @@ public class InventorySaveData
     public int slotIndex;
     public float price;
     public int qualityIndex;
+    public int stackSize;
 }

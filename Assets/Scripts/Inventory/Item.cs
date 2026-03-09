@@ -12,6 +12,8 @@ public class Item : MonoBehaviour
 {
     public int Id;
     public ItemCategory category;
+    public int stackSize = 1;
+    public int maxStackSize = 64;
 
     [Header("Dynamic Data")]
     public float currentPrice;

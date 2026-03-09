@@ -1,42 +1,93 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using TMPro;
 
 public class Slot : MonoBehaviour, IDropHandler
 {
     public GameObject currentItem;
+    public TextMeshProUGUI stackText;
+
+    void Awake()
+    {
+        if (stackText == null) stackText = GetComponentInChildren<TextMeshProUGUI>(true);
+        RefreshCurrentItemFromChildren();
+        UpdateSlotUI();
+    }
+
+    void OnTransformChildrenChanged()
+    {
+        RefreshCurrentItemFromChildren();
+        UpdateSlotUI();
+    }
+
+    void RefreshCurrentItemFromChildren()
+    {
+        currentItem = null;
+
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            Transform child = transform.GetChild(i);
+            if (child.GetComponent<Item>() != null)
+            {
+                currentItem = child.gameObject;
+                return;
+            }
+        }
+    }
 
     public void OnDrop(PointerEventData eventData)
     {
         if (eventData.pointerDrag == null) return;
 
-        InventoryController inventory =
-            Object.FindFirstObjectByType<InventoryController>();
+        InventoryController inventory = Object.FindFirstObjectByType<InventoryController>();
+        if (inventory == null) return;
 
-        if (inventory == null)
-        {
-            Debug.LogError("Slot.OnDrop: No InventoryController found in scene.");
-            return;
-        }
-
-        // Case 1: moving an existing inventory item
-        ItemDragHandler draggedItem =
-            eventData.pointerDrag.GetComponent<ItemDragHandler>();
+        ItemDragHandler draggedItem = eventData.pointerDrag.GetComponent<ItemDragHandler>();
 
         if (draggedItem != null)
         {
             inventory.HandleItemDroppedOnSlot(draggedItem, this);
+            RefreshCurrentItemFromChildren();
+            UpdateSlotUI();
+            if (draggedItem.OriginalSlot != null)
+            {
+                draggedItem.OriginalSlot.RefreshCurrentItemFromChildren();
+                draggedItem.OriginalSlot.UpdateSlotUI();
+            }
             return;
         }
 
-        // Case 2: spawning from palette
-        ItemDragSource dragSource =
-            eventData.pointerDrag.GetComponent<ItemDragSource>();
+        ItemDragSource dragSource = eventData.pointerDrag.GetComponent<ItemDragSource>();
 
         if (dragSource != null)
         {
-            inventory.SpawnItemIntoSlot(
-                dragSource.itemId, this, replaceIfOccupied: true);
+            inventory.SpawnItemIntoSlot(dragSource.itemId, this, true);
+            RefreshCurrentItemFromChildren();
+            UpdateSlotUI();
             return;
+        }
+    }
+
+    public void UpdateSlotUI()
+    {
+        if (stackText == null) return;
+
+        if (currentItem != null)
+        {
+            Item item = currentItem.GetComponent<Item>();
+
+            if (item != null && item.stackSize > 1)
+            {
+                stackText.text = item.stackSize.ToString();
+            }
+            else
+            {
+                stackText.text = "";
+            }
+        }
+        else
+        {
+            stackText.text = "";
         }
     }
 }

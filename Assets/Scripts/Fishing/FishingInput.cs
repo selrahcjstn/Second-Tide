@@ -38,6 +38,11 @@ public class FishingInput : MonoBehaviour
 
             if (fishingManager != null && fishingManager.inventoryController != null)
             {
+                if (fishingManager.inventoryController.IsInventoryFull())
+                {
+                    Debug.LogWarning("Inventory is full!");
+                    return;
+                }
                 heldItem = fishingManager.inventoryController.GetSelectedItem();
             }
 
@@ -45,19 +50,19 @@ public class FishingInput : MonoBehaviour
             {
                 if (heldItem != null && heldItem.category == ItemCategory.Binhi)
                 {
-                    hitPond.TryPlantFish(heldItem);
+                    if (hitPond.TryPlantFish(heldItem))
+                    {
+                        fishingManager.inventoryController.ConsumeItemInSlot(fishingManager.inventoryController.allSlots[0], 1);
+                    }
                     return;
                 }
 
-                // CHANGED: Now we specifically check if there are MATURE fish, not just ANY fish!
-                if (hitPond.GetMatureFishCount() <= 0)
+                if (hitPond.fishList.Count <= 0)
                 {
-                    Debug.LogWarning("There are no mature fish ready to catch right now!");
+                    Debug.LogWarning("Pond is empty!");
                     return;
                 }
             }
-
-            // (I removed the strict "Fishing Rod" check that was blocking your animation!)
 
             if (fishingManager != null)
             {
@@ -76,14 +81,9 @@ public class FishingInput : MonoBehaviour
             if (holdTimer >= holdDuration)
             {
                 SetDropDirectionFromFacing();
-
-                if (animator != null)
-                    animator.SetTrigger("Drop");
-
-                if (fishingManager != null)
-                    fishingManager.TryStartFishing();
+                if (animator != null) animator.SetTrigger("Drop");
+                if (fishingManager != null) fishingManager.TryStartFishing();
             }
-
             isHolding = false;
             holdTimer = 0f;
         }
@@ -92,22 +92,14 @@ public class FishingInput : MonoBehaviour
     void SetDropDirectionFromFacing()
     {
         if (animator == null) return;
-
         float x = animator.GetFloat("LastInputX");
         float y = animator.GetFloat("LastInputY");
-
         if (Mathf.Abs(x) < 0.01f && Mathf.Abs(y) < 0.01f)
         {
             x = animator.GetFloat("InputX");
             y = animator.GetFloat("InputY");
         }
-
-        Vector2 snapped;
-        if (Mathf.Abs(x) > Mathf.Abs(y))
-            snapped = new Vector2(Mathf.Sign(x), 0f);
-        else
-            snapped = new Vector2(0f, Mathf.Sign(y));
-
+        Vector2 snapped = Mathf.Abs(x) > Mathf.Abs(y) ? new Vector2(Mathf.Sign(x), 0f) : new Vector2(0f, Mathf.Sign(y));
         animator.SetFloat("DropX", snapped.x);
         animator.SetFloat("DropY", snapped.y);
     }
