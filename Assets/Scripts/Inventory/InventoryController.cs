@@ -170,27 +170,27 @@ public class InventoryController : MonoBehaviour
                 Item itemData = slot.currentItem.GetComponent<Item>();
                 if (itemData != null)
                 {
+                    itemData.Id = entry.itemId;
                     itemData.currentPrice = entry.price;
                     itemData.qualityIndex = entry.qualityIndex;
 
-                    // --- THE TRUTH TELLER LOGS ---
-                    Debug.Log($"[LOAD TEST] Loaded Fish ID: {entry.itemId}. Saved Quality Index is: {entry.qualityIndex}");
+                    if (itemData.fishDataAsset != null)
+                    {
+                        // This magic line converts the saved number safely back to your exact list!
+                        FishData.FishType savedQuality = (FishData.FishType)entry.qualityIndex;
 
-                    if (itemData.fishDataAsset == null)
-                    {
-                        Debug.LogError($"[LOAD TEST FAILED] The Prefab for ID {entry.itemId} is missing its FishData Asset! It doesn't know what its divine sprite looks like. Go to the Project folder and assign it!");
-                    }
-                    else
-                    {
                         Sprite restoredSprite = itemData.fishDataAsset.normalSprite;
-                        if (entry.qualityIndex == 1) restoredSprite = itemData.fishDataAsset.goldenSprite;
-                        else if (entry.qualityIndex == 2) restoredSprite = itemData.fishDataAsset.mysticSprite;
-                        else if (entry.qualityIndex == 3) restoredSprite = itemData.fishDataAsset.divineSprite;
+
+                        if (savedQuality == FishData.FishType.Golden)
+                            restoredSprite = itemData.fishDataAsset.goldenSprite;
+                        else if (savedQuality == FishData.FishType.Mystic)
+                            restoredSprite = itemData.fishDataAsset.mysticSprite;
+                        else if (savedQuality == FishData.FishType.Divine)
+                            restoredSprite = itemData.fishDataAsset.divineSprite;
 
                         if (restoredSprite != null)
                         {
                             slot.currentItem.GetComponent<UnityEngine.UI.Image>().sprite = restoredSprite;
-                            Debug.Log("[LOAD TEST SUCCESS] Sprite restored perfectly!");
                         }
                     }
                 }

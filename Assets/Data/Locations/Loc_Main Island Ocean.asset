@@ -17,12 +17,14 @@ MonoBehaviour:
   rareChance: 25
   epicChance: 10
   legendaryChance: 5
-  normalChance: 60
-  goldenChance: 25
-  mysticChance: 10
-  divineChance: 5
+  normalChance: 80
+  goldenChance: 15
+  mysticChance: 4
+  divineChance: 1
   commonFish:
   - {fileID: 11400000, guid: b0d952116b03eaf43b0e0ecbe9edc6e6, type: 2}
+  - {fileID: 11400000, guid: 029b2e5776900084b894bad72ed080a7, type: 2}
+  - {fileID: 11400000, guid: f8f1c1acc648f7648aca3060b228dcfd, type: 2}
   rareFish: []
   epicFish: []
   legendaryFish: []

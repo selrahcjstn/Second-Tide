@@ -1053,6 +1053,8 @@ MonoBehaviour:
   inventorySize: 20
   itemPrefabs:
   - {fileID: 4959458678973427849, guid: a2175c96130f64f4e9c8a72c1f5ddb22, type: 3}
+  - {fileID: 6928508859431952593, guid: e3e9c7fa413373442b777b107ad60b91, type: 3}
+  - {fileID: 3218637875952553301, guid: 6272635c143e0a246a90f4d71ae3658c, type: 3}
   allSlots: []
 --- !u!4 &445983713 stripped
 Transform:

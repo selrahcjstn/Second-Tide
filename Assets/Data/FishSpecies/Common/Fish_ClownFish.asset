@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b48ea62ab78171747aeeb75572c1fd3d, type: 3}
+  m_Name: Fish_ClownFish
+  m_EditorClassIdentifier: Assembly-CSharp::FishData
+  fishName: ' Clown Fish'
+  itemId: 1
+  normalSprite: {fileID: -8737708671974110544, guid: 46345d951d2b1bc40a061e461be84126, type: 3}
+  goldenSprite: {fileID: 2983068324852436495, guid: 4c2fe3de8ca80424cbb0b4e37ac44a5f, type: 3}
+  mysticSprite: {fileID: 6621310476328091925, guid: 48f93c34bd6505845b2b810f3c7d95bf, type: 3}
+  divineSprite: {fileID: -7356620419367894271, guid: fd1998b530f1493408959e394bd00c4c, type: 3}
+  basePrice: 15
+  daysToMature: 3
+  isStarving: 0
+  rarity: 1
