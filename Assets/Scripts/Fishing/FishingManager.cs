@@ -115,21 +115,21 @@ public class FishingManager : MonoBehaviour
             species = GetRandomFromList(possibleFish);
         }
 
-        if (species == null)
+        if (species == null || species.itemPrefab == null)
         {
             CancelFishing("Nothing bit... The fish might not be fully grown yet!");
             return;
         }
 
-        // THE THRILL: Even in a pond, we roll for Quality (Normal, Golden, Mystic, Divine)!
         FishData.FishType quality = RollQuality();
-
         float price = species.basePrice * (float)quality * (float)species.rarity;
         Sprite look = GetSpriteByQuality(species, quality);
 
+        int realFishID = species.itemPrefab.GetComponent<Item>().Id;
+
         if (inventoryController != null)
         {
-            bool added = inventoryController.AddCaughtFish(species.itemId, look, price, (int)quality);
+            bool added = inventoryController.AddCaughtFish(realFishID, look, price, (int)quality);
             if (!added) Debug.LogWarning("Inventory full! Fish dropped.");
             else Debug.Log($"Caught a {quality} {species.fishName}! (Price: {price})");
         }
@@ -141,10 +141,23 @@ public class FishingManager : MonoBehaviour
     FishData FindFishDataById(int id)
     {
         if (currentLocation == null) return null;
-        if (currentLocation.commonFish != null) foreach (var f in currentLocation.commonFish) if (f.itemId == id) return f;
-        if (currentLocation.rareFish != null) foreach (var f in currentLocation.rareFish) if (f.itemId == id) return f;
-        if (currentLocation.epicFish != null) foreach (var f in currentLocation.epicFish) if (f.itemId == id) return f;
-        if (currentLocation.legendaryFish != null) foreach (var f in currentLocation.legendaryFish) if (f.itemId == id) return f;
+
+        if (currentLocation.commonFish != null)
+            foreach (var f in currentLocation.commonFish)
+                if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) return f;
+
+        if (currentLocation.rareFish != null)
+            foreach (var f in currentLocation.rareFish)
+                if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) return f;
+
+        if (currentLocation.epicFish != null)
+            foreach (var f in currentLocation.epicFish)
+                if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) return f;
+
+        if (currentLocation.legendaryFish != null)
+            foreach (var f in currentLocation.legendaryFish)
+                if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) return f;
+
         return null;
     }
 

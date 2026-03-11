@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
+  m_Name: Steelhead_Rod
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  itemPrefab: {fileID: 2799396224942521617, guid: b0294d17acee6e944a39e2ea4d83ab8f, type: 3}
+  itemName: 'Steelhead Rod '
+  itemPrice: 1000
+  itemIcon: {fileID: 5283957690719364038, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
+  itemDescription: Reinforced with industrial steel to handle heavier tension. It
+    provides a 10% boost to Rare fish rates and a 5% higher chance for Golden quality
+    catches.

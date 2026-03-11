@@ -51,8 +51,15 @@ public class ShopManager : MonoBehaviour
         rightPanel.ShowItem(itemsForSale[itemIndex]);
     }
 
-    private void Start()
+    private void OnEnable()
     {
-        PopulateShop();
+        if (stripImages.Count == 0)
+        {
+            PopulateShop();
+        }
+        else if (itemsForSale.Length > 0)
+        {
+            ActivateItem(0);
+        }
     }
 }

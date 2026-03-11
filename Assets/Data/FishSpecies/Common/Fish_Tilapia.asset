@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fish_Tilapia
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: Tialpia
-  itemId: 2
+  itemPrefab: {fileID: 3218637875952553301, guid: 6272635c143e0a246a90f4d71ae3658c, type: 3}
   normalSprite: {fileID: -1786142694776496685, guid: 92aa637bd99906d43b07612f7726a566, type: 3}
   goldenSprite: {fileID: -6380613162911660934, guid: 35571ebff78038e4eaf8d0cb73fd0971, type: 3}
   mysticSprite: {fileID: -5687353128949373611, guid: 221731122e524bc42bc7091348bc24fe, type: 3}

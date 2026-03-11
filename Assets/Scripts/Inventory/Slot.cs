@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using TMPro;
+using UnityEngine.UI;
 
 public class Slot : MonoBehaviour, IDropHandler
 {
@@ -88,6 +89,15 @@ public class Slot : MonoBehaviour, IDropHandler
         else
         {
             stackText.text = "";
+        }
+    }
+
+    public void SetHighlight(bool isSelected)
+    {
+        Image bgImage = GetComponent<Image>();
+        if (bgImage != null)
+        {
+            bgImage.color = isSelected ? new Color32(255, 215, 0, 255) : Color.white;
         }
     }
 }

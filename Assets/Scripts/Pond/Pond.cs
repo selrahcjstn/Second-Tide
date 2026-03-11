@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// NEW: This small class gives every single fish its own personal timer!
 [System.Serializable]
 public class PlantedFish
 {
@@ -11,7 +10,6 @@ public class PlantedFish
 
 public class Pond : MonoBehaviour
 {
-    // CHANGED: We now store PlantedFish objects instead of just flat integers
     public List<PlantedFish> fishList = new List<PlantedFish>();
     public int pondLevel = 1;
 
@@ -25,7 +23,6 @@ public class Pond : MonoBehaviour
         timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
     }
 
-    // NEW: A helper method to easily check exactly how many fish are mature TODAY
     public int GetMatureFishCount()
     {
         if (timeManager == null) return 0;
@@ -40,7 +37,7 @@ public class Pond : MonoBehaviour
 
     public bool TryPlantFish(Item item)
     {
-        if (item != null && item.category == ItemCategory.Binhi && item.fishDataAsset != null)
+        if (item != null && item.category == ItemCategory.Binhi && item.fishDataAsset != null && item.fishDataAsset.itemPrefab != null)
         {
             int spawnAmount = Random.Range(5, 11);
 
@@ -51,10 +48,11 @@ public class Pond : MonoBehaviour
                 int currentDay = timeManager != null ? timeManager.currentDay : 1;
                 int specificHarvestDay = currentDay + item.fishDataAsset.daysToMature;
 
-                // We add the fish, and stamp them with their specific harvest day!
+                int realFishID = item.fishDataAsset.itemPrefab.GetComponent<Item>().Id;
+
                 for (int i = 0; i < spawnAmount; i++)
                 {
-                    fishList.Add(new PlantedFish { fishID = item.fishDataAsset.itemId, harvestDay = specificHarvestDay });
+                    fishList.Add(new PlantedFish { fishID = realFishID, harvestDay = specificHarvestDay });
                 }
 
                 Debug.Log($"Planted! {spawnAmount} {item.fishDataAsset.fishName}s added. They will mature on Day {specificHarvestDay}!");
@@ -69,12 +67,10 @@ public class Pond : MonoBehaviour
         return false;
     }
 
-    // NEW: The FishingManager will call this to pull a mature fish out of the pond!
     public int CatchMatureFish()
     {
         if (timeManager == null) return -1;
 
-        // Find all fish that are ready to be caught
         List<PlantedFish> matureFish = new List<PlantedFish>();
         foreach (var fish in fishList)
         {
@@ -83,16 +79,14 @@ public class Pond : MonoBehaviour
 
         if (matureFish.Count > 0)
         {
-            // Pick a random mature fish from the pool
             int randomIndex = Random.Range(0, matureFish.Count);
             PlantedFish caughtFish = matureFish[randomIndex];
 
-            // Remove it from the main pond list
             fishList.Remove(caughtFish);
 
-            return caughtFish.fishID; // Hand the ID back to the fishing rod
+            return caughtFish.fishID;
         }
 
-        return -1; // No mature fish found
+        return -1;
     }
 }

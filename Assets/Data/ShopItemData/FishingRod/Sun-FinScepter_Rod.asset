@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
+  m_Name: Sun-FinScepter_Rod
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  itemPrefab: {fileID: 4580272151015215747, guid: 36301e5a9459bee469cd571da3f7431f, type: 3}
+  itemName: Sun-Fin Scepter
+  itemPrice: 2500
+  itemIcon: {fileID: -3053746318149306901, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
+  itemDescription: A radiant rod that glimmers like the noon sun. It offers a massive
+    25% boost to Rare fish encounters and a 20% increased chance for Golden quality
+    fish.

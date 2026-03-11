@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
+  m_Name: LunarTideBringe_Rod
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  itemPrefab: {fileID: 2130159475695120620, guid: 21645cb598cd4164db21fb82b39afdbf, type: 3}
+  itemName: Lunar Tide Bringer
+  itemPrice: 100000
+  itemIcon: {fileID: -4114765383027463399, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
+  itemDescription: The ultimate artifact of the tides. It balances the waters, granting
+    a flat 25% chance for every Rarity level and a 10% total chance to reel in Divine
+    quality fish.

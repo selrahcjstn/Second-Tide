@@ -4,7 +4,7 @@ using UnityEngine;
 public class FishData : ScriptableObject
 {
     public string fishName;
-    public int itemId;
+    public GameObject itemPrefab;
 
     [Header("Sprites by Quality")]
     public Sprite normalSprite;
@@ -16,8 +16,8 @@ public class FishData : ScriptableObject
     public float basePrice;
 
     [Header("Farming Mechanics")]
-    public int daysToMature = 3; 
-    public bool isStarving = false; 
+    public int daysToMature = 3;
+    public bool isStarving = false;
 
     public enum Rarity { Common = 1, Rare = 2, Epic = 5, Legendary = 10 }
     public Rarity rarity;

@@ -16,6 +16,9 @@ public class InventoryController : MonoBehaviour
     public GameObject[] itemPrefabs;
     public List<Slot> allSlots = new List<Slot>();
 
+    [Header("Hotbar Selection")]
+    public int selectedHotbarIndex = 0;
+
     void Awake()
     {
         itemDictionary = Object.FindFirstObjectByType<ItemDictionary>();
@@ -23,6 +26,35 @@ public class InventoryController : MonoBehaviour
         {
             itemDictionary.BuildDictionary(itemPrefabs);
             BuildEmptySlots();
+        }
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Alpha1)) SelectHotbarSlot(0);
+        if (Input.GetKeyDown(KeyCode.Alpha2)) SelectHotbarSlot(1);
+        if (Input.GetKeyDown(KeyCode.Alpha3)) SelectHotbarSlot(2);
+        if (Input.GetKeyDown(KeyCode.Alpha4)) SelectHotbarSlot(3);
+        if (Input.GetKeyDown(KeyCode.Alpha5)) SelectHotbarSlot(4);
+
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
+        if (scroll > 0f) SelectHotbarSlot(selectedHotbarIndex - 1);
+        if (scroll < 0f) SelectHotbarSlot(selectedHotbarIndex + 1);
+    }
+
+    public void SelectHotbarSlot(int index)
+    {
+        if (index < 0) index = 4;
+        if (index > 4) index = 0;
+
+        selectedHotbarIndex = index;
+
+        for (int i = 0; i < 5; i++)
+        {
+            if (i < allSlots.Count && allSlots[i] != null)
+            {
+                allSlots[i].SetHighlight(i == selectedHotbarIndex);
+            }
         }
     }
 
@@ -42,6 +74,8 @@ public class InventoryController : MonoBehaviour
                 slot.UpdateSlotUI();
             }
         }
+
+        SelectHotbarSlot(0);
     }
 
     private void ClearSlots()
@@ -231,9 +265,9 @@ public class InventoryController : MonoBehaviour
 
     public Item GetSelectedItem()
     {
-        if (allSlots.Count > 0 && allSlots[0].currentItem != null)
+        if (selectedHotbarIndex < allSlots.Count && allSlots[selectedHotbarIndex].currentItem != null)
         {
-            return allSlots[0].currentItem.GetComponent<Item>();
+            return allSlots[selectedHotbarIndex].currentItem.GetComponent<Item>();
         }
         return null;
     }

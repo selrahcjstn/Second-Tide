@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
   m_Name: Bangus_Roe
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  itemPrefab: {fileID: 1332562073440555340, guid: bcf7369df54b56f41ae1561da21be085, type: 3}
   itemName: Bangus Roe
   itemPrice: 60
   itemIcon: {fileID: 5672876606454920009, guid: c8d1ee66ac482b54b870ce175464420d, type: 3}

@@ -54,13 +54,11 @@ public class GameController : MonoBehaviour
             pondList.Add(new PondSaveData()
             {
                 pondName = pond.gameObject.name,
-                // CHANGED: We now save the list of PlantedFish objects!
                 fishList = new List<PlantedFish>(pond.fishList),
                 pondLevel = pond.pondLevel
             });
         }
 
-        // 2. CREATE THE SAVE FILE DATA
         SaveData data = new SaveData()
         {
             playerPosition = playerTransform.position,
@@ -69,7 +67,7 @@ public class GameController : MonoBehaviour
             currentDay = timeManager != null ? timeManager.currentDay : 1,
             timeOfDay = timeManager != null ? timeManager.timeOfDay : 6f,
             currentGold = timeManager != null ? timeManager.currentGold : 0,
-            pondsData = pondList // Save the ponds!
+            pondsData = pondList 
         };
 
         File.WriteAllText(saveLocation, JsonUtility.ToJson(data));
@@ -108,21 +106,16 @@ public class GameController : MonoBehaviour
                 timeManager.currentGold = saveData.currentGold;
             }
 
-            // LOAD THE POND DATA
-            if (saveData.pondsData != null)
+            if (timeManager != null)
             {
-                Pond[] allPonds = Object.FindObjectsByType<Pond>(FindObjectsSortMode.None);
-                foreach (Pond pond in allPonds)
-                {
-                    // Find the saved data for this specific pond by its GameObject name
-                    PondSaveData savedPond = saveData.pondsData.Find(p => p.pondName == pond.gameObject.name);
+                timeManager.currentDay = saveData.currentDay <= 0 ? 1 : saveData.currentDay;
+                timeManager.timeOfDay = saveData.timeOfDay;
+                timeManager.currentGold = saveData.currentGold;
 
-                    if (savedPond != null)
-                    {
-                        // CHANGED: Load the list of PlantedFish objects!
-                        pond.fishList = new List<PlantedFish>(savedPond.fishList);
-                        pond.pondLevel = savedPond.pondLevel;
-                    }
+                PlayerCoins coinUI = Object.FindFirstObjectByType<PlayerCoins>();
+                if (coinUI != null)
+                {
+                    coinUI.UpdateCoinDisplay();
                 }
             }
         }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fish_ClownFish
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: ' Clown Fish'
-  itemId: 1
+  itemPrefab: {fileID: 6928508859431952593, guid: e3e9c7fa413373442b777b107ad60b91, type: 3}
   normalSprite: {fileID: -8737708671974110544, guid: 46345d951d2b1bc40a061e461be84126, type: 3}
   goldenSprite: {fileID: 2983068324852436495, guid: 4c2fe3de8ca80424cbb0b4e37ac44a5f, type: 3}
   mysticSprite: {fileID: 6621310476328091925, guid: 48f93c34bd6505845b2b810f3c7d95bf, type: 3}
