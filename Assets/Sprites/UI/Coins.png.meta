@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 09f60e4d7fb9eab4ca72dce432502901
+guid: fb30dce79b9e07547a31af14e6ccf2ed
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3547523828866080421
-    second: Hotbar_0
+      213: -2322180950842035098
+    second: Coins_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +113,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Hotbar_0
+      name: Coins_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 512
-        height: 80
+        width: 16
+        height: 16
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5aedbc370265b3130800000000000000
-      internalID: 3547523828866080421
+      spriteID: 664b1e88ab4f5cfd0800000000000000
+      internalID: -2322180950842035098
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 75521d3243b19d248a5ec90f21f6ec2d
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Hotbar_0: 3547523828866080421
+      Coins_0: -2322180950842035098
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

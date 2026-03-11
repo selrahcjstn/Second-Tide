@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3c0cb4c3a0002ec43ad7b738a1dfb704
+guid: 3d1b24b5232dedb4d89ef6ec66660715
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1913581508140411727
-    second: Strips_0
+      213: 398787571648073596
+    second: CoinSlot_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +113,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Strips_0
+      name: CoinSlot_0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 22
-        width: 162
-        height: 63
+        x: 0
+        y: 0
+        width: 80
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 22, y: 5, z: 8, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1b4d886c1c79175e0800000000000000
-      internalID: -1913581508140411727
+      spriteID: c7f8cecfe27c88500800000000000000
+      internalID: 398787571648073596
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: dc0c37a00eba03e4895e5d32ed81bec7
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Strips_0: -1913581508140411727
+      CoinSlot_0: 398787571648073596
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
