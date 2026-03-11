@@ -21,6 +21,8 @@ public class FishingManager : MonoBehaviour
     public enum FishingState { Idle, Waiting, Reacting }
     public FishingState currentState = FishingState.Idle;
 
+    public FishingRodData equippedRod;
+
     private Coroutine fishingCoroutine;
     private Vector3 startingPosition;
     private bool hasClickedToCatch = false;
@@ -170,19 +172,49 @@ public class FishingManager : MonoBehaviour
 
     FishData.Rarity RollRarity()
     {
+        // THE 100k COIN GOD-TIER BUFF:
+        if (equippedRod != null && equippedRod.isLunarRod)
+        {
+            int lunarRoll = Random.Range(0, 100);
+
+            // 10% Rare, 30% Epic, 60% Legendary! ZERO Common!
+            if (lunarRoll < 10) return FishData.Rarity.Rare;
+            if (lunarRoll < 40) return FishData.Rarity.Epic;
+            return FishData.Rarity.Legendary;
+        }
+
         int roll = Random.Range(0, 100);
-        if (roll < currentLocation.commonChance) return FishData.Rarity.Common; roll -= currentLocation.commonChance;
-        if (roll < currentLocation.rareChance) return FishData.Rarity.Rare; roll -= currentLocation.rareChance;
-        if (roll < currentLocation.epicChance) return FishData.Rarity.Epic; return FishData.Rarity.Legendary;
+
+        int rareChance = currentLocation.rareChance + (equippedRod != null ? equippedRod.rareBonus : 0);
+        int epicChance = currentLocation.epicChance + (equippedRod != null ? equippedRod.epicBonus : 0);
+        int legendaryChance = currentLocation.legendaryChance + (equippedRod != null ? equippedRod.legendaryBonus : 0);
+
+        int commonChance = 100 - (rareChance + epicChance + legendaryChance);
+
+        if (roll < commonChance) return FishData.Rarity.Common;
+        roll -= commonChance;
+        if (roll < rareChance) return FishData.Rarity.Rare;
+        roll -= rareChance;
+        if (roll < epicChance) return FishData.Rarity.Epic;
+        return FishData.Rarity.Legendary;
     }
 
     FishData.FishType RollQuality()
     {
         int roll = Random.Range(0, 100);
-        if (roll < currentLocation.normalChance) return FishData.FishType.Normal; roll -= currentLocation.normalChance;
-        if (roll < currentLocation.goldenChance) return FishData.FishType.Golden; roll -= currentLocation.goldenChance;
-        if (roll < currentLocation.mysticChance) return FishData.FishType.Mystic; roll -= currentLocation.mysticChance;
-        if (roll < currentLocation.divineChance) return FishData.FishType.Divine; return FishData.FishType.Normal;
+
+        int goldenChance = currentLocation.goldenChance + (equippedRod != null ? equippedRod.goldenBonus : 0);
+        int mysticChance = currentLocation.mysticChance + (equippedRod != null ? equippedRod.mysticBonus : 0);
+        int divineChance = currentLocation.divineChance + (equippedRod != null ? equippedRod.divineBonus : 0);
+
+        int normalChance = 100 - (goldenChance + mysticChance + divineChance);
+
+        if (roll < normalChance) return FishData.FishType.Normal;
+        roll -= normalChance;
+        if (roll < goldenChance) return FishData.FishType.Golden;
+        roll -= goldenChance;
+        if (roll < mysticChance) return FishData.FishType.Mystic;
+        return FishData.FishType.Divine;
     }
 
     List<FishData> GetListByRarity(FishData.Rarity r)
@@ -222,6 +254,7 @@ public class FishingManager : MonoBehaviour
     {
         if (clickedPond != null)
         {
+            currentLocation = pondLocation;
             currentLocation = pondLocation;
             forceCommonOnly = false;
             currentPond = clickedPond;

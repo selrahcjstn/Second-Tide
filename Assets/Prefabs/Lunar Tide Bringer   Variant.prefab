@@ -96,6 +96,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -4114765383027463399, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
+    - target: {fileID: 8578005205006357500, guid: 38f62e5352c196e40aba083cfc381907, type: 3}
+      propertyPath: rodDataAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 207770fb89e31aa4c84538cc73bcfd09, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

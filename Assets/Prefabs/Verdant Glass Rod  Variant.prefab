@@ -92,6 +92,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Verdant Glass Rod  Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 7723668547931696460, guid: 36301e5a9459bee469cd571da3f7431f, type: 3}
+      propertyPath: rodDataAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: b2a6e3536442f2349b4216f9d57eaf11, type: 2}
     - target: {fileID: 9204396141511257733, guid: 36301e5a9459bee469cd571da3f7431f, type: 3}
       propertyPath: m_Sprite
       value: 

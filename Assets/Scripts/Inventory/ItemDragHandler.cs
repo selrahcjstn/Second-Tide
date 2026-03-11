@@ -23,11 +23,9 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     public void OnBeginDrag(PointerEventData eventData)
     {
         OriginalSlot = GetComponentInParent<Slot>();
-
         if (OriginalSlot == null) return;
 
         transform.SetParent(dragLayer, true);
-
         canvasGroup.blocksRaycasts = false;
         canvasGroup.alpha = 0.6f;
     }
@@ -42,6 +40,25 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
 
+        Item item = GetComponent<Item>();
+
+        if (!EventSystem.current.IsPointerOverGameObject())
+        {
+            if (item != null && item.isUndroppable)
+            {
+                if (OriginalSlot != null)
+                {
+                    SnapToSlot(OriginalSlot);
+                    OriginalSlot.currentItem = gameObject;
+                }
+                return;
+            }
+
+            if (OriginalSlot != null) OriginalSlot.currentItem = null;
+            Destroy(gameObject);
+            return;
+        }
+
         Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Collider2D[] hits = Physics2D.OverlapPointAll(mouseWorldPos);
 
@@ -50,8 +67,6 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             Pond pond = hit.GetComponent<Pond>();
             if (pond != null)
             {
-                Item item = GetComponent<Item>();
-
                 if (pond.TryPlantFish(item, OriginalSlot))
                 {
                     return;
@@ -72,9 +87,7 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     public void SnapToSlot(Slot slot)
     {
         if (slot == null) return;
-
         transform.SetParent(slot.transform, false);
-
         RectTransform rt = GetComponent<RectTransform>();
         if (rt != null)
         {

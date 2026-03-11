@@ -12,11 +12,11 @@ public class FishingInput : MonoBehaviour
 
     float holdTimer;
     bool isHolding;
+    Item heldItem;
 
     void Awake()
     {
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
     }
 
     void Update()
@@ -31,23 +31,20 @@ public class FishingInput : MonoBehaviour
         Collider2D waterHit = Physics2D.OverlapCircle(detectionPoint.position, detectionRadius, waterEdgeLayer);
         bool isAtEdge = waterHit != null;
 
+        if (fishingManager != null && fishingManager.inventoryController != null)
+        {
+            heldItem = fishingManager.inventoryController.GetSelectedItem();
+        }
+
         if (Mouse.current.leftButton.wasPressedThisFrame && isAtEdge)
         {
             Pond hitPond = waterHit.GetComponent<Pond>();
-            Item heldItem = null;
             Slot activeSlot = null;
 
             if (fishingManager != null && fishingManager.inventoryController != null)
             {
-                if (fishingManager.inventoryController.IsInventoryFull())
-                {
-                    Debug.LogWarning("Inventory is full!");
-                    return;
-                }
-
                 int selectedIdx = fishingManager.inventoryController.selectedHotbarIndex;
                 activeSlot = fishingManager.inventoryController.allSlots[selectedIdx];
-                heldItem = fishingManager.inventoryController.GetSelectedItem();
             }
 
             if (hitPond != null)
@@ -58,17 +55,10 @@ public class FishingInput : MonoBehaviour
                     return;
                 }
 
-                if (hitPond.fishList.Count <= 0)
-                {
-                    Debug.LogWarning("Pond is empty!");
-                    return;
-                }
+                if (hitPond.fishList.Count <= 0) return;
             }
 
-            if (fishingManager != null)
-            {
-                fishingManager.SetDynamicLocation(hitPond);
-            }
+            if (fishingManager != null) fishingManager.SetDynamicLocation(hitPond);
 
             isHolding = true;
             holdTimer = 0f;
@@ -81,9 +71,13 @@ public class FishingInput : MonoBehaviour
         {
             if (holdTimer >= holdDuration)
             {
-                SetDropDirectionFromFacing();
-                if (animator != null) animator.SetTrigger("Drop");
-                if (fishingManager != null) fishingManager.TryStartFishing();
+                if (heldItem != null && heldItem.category == ItemCategory.Rod)
+                {
+                    fishingManager.equippedRod = heldItem.rodDataAsset;
+                    SetDropDirectionFromFacing();
+                    if (animator != null) animator.SetTrigger("Drop");
+                    if (fishingManager != null) fishingManager.TryStartFishing();
+                }
             }
             isHolding = false;
             holdTimer = 0f;

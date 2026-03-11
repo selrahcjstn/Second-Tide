@@ -8,6 +8,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7584680798709044338, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
+      propertyPath: Id
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -7584680798709044338, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
+      propertyPath: category
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -7584680798709044338, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
+      propertyPath: rodDataAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: e0fddf87251fb2e43ba0074a3302e111, type: 2}
     - target: {fileID: 157242149130922055, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
       propertyPath: m_Sprite
       value: 

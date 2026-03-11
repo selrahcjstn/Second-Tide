@@ -16,6 +16,6 @@ MonoBehaviour:
   itemName: 'Steelhead Rod '
   itemPrice: 1000
   itemIcon: {fileID: 5283957690719364038, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
-  itemDescription: Reinforced with industrial steel to handle heavier tension. It
-    provides a 10% boost to Rare fish rates and a 5% higher chance for Golden quality
-    catches.
+  itemDescription: Forged from reinforced steel to handle heavier tension. It provides
+    a solid +15% boost to Rare fish encounters and a +10% chance for Golden quality
+    fish.

@@ -11,6 +11,7 @@ public class InventoryController : MonoBehaviour
     public Transform hotbarUI;
     public GameObject slotPrefab;
     public int inventorySize = 20;
+    public int startingRodID = -1; 
 
     [Header("Item Prefabs")]
     public GameObject[] itemPrefabs;
@@ -345,5 +346,13 @@ public class InventoryController : MonoBehaviour
             slot.currentItem = null;
         }
         slot.UpdateSlotUI();
+    }
+
+    void Start()
+    {
+        if (startingRodID != -1 && GetInventoryItems().Count == 0)
+        {
+            AddItemToInventory(startingRodID, 0, 0, 1);
+        }
     }
 }

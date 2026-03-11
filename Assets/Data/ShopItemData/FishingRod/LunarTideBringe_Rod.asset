@@ -16,6 +16,6 @@ MonoBehaviour:
   itemName: Lunar Tide Bringer
   itemPrice: 100000
   itemIcon: {fileID: -4114765383027463399, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
-  itemDescription: The ultimate artifact of the tides. It balances the waters, granting
-    a flat 25% chance for every Rarity level and a 10% total chance to reel in Divine
-    quality fish.
+  itemDescription: The ultimate artifact of the sea. It guarantees no Common fish
+    will ever bite, and provides a massive +20% boost to Golden and Mystic qualities,
+    alongside a +15% chance for Divine leviathans.

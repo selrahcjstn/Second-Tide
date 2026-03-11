@@ -12,6 +12,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -1163466582381839125, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
+    - target: {fileID: 1897027605887236949, guid: 44a0cd331e4644948a9b3ef8ae3388fe, type: 3}
+      propertyPath: Id
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1897027605887236949, guid: 44a0cd331e4644948a9b3ef8ae3388fe, type: 3}
+      propertyPath: category
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1897027605887236949, guid: 44a0cd331e4644948a9b3ef8ae3388fe, type: 3}
+      propertyPath: rodDataAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 14df12b50df03d54ab0b63881f44f5e9, type: 2}
     - target: {fileID: 5686927374016808090, guid: 44a0cd331e4644948a9b3ef8ae3388fe, type: 3}
       propertyPath: m_Name
       value: Blood-Moon Glass Rod Variant

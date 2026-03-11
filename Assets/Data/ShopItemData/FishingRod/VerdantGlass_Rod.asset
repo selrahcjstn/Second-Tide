@@ -17,5 +17,5 @@ MonoBehaviour:
   itemPrice: 10000
   itemIcon: {fileID: -4114765383027463399, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
   itemDescription: Crafted from enchanted emerald glass that resonates with deep-water
-    life. It grants a 20% boost to Epic fish rates and a 10% chance for Mystic quality
-    fish.
+    life. It grants a huge +30% boost to both Epic species and Golden quality, plus
+    a +10% chance for Mystic and +5% chance for Divine catches.

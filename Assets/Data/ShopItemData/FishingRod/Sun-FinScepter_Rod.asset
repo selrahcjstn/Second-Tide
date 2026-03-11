@@ -16,6 +16,6 @@ MonoBehaviour:
   itemName: Sun-Fin Scepter
   itemPrice: 2500
   itemIcon: {fileID: -3053746318149306901, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
-  itemDescription: A radiant rod that glimmers like the noon sun. It offers a massive
-    25% boost to Rare fish encounters and a 20% increased chance for Golden quality
-    fish.
+  itemDescription: A radiant rod that glimmers warmly in the daylight. It offers
+    a massive +25% boost to Rare fish rates and a +20% chance for Golden quality
+    catches.

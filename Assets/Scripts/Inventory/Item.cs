@@ -5,7 +5,8 @@ public enum ItemCategory
     None,
     Fish,
     Binhi,
-    Material
+    Material,
+    Rod
 }
 
 public class Item : MonoBehaviour
@@ -15,8 +16,11 @@ public class Item : MonoBehaviour
     public int stackSize = 1;
     public int maxStackSize = 64;
 
+    public bool isUndroppable = false;
+
     [Header("Dynamic Data")]
     public float currentPrice;
     public int qualityIndex;
-    public FishData fishDataAsset; 
+    public FishData fishDataAsset;
+    public FishingRodData rodDataAsset;
 }

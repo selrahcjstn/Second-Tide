@@ -2284,6 +2284,7 @@ MonoBehaviour:
   pondLocation: {fileID: 0}
   biteIndicator: {fileID: 0}
   currentState: 0
+  equippedRod: {fileID: 0}
 --- !u!4 &421771209
 Transform:
   m_ObjectHideFlags: 0
@@ -2364,6 +2365,7 @@ MonoBehaviour:
   hotbarUI: {fileID: 1237028988}
   slotPrefab: {fileID: 4485478880727233263, guid: 5702484ef602dc84294e81eb24f9ea3c, type: 3}
   inventorySize: 20
+  startingRodID: 11
   itemPrefabs:
   - {fileID: 4959458678973427849, guid: a2175c96130f64f4e9c8a72c1f5ddb22, type: 3}
   - {fileID: 6928508859431952593, guid: e3e9c7fa413373442b777b107ad60b91, type: 3}
@@ -8948,7 +8950,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 851799351}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.99989885
+  m_Size: 0.9999972
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -11358,6 +11360,7 @@ MonoBehaviour:
   pondLocation: {fileID: 11400000, guid: 8e472b4bfe8a5be4d8bd367df4cf8daf, type: 2}
   biteIndicator: {fileID: 0}
   currentState: 0
+  equippedRod: {fileID: 0}
 --- !u!70 &1763644352
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -29193,7 +29196,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.0000052824385}
+  m_AnchoredPosition: {x: 0, y: -0.00000046032568}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1791841168

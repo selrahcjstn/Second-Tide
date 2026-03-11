@@ -96,6 +96,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -3053746318149306901, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
+    - target: {fileID: 5928316002540226004, guid: 3f18febfa12f5ab44a2b3c69e941efa6, type: 3}
+      propertyPath: Id
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5928316002540226004, guid: 3f18febfa12f5ab44a2b3c69e941efa6, type: 3}
+      propertyPath: category
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5928316002540226004, guid: 3f18febfa12f5ab44a2b3c69e941efa6, type: 3}
+      propertyPath: rodDataAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: ccf438f354ae35b4990b3d9a2301d845, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

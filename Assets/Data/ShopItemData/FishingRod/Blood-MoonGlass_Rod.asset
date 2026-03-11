@@ -16,6 +16,6 @@ MonoBehaviour:
   itemName: Blood-Mooon Glass Rod
   itemPrice: 20000
   itemIcon: {fileID: -1163466582381839125, guid: 3258d172088bd024ab39e1aae2372546, type: 3}
-  itemDescription: A crimson rod that pulses with lunar energy. It provides a 5%
-    boost to Legendary fish rates, a 25% boost to Mystic quality, and a 2% increase
-    for Divine catches.
+  itemDescription: A crimson rod that pulses with lunar energy, built to hunt monsters.
+    It provides a +15% boost to Epic and Legendary rates, a massive +35% boost to
+    Mystic quality, and a +10% chance for Divine catches.
