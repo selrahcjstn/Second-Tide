@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
   m_Name: Tilapia_Roe
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
-  itemName: 
-  itemPrice: 0
-  itemIcon: {fileID: 0}
-  itemDescription: 
+  itemName: Tilapia Roe
+  itemPrice: 30
+  itemIcon: {fileID: 2915851537154566844, guid: 786157fd243fbd447a1c74f54dc55bb2, type: 3}
+  itemDescription: Hardy and fast-growing starter eggs. Spawns 5 to 10 Tilapia in
+    your pond.

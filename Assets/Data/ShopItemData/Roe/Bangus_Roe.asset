@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
   m_Name: Bangus_Roe
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
-  itemName: 
-  itemPrice: 0
-  itemIcon: {fileID: 0}
-  itemDescription: 
+  itemName: Bangus Roe
+  itemPrice: 60
+  itemIcon: {fileID: 5672876606454920009, guid: c8d1ee66ac482b54b870ce175464420d, type: 3}
+  itemDescription: Premium, high-profit eggs for experienced anglers. Spawns 5 to
+    10 Bangus in your pond.

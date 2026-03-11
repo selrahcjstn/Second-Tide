@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
   m_Name: ClownFish_Roe
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
-  itemName: 
-  itemPrice: 0
-  itemIcon: {fileID: 0}
-  itemDescription: 
+  itemName: Clown Fish Roe
+  itemPrice: 45
+  itemIcon: {fileID: -1834584360087570988, guid: 27a1a3a1f538eb84481e0889c19c9cc6, type: 3}
+  itemDescription: Vibrant orange eggs that are easy to raise. Spawns 5 to 10 Clown
+    Fish in your pond.
