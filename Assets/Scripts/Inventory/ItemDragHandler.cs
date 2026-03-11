@@ -43,7 +43,6 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         canvasGroup.alpha = 1f;
 
         Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-
         Collider2D[] hits = Physics2D.OverlapPointAll(mouseWorldPos);
 
         foreach (Collider2D hit in hits)
@@ -53,14 +52,8 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             {
                 Item item = GetComponent<Item>();
 
-                if (pond.TryPlantFish(item))
+                if (pond.TryPlantFish(item, OriginalSlot))
                 {
-                    if (OriginalSlot != null)
-                    {
-                        OriginalSlot.currentItem = null;
-                    }
-
-                    Destroy(gameObject);
                     return;
                 }
             }
@@ -75,7 +68,6 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             }
         }
     }
-
 
     public void SnapToSlot(Slot slot)
     {

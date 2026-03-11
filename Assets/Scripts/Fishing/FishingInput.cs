@@ -35,6 +35,7 @@ public class FishingInput : MonoBehaviour
         {
             Pond hitPond = waterHit.GetComponent<Pond>();
             Item heldItem = null;
+            Slot activeSlot = null;
 
             if (fishingManager != null && fishingManager.inventoryController != null)
             {
@@ -43,6 +44,9 @@ public class FishingInput : MonoBehaviour
                     Debug.LogWarning("Inventory is full!");
                     return;
                 }
+
+                int selectedIdx = fishingManager.inventoryController.selectedHotbarIndex;
+                activeSlot = fishingManager.inventoryController.allSlots[selectedIdx];
                 heldItem = fishingManager.inventoryController.GetSelectedItem();
             }
 
@@ -50,10 +54,7 @@ public class FishingInput : MonoBehaviour
             {
                 if (heldItem != null && heldItem.category == ItemCategory.Binhi)
                 {
-                    if (hitPond.TryPlantFish(heldItem))
-                    {
-                        fishingManager.inventoryController.ConsumeItemInSlot(fishingManager.inventoryController.allSlots[0], 1);
-                    }
+                    hitPond.TryPlantFish(heldItem, activeSlot);
                     return;
                 }
 
