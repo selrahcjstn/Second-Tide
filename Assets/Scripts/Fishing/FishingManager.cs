@@ -18,6 +18,7 @@ public class FishingManager : MonoBehaviour
 
     [Header("Visuals")]
     public GameObject biteIndicator;
+
     public enum FishingState { Idle, Waiting, Reacting }
     public FishingState currentState = FishingState.Idle;
 
@@ -94,6 +95,7 @@ public class FishingManager : MonoBehaviour
             timer += Time.deltaTime;
             yield return null;
         }
+
         CancelFishing("Too slow! The fish got away...", IconType.Alert);
     }
 
@@ -105,9 +107,17 @@ public class FishingManager : MonoBehaviour
         if (currentPond != null)
         {
             int caughtID = currentPond.CatchMatureFish();
-            if (caughtID != -1)
+            if (caughtID == -1)
             {
-                species = FindFishDataById(caughtID);
+                CancelFishing("No mature fish in this pond yet.", IconType.Alert);
+                return;
+            }
+
+            species = FindFishDataById(caughtID);
+            if (species == null || species.itemPrefab == null)
+            {
+                CancelFishing("Fish data missing for this pond fish.", IconType.Cross);
+                return;
             }
         }
         else
@@ -197,7 +207,7 @@ public class FishingManager : MonoBehaviour
         if (roll < commonChance) return FishData.Rarity.Common;
         roll -= commonChance;
         if (roll < rareChance) return FishData.Rarity.Rare;
-        roll -= rareChance;
+        roll -= commonChance;
         if (roll < epicChance) return FishData.Rarity.Epic;
         return FishData.Rarity.Legendary;
     }
@@ -242,22 +252,26 @@ public class FishingManager : MonoBehaviour
 
     FishData GetRandomFromList(List<FishData> list) => (list != null && list.Count > 0) ? list[Random.Range(0, list.Count)] : null;
 
-    // Notice we pass the enum 'IconType' here now!
     public void CancelFishing(string msg, IconType iconType)
     {
         if (fishingCoroutine != null) { StopCoroutine(fishingCoroutine); fishingCoroutine = null; }
         if (biteIndicator != null) biteIndicator.SetActive(false);
         currentState = FishingState.Idle;
-        if (animator != null) { animator.SetBool("IsFishing", false); animator.SetTrigger("Cancel"); }
 
-        if (NotificationManager.Instance != null) NotificationManager.Instance.ShowNotification(msg, iconType);
+        if (animator != null)
+        {
+            animator.SetBool("IsFishing", false);
+            animator.SetTrigger("Cancel");
+        }
+
+        if (NotificationManager.Instance != null)
+            NotificationManager.Instance.ShowNotification(msg, iconType);
     }
 
     public void SetDynamicLocation(Pond clickedPond)
     {
         if (clickedPond != null)
         {
-            currentLocation = pondLocation;
             currentLocation = pondLocation;
             forceCommonOnly = false;
             currentPond = clickedPond;

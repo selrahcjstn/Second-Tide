@@ -54,8 +54,6 @@ public class FishingInput : MonoBehaviour
                     hitPond.TryPlantFish(heldItem, activeSlot);
                     return;
                 }
-
-                if (hitPond.fishList.Count <= 0) return;
             }
 
             if (fishingManager != null) fishingManager.SetDynamicLocation(hitPond);
@@ -73,12 +71,41 @@ public class FishingInput : MonoBehaviour
             {
                 if (heldItem != null && heldItem.category == ItemCategory.Rod)
                 {
+                    Pond pondToCheck = null;
+
+                    if (isAtEdge && waterHit != null)
+                        pondToCheck = waterHit.GetComponent<Pond>();
+
+                    if (pondToCheck != null)
+                    {
+                        if (pondToCheck.fishList == null || pondToCheck.fishList.Count == 0)
+                        {
+                            if (NotificationManager.Instance != null)
+                                NotificationManager.Instance.ShowNotification("Pond is empty.", IconType.Cross);
+
+                            isHolding = false;
+                            holdTimer = 0f;
+                            return;
+                        }
+
+                        if (pondToCheck.GetMatureFishCount() <= 0)
+                        {
+                            if (NotificationManager.Instance != null)
+                                NotificationManager.Instance.ShowNotification("No fish ready to harvest yet.", IconType.Cross);
+
+                            isHolding = false;
+                            holdTimer = 0f;
+                            return;
+                        }
+                    }
+
                     fishingManager.equippedRod = heldItem.rodDataAsset;
                     SetDropDirectionFromFacing();
                     if (animator != null) animator.SetTrigger("Drop");
                     if (fishingManager != null) fishingManager.TryStartFishing();
                 }
             }
+
             isHolding = false;
             holdTimer = 0f;
         }

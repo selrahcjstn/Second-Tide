@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c71246498b1315042a2ff844416e397e
+guid: b33d7b27225fe164a8932e3d8c718e05
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6689793761368241967
-    second: Cliff_0
+      213: -6071004191159956420
+    second: Cliff 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,10 +126,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f277afe5bfbe6dc50800000000000000
-      internalID: 6689793761368241967
+      spriteID: 1a0b6f426d2c1784e965c0aa1897fc5d
+      internalID: -495727700
       vertices: []
       indices: 
       edges: []
@@ -150,8 +150,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ba2d10f634f1e8e4890c2ca43ec017a1
-      internalID: 146613367
+      spriteID: 1d201349460498646990a0ffb68b105f
+      internalID: -1771483268
       vertices: []
       indices: 
       edges: []
@@ -172,8 +172,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7d941c37b417df4db8308f74e57e972
-      internalID: -2139992907
+      spriteID: 6a97416b2cd317b428dbdd1709f64c10
+      internalID: 1461996470
       vertices: []
       indices: 
       edges: []
@@ -194,8 +194,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93ced2a17d3b8c048ab65c2e9b409f47
-      internalID: 1941097347
+      spriteID: 04624b7e1defdce42a87d5e0135deaf4
+      internalID: 1182373570
       vertices: []
       indices: 
       edges: []
@@ -216,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a81f1082217bf940bdb60558013ff28
-      internalID: -698169858
+      spriteID: 047a6423ac17170419ab6b45db908a70
+      internalID: -38763702
       vertices: []
       indices: 
       edges: []
@@ -238,14 +238,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a036ba466613e747aca1187d4effaf8
-      internalID: -1123911413
+      spriteID: 8c8a4ae3f2993b6458f6d36f5d3b6dc7
+      internalID: 392478739
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cliff_6
+      name: Grass
       rect:
         serializedVersion: 2
         x: 16
@@ -260,8 +260,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 822e1bfd7d67cc441831d3ad0080a58f
-      internalID: -110517462
+      spriteID: 91be78bdc9c38ef4c97d699c6d8ea49d
+      internalID: -366379629
       vertices: []
       indices: 
       edges: []
@@ -282,8 +282,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40363e467eaa0b84294a6dd82de03030
-      internalID: -549641421
+      spriteID: 51a29344105ed5d46b13308bb296cb4a
+      internalID: -1316570491
       vertices: []
       indices: 
       edges: []
@@ -304,8 +304,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07914a5f6c6bef44db5c79729d4ea886
-      internalID: -2100269506
+      spriteID: 0b24552706655c74999663c20b55d821
+      internalID: 1992786949
       vertices: []
       indices: 
       edges: []
@@ -326,8 +326,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ba58e34cf71989e40848f3c6dfd134e6
-      internalID: -2035126355
+      spriteID: dc8c9e58a50c33f40837b083f2b3b54e
+      internalID: 2096979844
       vertices: []
       indices: 
       edges: []
@@ -348,8 +348,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f14abcb89ee7de449d8986b2694d2f0
-      internalID: -459971381
+      spriteID: 5fbe2d3dd4e269341bb8bc42f693891d
+      internalID: -612666378
       vertices: []
       indices: 
       edges: []
@@ -370,8 +370,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67e3eab0e1bae7a4c8c408c12c5b27c0
-      internalID: 1954855486
+      spriteID: 6a91e343fbea3924d95e31261f249aba
+      internalID: -1840522895
       vertices: []
       indices: 
       edges: []
@@ -392,8 +392,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb37fb712e7311443ae35b0b8d2268ba
-      internalID: 226638313
+      spriteID: 4f8b8cbc501ce9d4ba8beb9349624609
+      internalID: -1866087782
       vertices: []
       indices: 
       edges: []
@@ -402,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8c7cc83310a2e41458f856b84700f034
+    spriteID: 92ae5964d8094a345ae3159853300239
     internalID: 0
     vertices: []
     indices: 
@@ -414,19 +414,19 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Cliff_0: 6689793761368241967
-      Cliff_1: 146613367
-      Cliff_10: -459971381
-      Cliff_11: 1954855486
-      Cliff_12: 226638313
-      Cliff_2: -2139992907
-      Cliff_3: 1941097347
-      Cliff_4: -698169858
-      Cliff_5: -1123911413
-      Cliff_6: -110517462
-      Cliff_7: -549641421
-      Cliff_8: -2100269506
-      Cliff_9: -2035126355
+      Cliff_0: -495727700
+      Cliff_1: -1771483268
+      Cliff_10: -612666378
+      Cliff_11: -1840522895
+      Cliff_12: -1866087782
+      Cliff_2: 1461996470
+      Cliff_3: 1182373570
+      Cliff_4: -38763702
+      Cliff_5: 392478739
+      Cliff_7: -1316570491
+      Cliff_8: 1992786949
+      Cliff_9: 2096979844
+      Grass: -366379629
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

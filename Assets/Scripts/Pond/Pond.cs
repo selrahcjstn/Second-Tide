@@ -10,7 +10,7 @@ public class PlantedFish
 
 public class Pond : MonoBehaviour
 {
-    public string pondName = "MainPond"; // IMPORTANT: Set this in the Inspector!
+    public string pondName = "MainPond";
     public List<PlantedFish> fishList = new List<PlantedFish>();
     public int pondLevel = 1;
 
@@ -27,6 +27,7 @@ public class Pond : MonoBehaviour
     public int GetMatureFishCount()
     {
         if (timeManager == null) return 0;
+
         int count = 0;
         foreach (var fish in fishList)
         {
@@ -114,7 +115,7 @@ public class Pond : MonoBehaviour
         PondSaveData data = new PondSaveData();
         data.pondName = this.pondName;
         data.pondLevel = this.pondLevel;
-        data.fishList = new List<PlantedFish>(this.fishList); 
+        data.fishList = new List<PlantedFish>(this.fishList);
         return data;
     }
 
@@ -122,6 +123,6 @@ public class Pond : MonoBehaviour
     {
         this.pondName = data.pondName;
         this.pondLevel = data.pondLevel;
-        this.fishList = new List<PlantedFish>(data.fishList); 
+        this.fishList = new List<PlantedFish>(data.fishList);
     }
 }
