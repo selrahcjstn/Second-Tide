@@ -43,7 +43,7 @@ public class FishingManager : MonoBehaviour
     {
         if (currentLocation == null)
         {
-            CancelFishing("No Location assigned!");
+            CancelFishing("No Location assigned!", IconType.Cross);
             return;
         }
         if (currentState != FishingState.Idle) return;
@@ -71,7 +71,7 @@ public class FishingManager : MonoBehaviour
         {
             if (Vector3.Distance(transform.position, startingPosition) > movementThreshold)
             {
-                CancelFishing("You moved! Fishing canceled.");
+                CancelFishing("You moved! Fishing canceled.", IconType.Alert);
                 yield break;
             }
             elapsed += Time.deltaTime;
@@ -94,7 +94,7 @@ public class FishingManager : MonoBehaviour
             timer += Time.deltaTime;
             yield return null;
         }
-        CancelFishing("Too slow! The fish got away...");
+        CancelFishing("Too slow! The fish got away...", IconType.Alert);
     }
 
     void CompleteFishing()
@@ -119,7 +119,7 @@ public class FishingManager : MonoBehaviour
 
         if (species == null || species.itemPrefab == null)
         {
-            CancelFishing("Nothing bit... The fish might not be fully grown yet!");
+            CancelFishing("Nothing bit... The fish might not be fully grown yet!", IconType.Alert);
             return;
         }
 
@@ -132,8 +132,16 @@ public class FishingManager : MonoBehaviour
         if (inventoryController != null)
         {
             bool added = inventoryController.AddCaughtFish(realFishID, look, price, (int)quality);
-            if (!added) Debug.LogWarning("Inventory full! Fish dropped.");
-            else Debug.Log($"Caught a {quality} {species.fishName}! (Price: {price})");
+            if (!added)
+            {
+                if (NotificationManager.Instance != null)
+                    NotificationManager.Instance.ShowNotification("Inventory full! Fish dropped.", IconType.Cross);
+            }
+            else
+            {
+                if (NotificationManager.Instance != null)
+                    NotificationManager.Instance.ShowNotification($"Caught a {quality} {species.fishName}!", IconType.Check);
+            }
         }
 
         if (animator != null) animator.SetTrigger("Caught");
@@ -172,23 +180,18 @@ public class FishingManager : MonoBehaviour
 
     FishData.Rarity RollRarity()
     {
-        // THE 100k COIN GOD-TIER BUFF:
         if (equippedRod != null && equippedRod.isLunarRod)
         {
             int lunarRoll = Random.Range(0, 100);
-
-            // 10% Rare, 30% Epic, 60% Legendary! ZERO Common!
             if (lunarRoll < 10) return FishData.Rarity.Rare;
             if (lunarRoll < 40) return FishData.Rarity.Epic;
             return FishData.Rarity.Legendary;
         }
 
         int roll = Random.Range(0, 100);
-
         int rareChance = currentLocation.rareChance + (equippedRod != null ? equippedRod.rareBonus : 0);
         int epicChance = currentLocation.epicChance + (equippedRod != null ? equippedRod.epicBonus : 0);
         int legendaryChance = currentLocation.legendaryChance + (equippedRod != null ? equippedRod.legendaryBonus : 0);
-
         int commonChance = 100 - (rareChance + epicChance + legendaryChance);
 
         if (roll < commonChance) return FishData.Rarity.Common;
@@ -202,11 +205,9 @@ public class FishingManager : MonoBehaviour
     FishData.FishType RollQuality()
     {
         int roll = Random.Range(0, 100);
-
         int goldenChance = currentLocation.goldenChance + (equippedRod != null ? equippedRod.goldenBonus : 0);
         int mysticChance = currentLocation.mysticChance + (equippedRod != null ? equippedRod.mysticBonus : 0);
         int divineChance = currentLocation.divineChance + (equippedRod != null ? equippedRod.divineBonus : 0);
-
         int normalChance = 100 - (goldenChance + mysticChance + divineChance);
 
         if (roll < normalChance) return FishData.FishType.Normal;
@@ -241,13 +242,15 @@ public class FishingManager : MonoBehaviour
 
     FishData GetRandomFromList(List<FishData> list) => (list != null && list.Count > 0) ? list[Random.Range(0, list.Count)] : null;
 
-    public void CancelFishing(string msg)
+    // Notice we pass the enum 'IconType' here now!
+    public void CancelFishing(string msg, IconType iconType)
     {
         if (fishingCoroutine != null) { StopCoroutine(fishingCoroutine); fishingCoroutine = null; }
         if (biteIndicator != null) biteIndicator.SetActive(false);
         currentState = FishingState.Idle;
         if (animator != null) { animator.SetBool("IsFishing", false); animator.SetTrigger("Cancel"); }
-        Debug.Log(msg);
+
+        if (NotificationManager.Instance != null) NotificationManager.Instance.ShowNotification(msg, iconType);
     }
 
     public void SetDynamicLocation(Pond clickedPond)
