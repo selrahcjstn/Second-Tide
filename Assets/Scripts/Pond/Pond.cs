@@ -10,6 +10,7 @@ public class PlantedFish
 
 public class Pond : MonoBehaviour
 {
+    public string pondName = "MainPond"; // IMPORTANT: Set this in the Inspector!
     public List<PlantedFish> fishList = new List<PlantedFish>();
     public int pondLevel = 1;
 
@@ -39,14 +40,24 @@ public class Pond : MonoBehaviour
         if (item != null && item.category == ItemCategory.Binhi && item.fishDataAsset != null && item.fishDataAsset.itemPrefab != null)
         {
             int countInStack = item.stackSize;
+            int roeUsed = 0;
             int totalFishToSpawn = 0;
 
             for (int i = 0; i < countInStack; i++)
             {
-                totalFishToSpawn += Random.Range(1, 10);
+                int spawnAmount = Random.Range(5, 11);
+                if (fishList.Count + totalFishToSpawn + spawnAmount <= MaxCapacity)
+                {
+                    totalFishToSpawn += spawnAmount;
+                    roeUsed++;
+                }
+                else
+                {
+                    break;
+                }
             }
 
-            if (fishList.Count + totalFishToSpawn <= MaxCapacity)
+            if (roeUsed > 0)
             {
                 if (timeManager == null) timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
 
@@ -62,15 +73,15 @@ public class Pond : MonoBehaviour
                 InventoryController inventory = Object.FindFirstObjectByType<InventoryController>();
                 if (inventory != null && sourceSlot != null)
                 {
-                    inventory.ConsumeItemInSlot(sourceSlot, countInStack);
+                    inventory.ConsumeItemInSlot(sourceSlot, roeUsed);
                 }
 
-                Debug.Log($"Planted {countInStack} Roe! {totalFishToSpawn} fish added to pond.");
-                return true;
+                Debug.Log($"Planted {roeUsed} Roe! {totalFishToSpawn} fish added.");
+                return roeUsed == countInStack;
             }
             else
             {
-                Debug.LogWarning("Pond cannot fit this many fish!");
+                Debug.LogWarning("Pond is completely full! Cannot plant any more.");
                 return false;
             }
         }
@@ -96,5 +107,21 @@ public class Pond : MonoBehaviour
         }
 
         return -1;
+    }
+
+    public PondSaveData GetSaveData()
+    {
+        PondSaveData data = new PondSaveData();
+        data.pondName = this.pondName;
+        data.pondLevel = this.pondLevel;
+        data.fishList = new List<PlantedFish>(this.fishList); 
+        return data;
+    }
+
+    public void LoadFromSaveData(PondSaveData data)
+    {
+        this.pondName = data.pondName;
+        this.pondLevel = data.pondLevel;
+        this.fishList = new List<PlantedFish>(data.fishList); 
     }
 }

@@ -60,6 +60,7 @@
     <Compile Include="Assets\Scripts\Fishing\FishingManager.cs" />
     <Compile Include="Assets\Scripts\Shop\ShopItemUI.cs" />
     <Compile Include="Assets\Scripts\SaveController.cs" />
+    <Compile Include="Assets\Scripts\Shop\SellDescription.cs" />
     <Compile Include="Assets\Scripts\DebugFisher.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
@@ -82,6 +83,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
     <Compile Include="Assets\Scripts\Fishing\PlacedFish.cs" />
+    <Compile Include="Assets\Scripts\Shop\ShopFishUI.cs" />
     <Compile Include="Assets\Scripts\Fishing\PondManager.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />

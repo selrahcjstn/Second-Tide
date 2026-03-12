@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 using TMPro;
 using UnityEngine.UI;
 
-public class Slot : MonoBehaviour, IDropHandler
+public class Slot : MonoBehaviour, IDropHandler, IPointerClickHandler
 {
     public GameObject currentItem;
     public TextMeshProUGUI stackText;
@@ -33,6 +33,33 @@ public class Slot : MonoBehaviour, IDropHandler
                 currentItem = child.gameObject;
                 return;
             }
+        }
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (currentItem != null)
+        {
+            InventoryController inventory = Object.FindFirstObjectByType<InventoryController>();
+
+            if (inventory != null && inventory.isShopOpen)
+            {
+                Item itemData = currentItem.GetComponent<Item>();
+
+                if (itemData != null && itemData.category == ItemCategory.Fish)
+                {
+                    SellDescriptionPanel sellPanel = Object.FindFirstObjectByType<SellDescriptionPanel>(FindObjectsInactive.Include);
+                    if (sellPanel != null)
+                    {
+                        sellPanel.ShowItemToSell(this, itemData);
+                    }
+                }
+
+                return; 
+            }
+
+            // (Later, if you want clicking an item in your normal bag to equip it or show its stats, 
+            // you can add that code right here!)
         }
     }
 

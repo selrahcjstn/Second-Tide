@@ -45,7 +45,6 @@ public class GameController : MonoBehaviour
 
         string boundaryName = confiner.BoundingShape2D != null ? confiner.BoundingShape2D.gameObject.name : "";
 
-        // 1. GATHER ALL PONDS AND THEIR DATA
         Pond[] allPonds = Object.FindObjectsByType<Pond>(FindObjectsSortMode.None);
         List<PondSaveData> pondList = new List<PondSaveData>();
 
@@ -67,7 +66,7 @@ public class GameController : MonoBehaviour
             currentDay = timeManager != null ? timeManager.currentDay : 1,
             timeOfDay = timeManager != null ? timeManager.timeOfDay : 6f,
             currentGold = timeManager != null ? timeManager.currentGold : 0,
-            pondsData = pondList 
+            pondsData = pondList
         };
 
         File.WriteAllText(saveLocation, JsonUtility.ToJson(data));
@@ -104,18 +103,26 @@ public class GameController : MonoBehaviour
                 timeManager.currentDay = saveData.currentDay <= 0 ? 1 : saveData.currentDay;
                 timeManager.timeOfDay = saveData.timeOfDay;
                 timeManager.currentGold = saveData.currentGold;
-            }
-
-            if (timeManager != null)
-            {
-                timeManager.currentDay = saveData.currentDay <= 0 ? 1 : saveData.currentDay;
-                timeManager.timeOfDay = saveData.timeOfDay;
-                timeManager.currentGold = saveData.currentGold;
 
                 PlayerCoins coinUI = Object.FindFirstObjectByType<PlayerCoins>();
                 if (coinUI != null)
                 {
                     coinUI.UpdateCoinDisplay();
+                }
+            }
+
+            if (saveData.pondsData != null && saveData.pondsData.Count > 0)
+            {
+                Pond[] allPonds = Object.FindObjectsByType<Pond>(FindObjectsSortMode.None);
+                foreach (Pond pond in allPonds)
+                {
+                    PondSaveData savedPond = saveData.pondsData.Find(p => p.pondName == pond.gameObject.name);
+
+                    if (savedPond != null)
+                    {
+                        pond.pondLevel = savedPond.pondLevel;
+                        pond.fishList = new List<PlantedFish>(savedPond.fishList);
+                    }
                 }
             }
         }
@@ -125,4 +132,3 @@ public class GameController : MonoBehaviour
         }
     }
 }
-

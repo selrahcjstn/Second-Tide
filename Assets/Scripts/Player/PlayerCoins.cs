@@ -5,14 +5,16 @@ public class PlayerCoins : MonoBehaviour
 {
     public TextMeshProUGUI coinText;
     public TimeAndEconomyManager economyManager;
-    // Update is called once per frame
 
     public void UpdateCoinDisplay()
     {
-        coinText.text = economyManager.currentGold.ToString();
+        if (economyManager != null && coinText != null)
+        {
+            coinText.text = economyManager.currentGold.ToString();
+        }
     }
 
-    private void Start()
+    private void OnEnable()
     {
         UpdateCoinDisplay();
     }

@@ -11,7 +11,11 @@ public class InventoryController : MonoBehaviour
     public Transform hotbarUI;
     public GameObject slotPrefab;
     public int inventorySize = 20;
-    public int startingRodID = -1; 
+    public int startingRodID = -1;
+
+    [Header("Shop UI Integration")]
+    public RectTransform shopInventoryUI;
+    public bool isShopOpen = false;
 
     [Header("Item Prefabs")]
     public GameObject[] itemPrefabs;
@@ -19,7 +23,6 @@ public class InventoryController : MonoBehaviour
 
     [Header("Hotbar Selection")]
     public int selectedHotbarIndex = 0;
-
     void Awake()
     {
         itemDictionary = Object.FindFirstObjectByType<ItemDictionary>();
@@ -353,6 +356,58 @@ public class InventoryController : MonoBehaviour
         if (startingRodID != -1 && GetInventoryItems().Count == 0)
         {
             AddItemToInventory(startingRodID, 0, 0, 1);
+        }
+    }
+
+    public void OpenShopInventory()
+    {
+        isShopOpen = true;
+
+        foreach (Slot slot in allSlots)
+        {
+            slot.gameObject.SetActive(true);
+
+            slot.transform.SetParent(shopInventoryUI, false);
+
+            if (slot.currentItem != null)
+            {
+                Item item = slot.currentItem.GetComponent<Item>();
+
+                if (item == null || item.category != ItemCategory.Fish)
+                {
+                    slot.currentItem.SetActive(false);
+                    if (slot.stackText != null) slot.stackText.text = "";
+                }
+            }
+        }
+    }
+
+    public void CloseShopInventory()
+    {
+        isShopOpen = false;
+
+        SellDescriptionPanel sellPanel = Object.FindFirstObjectByType<SellDescriptionPanel>(FindObjectsInactive.Include);
+        if (sellPanel != null) sellPanel.gameObject.SetActive(false);
+
+        for (int i = 0; i < allSlots.Count; i++)
+        {
+            Slot slot = allSlots[i];
+
+            if (slot.currentItem != null)
+            {
+                slot.currentItem.SetActive(true);
+            }
+
+            if (i < 5)
+            {
+                slot.transform.SetParent(hotbarUI, false);
+            }
+            else
+            {
+                slot.transform.SetParent(inventoryUI, false);
+            }
+
+            slot.UpdateSlotUI();
         }
     }
 }

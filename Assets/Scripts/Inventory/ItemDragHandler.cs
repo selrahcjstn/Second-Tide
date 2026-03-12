@@ -23,9 +23,11 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     public void OnBeginDrag(PointerEventData eventData)
     {
         OriginalSlot = GetComponentInParent<Slot>();
+
         if (OriginalSlot == null) return;
 
         transform.SetParent(dragLayer, true);
+
         canvasGroup.blocksRaycasts = false;
         canvasGroup.alpha = 0.6f;
     }
@@ -37,13 +39,39 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        bool droppedOutsideUI = !EventSystem.current.IsPointerOverGameObject();
+
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
 
         Item item = GetComponent<Item>();
 
-        if (!EventSystem.current.IsPointerOverGameObject())
+        if (droppedOutsideUI)
         {
+            Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Collider2D[] hits = Physics2D.OverlapPointAll(mouseWorldPos);
+
+            foreach (Collider2D hit in hits)
+            {
+                Pond pond = hit.GetComponent<Pond>();
+                if (pond == null) pond = hit.GetComponentInParent<Pond>();
+
+                if (pond != null)
+                {
+                    // THE FIX: Snap the item back to the inventory slot FIRST.
+                    // This allows the Inventory Controller to safely do the math and update your text!
+                    if (OriginalSlot != null)
+                    {
+                        SnapToSlot(OriginalSlot);
+                        OriginalSlot.currentItem = gameObject;
+                    }
+
+                    // Now that it's safe in the pocket, let the Pond eat what it needs
+                    pond.TryPlantFish(item, OriginalSlot);
+                    return;
+                }
+            }
+
             if (item != null && item.isUndroppable)
             {
                 if (OriginalSlot != null)
@@ -54,24 +82,10 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
                 return;
             }
 
+            // Throw away logic
             if (OriginalSlot != null) OriginalSlot.currentItem = null;
             Destroy(gameObject);
             return;
-        }
-
-        Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Collider2D[] hits = Physics2D.OverlapPointAll(mouseWorldPos);
-
-        foreach (Collider2D hit in hits)
-        {
-            Pond pond = hit.GetComponent<Pond>();
-            if (pond != null)
-            {
-                if (pond.TryPlantFish(item, OriginalSlot))
-                {
-                    return;
-                }
-            }
         }
 
         if (transform.parent == dragLayer)
@@ -87,7 +101,9 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     public void SnapToSlot(Slot slot)
     {
         if (slot == null) return;
+
         transform.SetParent(slot.transform, false);
+
         RectTransform rt = GetComponent<RectTransform>();
         if (rt != null)
         {

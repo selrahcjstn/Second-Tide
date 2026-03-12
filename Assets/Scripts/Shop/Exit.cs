@@ -6,6 +6,17 @@ public class Exit : MonoBehaviour
 
     public void ExitShop()
     {
-        shop?.SetActive(false);
+        if (shop == null) return;
+
+        ShopManager manager = shop.GetComponent<ShopManager>();
+
+        if (manager != null && manager.sellGridPanel != null && manager.sellGridPanel.activeSelf)
+        {
+            manager.SwitchToBuyMode();
+        }
+        else
+        {
+            shop.SetActive(false);
+        }
     }
 }
