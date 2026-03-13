@@ -3,8 +3,8 @@ guid: b33d7b27225fe164a8932e3d8c718e05
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6071004191159956420
-    second: Cliff 1_0
+      213: 6689793761368241967
+    second: Cliff_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,10 +126,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 1a0b6f426d2c1784e965c0aa1897fc5d
-      internalID: -495727700
+      spriteID: f277afe5bfbe6dc50800000000000000
+      internalID: 6689793761368241967
       vertices: []
       indices: 
       edges: []
@@ -150,8 +150,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d201349460498646990a0ffb68b105f
-      internalID: -1771483268
+      spriteID: cb3f7f764ecd19347bb468bf1330939d
+      internalID: 63601730
       vertices: []
       indices: 
       edges: []
@@ -172,8 +172,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a97416b2cd317b428dbdd1709f64c10
-      internalID: 1461996470
+      spriteID: 7438a1ce0e52b2b409e395cc61ccf369
+      internalID: 1423282805
       vertices: []
       indices: 
       edges: []
@@ -194,8 +194,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04624b7e1defdce42a87d5e0135deaf4
-      internalID: 1182373570
+      spriteID: 9be878bdb32e17e4882438dbaf6a4fde
+      internalID: -311057012
       vertices: []
       indices: 
       edges: []
@@ -216,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 047a6423ac17170419ab6b45db908a70
-      internalID: -38763702
+      spriteID: 43cc95163807d174aaeaf7793f43fb8c
+      internalID: -1071290642
       vertices: []
       indices: 
       edges: []
@@ -238,14 +238,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c8a4ae3f2993b6458f6d36f5d3b6dc7
-      internalID: 392478739
+      spriteID: 4e956f7ce8f01994caec736a6e818b1b
+      internalID: -1964918784
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Grass
+      name: Cliff_6
       rect:
         serializedVersion: 2
         x: 16
@@ -260,8 +260,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91be78bdc9c38ef4c97d699c6d8ea49d
-      internalID: -366379629
+      spriteID: cca2852699957c04a99edc3b157b242b
+      internalID: -181797490
       vertices: []
       indices: 
       edges: []
@@ -282,8 +282,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 51a29344105ed5d46b13308bb296cb4a
-      internalID: -1316570491
+      spriteID: 97a825302876fd144a3a0ee731f6aef0
+      internalID: 840666560
       vertices: []
       indices: 
       edges: []
@@ -304,8 +304,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b24552706655c74999663c20b55d821
-      internalID: 1992786949
+      spriteID: 02b2604221236c94f82614399e2680ae
+      internalID: 1132370088
       vertices: []
       indices: 
       edges: []
@@ -326,8 +326,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc8c9e58a50c33f40837b083f2b3b54e
-      internalID: 2096979844
+      spriteID: ee352fb656785ea41a99e2513b1e9e37
+      internalID: -562005811
       vertices: []
       indices: 
       edges: []
@@ -348,8 +348,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5fbe2d3dd4e269341bb8bc42f693891d
-      internalID: -612666378
+      spriteID: 66dffb412ff2ce74fbfe2efa434a484c
+      internalID: -1778009661
       vertices: []
       indices: 
       edges: []
@@ -370,8 +370,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a91e343fbea3924d95e31261f249aba
-      internalID: -1840522895
+      spriteID: 0f0f1746f7f770240a4f1fee0cbbae86
+      internalID: -1590098809
       vertices: []
       indices: 
       edges: []
@@ -392,8 +392,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f8b8cbc501ce9d4ba8beb9349624609
-      internalID: -1866087782
+      spriteID: b0c73507eea8241418353a3f0ffa5249
+      internalID: 305628300
       vertices: []
       indices: 
       edges: []
@@ -402,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 92ae5964d8094a345ae3159853300239
+    spriteID: cdd5799b37a800d409b4d04b51ededf5
     internalID: 0
     vertices: []
     indices: 
@@ -414,19 +414,19 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Cliff_0: -495727700
-      Cliff_1: -1771483268
-      Cliff_10: -612666378
-      Cliff_11: -1840522895
-      Cliff_12: -1866087782
-      Cliff_2: 1461996470
-      Cliff_3: 1182373570
-      Cliff_4: -38763702
-      Cliff_5: 392478739
-      Cliff_7: -1316570491
-      Cliff_8: 1992786949
-      Cliff_9: 2096979844
-      Grass: -366379629
+      Cliff_0: 6689793761368241967
+      Cliff_1: 63601730
+      Cliff_10: -1778009661
+      Cliff_11: -1590098809
+      Cliff_12: 305628300
+      Cliff_2: 1423282805
+      Cliff_3: -311057012
+      Cliff_4: -1071290642
+      Cliff_5: -1964918784
+      Cliff_6: -181797490
+      Cliff_7: 840666560
+      Cliff_8: 1132370088
+      Cliff_9: -562005811
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

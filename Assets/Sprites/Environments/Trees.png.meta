@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: 463b6a2ba2a24484d99c0d6214f65234
+guid: 5a1e07ae0088a494b97c77430bda5098
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1466088545234309369
-    second: PineTree_0
+      213: 2572236292851511218
+    second: Trees_0
+  - first:
+      213: 6224024930817484846
+    second: Trees_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +116,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PineTree_0
+      name: Trees_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 4
-        width: 26
-        height: 40
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 6
+        y: 1
+        width: 54
+        height: 62
+      alignment: 9
+      pivot: {x: 0.50692725, y: 0.05550745}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9f0d5f3a3c7985410800000000000000
-      internalID: 1466088545234309369
+      spriteID: 9d9296b99c2a67d4e8a8f1b03a9256d1
+      internalID: 191887497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Trees_1
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 0
+        width: 43
+        height: 61
+      alignment: 9
+      pivot: {x: 0.45476338, y: 0.10057021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9863bc21b2c0d6c4483bc87e693c7a96
+      internalID: -581633588
       vertices: []
       indices: 
       edges: []
@@ -138,7 +163,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1c2d812e4ab46e34488cff4a80835f0d
+    spriteID: 25c87ec64ad760e41bf35880f952b219
     internalID: 0
     vertices: []
     indices: 
@@ -146,9 +171,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      PineTree_0: 1466088545234309369
+      Trees_0: 191887497
+      Trees_1: -581633588
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
