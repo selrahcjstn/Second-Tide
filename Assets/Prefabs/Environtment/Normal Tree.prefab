@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 962534379093328071, guid: bb288220a4a1c274a8a5b0428389d6e6, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 962534379093328071, guid: bb288220a4a1c274a8a5b0428389d6e6, type: 3}
       propertyPath: m_SpriteTilingProperty.pivot.x
       value: 0.50692725
       objectReference: {fileID: 0}
@@ -34,7 +38,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7239060535498293731, guid: bb288220a4a1c274a8a5b0428389d6e6, type: 3}
       propertyPath: m_Name
-      value: Pinetree
+      value: Normal Tree
       objectReference: {fileID: 0}
     - target: {fileID: 7628527550891986094, guid: bb288220a4a1c274a8a5b0428389d6e6, type: 3}
       propertyPath: m_LocalPosition.x
