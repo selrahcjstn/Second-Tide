@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 962534379093328071, guid: bb288220a4a1c274a8a5b0428389d6e6, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 962534379093328071, guid: bb288220a4a1c274a8a5b0428389d6e6, type: 3}
       propertyPath: m_SpriteTilingProperty.pivot.x

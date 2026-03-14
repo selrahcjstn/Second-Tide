@@ -758,15 +758,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Environment_27
+      name: Signage
       rect:
         serializedVersion: 2
         x: 0
         y: 16
         width: 16
         height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.4909758, y: 0.1390295}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1035,7 +1035,6 @@ TextureImporter:
       Environment_24: -207416759
       Environment_25: -2020295617
       Environment_26: 491892611
-      Environment_27: -390558603
       Environment_28: -1229237889
       Environment_29: 2143177832
       Environment_3: 2713915087196460949
@@ -1053,6 +1052,7 @@ TextureImporter:
       Environment_7: -5508807443964245338
       Environment_8: 3914693016000628799
       Environment_9: 3062189330265537062
+      Signage: -390558603
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

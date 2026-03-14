@@ -125,4 +125,48 @@ public class Pond : MonoBehaviour
         this.pondLevel = data.pondLevel;
         this.fishList = new List<PlantedFish>(data.fishList);
     }
+
+    // Returns a list of indices in fishList that are mature (based on current day).
+    public List<int> GetMatureFishIndices()
+    {
+        if (timeManager == null) timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
+        if (timeManager == null) return new List<int>();
+
+        List<int> indices = new List<int>();
+        for (int i = 0; i < fishList.Count; i++)
+        {
+            if (timeManager.currentDay >= fishList[i].harvestDay)
+                indices.Add(i);
+        }
+        return indices;
+    }
+
+    public List<PlantedFish> RemoveMatureFish(int maxCount = 0)
+    {
+        List<PlantedFish> removed = new List<PlantedFish>();
+
+        if (timeManager == null) timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
+        if (timeManager == null) return removed;
+
+        List<int> matureIndices = GetMatureFishIndices();
+        if (matureIndices.Count == 0) return removed;
+
+        int toRemove = (maxCount <= 0) ? matureIndices.Count : Mathf.Min(maxCount, matureIndices.Count);
+
+        for (int k = toRemove - 1; k >= 0; k--)
+        {
+            int idx = matureIndices[k];
+            removed.Add(fishList[idx]);
+            fishList.RemoveAt(idx);
+        }
+
+        return removed;
+    }
+
+    public void AddFishBack(List<PlantedFish> fishes)
+    {
+        if (fishes == null || fishes.Count == 0) return;
+        fishList.AddRange(fishes);
+    }
+
 }

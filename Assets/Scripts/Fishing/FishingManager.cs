@@ -283,4 +283,79 @@ public class FishingManager : MonoBehaviour
             currentPond = null;
         }
     }
+
+    public void HatchAllFromPond(Pond pond)
+    {
+        if (pond == null)
+        {
+            if (NotificationManager.Instance != null)
+                NotificationManager.Instance.ShowNotification("No pond selected.", IconType.Cross);
+            return;
+        }
+
+        if (inventoryController == null)
+        {
+            if (NotificationManager.Instance != null)
+                NotificationManager.Instance.ShowNotification("Inventory missing.", IconType.Cross);
+            return;
+        }
+
+        List<PlantedFish> removedMature = pond.RemoveMatureFish(maxCount: 0);
+
+        if (removedMature.Count == 0)
+        {
+            if (NotificationManager.Instance != null)
+                NotificationManager.Instance.ShowNotification("No fish ready to harvest yet.", IconType.Cross);
+            return;
+        }
+
+        FishData.FishType forcedQuality = FishData.FishType.Normal;
+
+        int addedCount = 0;
+
+        List<PlantedFish> leftovers = new List<PlantedFish>();
+
+        foreach (PlantedFish planted in removedMature)
+        {
+            if (inventoryController.IsInventoryFull())
+            {
+                leftovers.Add(planted);
+                continue;
+            }
+
+            FishData species = FindFishDataById(planted.fishID);
+            if (species == null || species.itemPrefab == null)
+            {
+                leftovers.Add(planted);
+                continue;
+            }
+
+            Sprite look = species.normalSprite;
+            float price = species.basePrice * (float)forcedQuality * (float)species.rarity;
+
+            int realFishID = species.itemPrefab.GetComponent<Item>().Id;
+
+            bool added = inventoryController.AddCaughtFish(realFishID, look, price, (int)forcedQuality);
+            if (!added)
+            {
+                leftovers.Add(planted);
+                continue;
+            }
+
+            addedCount++;
+        }
+
+        if (leftovers.Count > 0)
+            pond.AddFishBack(leftovers);
+
+        if (NotificationManager.Instance != null)
+        {
+            if (addedCount > 0 && leftovers.Count > 0)
+                NotificationManager.Instance.ShowNotification($"Hatched {addedCount} fish (Normal). Inventory full — some fish remain in pond.", IconType.Alert);
+            else if (addedCount > 0)
+                NotificationManager.Instance.ShowNotification($"Hatched {addedCount} fish (Normal).", IconType.Check);
+            else
+                NotificationManager.Instance.ShowNotification("Inventory full — no fish hatched. Fish remain in pond.", IconType.Cross);
+        }
+    }
 }

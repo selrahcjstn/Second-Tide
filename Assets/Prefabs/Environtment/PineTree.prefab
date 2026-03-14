@@ -53,6 +53,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5617077087515042803, guid: b2021ad3bdf84a640a8705d4eeff77e1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5617077087515042803, guid: b2021ad3bdf84a640a8705d4eeff77e1, type: 3}
       propertyPath: m_SpriteTilingProperty.pivot.x
       value: 0.45476338
       objectReference: {fileID: 0}
