@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 5672876606454920009, guid: c8d1ee66ac482b54b870ce175464420d, type: 3}
     - target: {fileID: 4756454461894530113, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
       propertyPath: m_Name
-      value: BangusRoe Variant
+      value: BangusRoe
       objectReference: {fileID: 0}
     - target: {fileID: 6532330383248131698, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
       propertyPath: m_Pivot.x

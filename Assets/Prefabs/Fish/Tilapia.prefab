@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -7584680798709044338, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
       propertyPath: Id
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7584680798709044338, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
       propertyPath: category

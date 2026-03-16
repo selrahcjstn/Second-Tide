@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: FIsh_TigerFish
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: Tiger Fish
-  fishSprite: {fileID: 0}
+  itemPrefab: {fileID: 6928508859431952593, guid: e600ea88d22d0e54aad3f276b8771d9b, type: 3}
+  normalSprite: {fileID: 2127882430989144724, guid: c6b24c2443d2f964a9ecadd377546773, type: 3}
+  goldenSprite: {fileID: 2391212220120840312, guid: 95465893334db534fa030d58dbdb8f79, type: 3}
+  mysticSprite: {fileID: 5551151756326338927, guid: 418d16ed700c04142949d12cfa68cf6d, type: 3}
+  divineSprite: {fileID: -7039161875964770401, guid: 8222e481215bffb4abf47192b0919dcc, type: 3}
+  basePrice: 55
+  daysToMature: 4
+  isStarving: 0
   rarity: 2
-  minDailyGrowthRate: 350
-  maxDailyGrowthRate: 500
-  maxValue: 3000
-  isLegendary: 0

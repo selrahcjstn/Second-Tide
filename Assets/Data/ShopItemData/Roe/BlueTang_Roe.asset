@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
+  m_Name: BlueTang_Roe
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  itemPrefab: {fileID: 1332562073440555340, guid: e1a078bcae351684abb2812f6661d55d, type: 3}
+  itemName: Blue Tang Roe
+  itemPrice: 160
+  itemIcon: {fileID: -363121884506399320, guid: 539be02192544674380b21f6256253de, type: 3}
+  itemDescription: "Exotic roe that spawns 1\u20134 Blue Tang. Harder to find but
+    more valuable."

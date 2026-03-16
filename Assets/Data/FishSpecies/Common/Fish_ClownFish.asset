@@ -18,7 +18,7 @@ MonoBehaviour:
   goldenSprite: {fileID: 2983068324852436495, guid: 4c2fe3de8ca80424cbb0b4e37ac44a5f, type: 3}
   mysticSprite: {fileID: 6621310476328091925, guid: 48f93c34bd6505845b2b810f3c7d95bf, type: 3}
   divineSprite: {fileID: -7356620419367894271, guid: fd1998b530f1493408959e394bd00c4c, type: 3}
-  basePrice: 15
+  basePrice: 16
   daysToMature: 3
   isStarving: 0
   rarity: 1

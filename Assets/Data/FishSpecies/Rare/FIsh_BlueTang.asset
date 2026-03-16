@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: FIsh_BlueTang
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: Blue Tang
-  fishSprite: {fileID: 0}
+  itemPrefab: {fileID: 6928508859431952593, guid: 4c100656467d07a4d9eb4aeef72dc79f, type: 3}
+  normalSprite: {fileID: 2867342622332572252, guid: 22fae710ba5eb9e48b7c64d093347d69, type: 3}
+  goldenSprite: {fileID: 3948697002727841315, guid: c38363191f4fece489000de1e2c88e2e, type: 3}
+  mysticSprite: {fileID: -4230078735308203061, guid: 342aec80bd7f423439e0c6d41a83cc56, type: 3}
+  divineSprite: {fileID: 7902987385664213761, guid: ddb0af1199f6adc4da58830c085aa4cd, type: 3}
+  basePrice: 48
+  daysToMature: 4
+  isStarving: 0
   rarity: 2
-  minDailyGrowthRate: 250
-  maxDailyGrowthRate: 400
-  maxValue: 2800
-  isLegendary: 0

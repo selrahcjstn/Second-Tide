@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b48ea62ab78171747aeeb75572c1fd3d, type: 3}
+  m_Name: Fish_GoldFish
+  m_EditorClassIdentifier: Assembly-CSharp::FishData
+  fishName: Gold FIsh
+  itemPrefab: {fileID: 6928508859431952593, guid: 45cdc3e9cc253bb438ffbc2df58c356a, type: 3}
+  normalSprite: {fileID: -2675790956396451203, guid: c2afd566a89f6c44c9d7bf137645dde9, type: 3}
+  goldenSprite: {fileID: -7337739115667274345, guid: 14f597581e1217a4e80978c42dbf952e, type: 3}
+  mysticSprite: {fileID: -7725408314682873248, guid: b7851f044315f9a48a340e31b42a9b01, type: 3}
+  divineSprite: {fileID: 9040777071442220134, guid: 23b7486dbda8d3f428b5980d7d86c7ef, type: 3}
+  basePrice: 45
+  daysToMature: 4
+  isStarving: 0
+  rarity: 2

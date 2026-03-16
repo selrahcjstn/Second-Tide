@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
+  m_Name: TigerFish_Roe
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  itemPrefab: {fileID: 1332562073440555340, guid: 8b83afc0dbf8a054ba309f857fa1b925, type: 3}
+  itemName: Tiger Fish Roe
+  itemPrice: 180
+  itemIcon: {fileID: 653763959803093674, guid: d9a4bd035d036934ba1eaa86be109493, type: 3}
+  itemDescription: "Wild roe that spawns 1\u20134 Tiger Fish. Known for its strong
+    market price."
