@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 829e8fbd13d668845913dbf28881ecd1, type: 3}
+  m_Name: New Daily Quest Data
+  m_EditorClassIdentifier: Assembly-CSharp::DailyQuestData
+  questId: 'requiredFishItemId '
+  displayName: Test
+  requiredFishItemId: 0
+  requiredAmount: 3
+  targetKind: 0
+  targetId: npc1
+  rewardGold: 500

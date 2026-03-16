@@ -410,4 +410,52 @@ public class InventoryController : MonoBehaviour
             slot.UpdateSlotUI();
         }
     }
+
+    // Counts total amount of an itemId across all inventory slots (including hotbar slots,
+    // since allSlots contains both).
+    public int CountItem(int itemId)
+    {
+        int total = 0;
+
+        for (int i = 0; i < allSlots.Count; i++)
+        {
+            Slot slot = allSlots[i];
+            if (slot == null || slot.currentItem == null) continue;
+
+            Item item = slot.currentItem.GetComponent<Item>();
+            if (item == null) continue;
+
+            if (item.Id == itemId)
+            {
+                total += item.stackSize;
+            }
+        }
+
+        return total;
+    }
+
+    public bool RemoveItem(int itemId, int amount, int qualityIndex = -1)
+    {
+        if (amount <= 0) return true;
+
+        int remaining = amount;
+
+        for (int i = 0; i < allSlots.Count && remaining > 0; i++)
+        {
+            Slot slot = allSlots[i];
+            if (slot == null || slot.currentItem == null) continue;
+
+            Item item = slot.currentItem.GetComponent<Item>();
+            if (item == null) continue;
+
+            if (item.Id != itemId) continue;
+            if (qualityIndex != -1 && item.qualityIndex != qualityIndex) continue;
+
+            int take = Mathf.Min(item.stackSize, remaining);
+            ConsumeItemInSlot(slot, take);  
+            remaining -= take;
+        }
+
+        return remaining == 0;
+    }
 }

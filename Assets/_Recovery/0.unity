@@ -1819,6 +1819,7 @@ MonoBehaviour:
   currentDay: 1
   timeOfDay: 6
   realMinutesPerDay: 1
+  dailyQuestManager: {fileID: 964594843}
 --- !u!1 &447221834
 GameObject:
   m_ObjectHideFlags: 0
@@ -4698,7 +4699,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.65, y: -5.63, z: -10}
+  m_LocalPosition: {x: 8.649499, y: -5.6297097, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5741,7 +5742,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6356200363228446826, guid: 892b47ff86293254da5f54b8b7fe5032, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1807761130}
+    - targetCorrespondingSourceObject: {fileID: 6356200363228446826, guid: 892b47ff86293254da5f54b8b7fe5032, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1807761128}
+    - targetCorrespondingSourceObject: {fileID: 6356200363228446826, guid: 892b47ff86293254da5f54b8b7fe5032, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1807761131}
   m_SourcePrefab: {fileID: 100100000, guid: 892b47ff86293254da5f54b8b7fe5032, type: 3}
 --- !u!1001 &736650419
 PrefabInstance:
@@ -14562,6 +14572,62 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 970699150655680442, guid: 589a616a21ee29444a3372c441db47bf, type: 3}
   m_PrefabInstance: {fileID: 780468675}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &960902148 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6356200363228446826, guid: 892b47ff86293254da5f54b8b7fe5032, type: 3}
+  m_PrefabInstance: {fileID: 726645928}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &964594842
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 964594844}
+  - component: {fileID: 964594843}
+  m_Layer: 0
+  m_Name: QuestSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &964594843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964594842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e901045c30154d346bbd949392ca50d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DailyQuestManager
+  possibleDailyQuests:
+  - {fileID: 11400000, guid: 3a65bd4b1c1f3b849866088a51ad2c0c, type: 2}
+  inventory: {fileID: 429473773}
+  activeQuest: {fileID: 0}
+  deliveredAmount: 0
+  dayAssigned: 0
+  completed: 0
+--- !u!4 &964594844
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964594842}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.96594, y: 0.78986, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1033145764 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 970699150655680442, guid: 589a616a21ee29444a3372c441db47bf, type: 3}
@@ -101442,6 +101508,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6169497035850288423, guid: 892b47ff86293254da5f54b8b7fe5032, type: 3}
   m_PrefabInstance: {fileID: 726645928}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1807761128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960902148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53098e6749ece3f48a4da74fd98b4f3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestTurnInInteract
+  questManager: {fileID: 964594843}
+--- !u!114 &1807761130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960902148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a874346f77a0a6e42803655aabf6574d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestTarget
+  kind: 0
+  targetId: npc1
+--- !u!61 &1807761131
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960902148}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.009024203, y: 0.18378419}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.4909758, y: 0.1390295}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 3.375, y: 3.875}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1.3609167}
+  m_EdgeRadius: 0
 --- !u!4 &1808309748 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 970699150655680442, guid: 589a616a21ee29444a3372c441db47bf, type: 3}
@@ -104541,3 +104680,4 @@ SceneRoots:
   - {fileID: 1406111198}
   - {fileID: 664851679}
   - {fileID: 2123483108}
+  - {fileID: 964594844}
