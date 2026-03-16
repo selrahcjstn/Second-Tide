@@ -16,7 +16,15 @@ public class DailyQuestManager : MonoBehaviour
 
     public void AssignQuestForDay(int dayNumber)
     {
-        if (activeQuest != null && dayAssigned == dayNumber) return;
+        if (activeQuest != null && !completed)
+        {
+            return;
+        }
+
+        if (activeQuest != null && dayAssigned == dayNumber)
+        {
+            return;
+        }
 
         if (possibleDailyQuests == null || possibleDailyQuests.Length == 0)
         {
