@@ -30,7 +30,10 @@ public class ShopManager : MonoBehaviour
         UpdateCoinDisplay();
 
         InventoryController inventory = Object.FindFirstObjectByType<InventoryController>();
-        if (inventory != null) inventory.OpenShopInventory();
+        if (inventory != null)
+        {
+            inventory.OpenShopInventory(sellGridPanel.transform);
+        }
     }
 
     private void OnDisable()
@@ -42,6 +45,11 @@ public class ShopManager : MonoBehaviour
     public void PopulateShop()
     {
         stripImages.Clear();
+
+        foreach (Transform child in contentContainer)
+        {
+            Destroy(child.gameObject);
+        }
 
         for (int i = 0; i < itemsForSale.Length; i++)
         {

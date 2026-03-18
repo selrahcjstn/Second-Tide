@@ -14,7 +14,6 @@ public class InventoryController : MonoBehaviour
     public int startingRodID = -1;
 
     [Header("Shop UI Integration")]
-    public RectTransform shopInventoryUI;
     public bool isShopOpen = false;
 
     [Header("Item Prefabs")]
@@ -359,7 +358,7 @@ public class InventoryController : MonoBehaviour
         }
     }
 
-    public void OpenShopInventory()
+    public void OpenShopInventory(Transform targetShopUI)
     {
         isShopOpen = true;
 
@@ -367,7 +366,7 @@ public class InventoryController : MonoBehaviour
         {
             slot.gameObject.SetActive(true);
 
-            slot.transform.SetParent(shopInventoryUI, false);
+            slot.transform.SetParent(targetShopUI, false);
 
             if (slot.currentItem != null)
             {
