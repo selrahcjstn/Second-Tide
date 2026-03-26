@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class DailyQuestManager : MonoBehaviour
@@ -8,63 +10,100 @@ public class DailyQuestManager : MonoBehaviour
     [Header("References")]
     public InventoryController inventory;
 
-    [Header("Runtime")]
-    public DailyQuestData activeQuest;
-    public int deliveredAmount;
-    public int dayAssigned;
-    public bool completed;
+    [Header("Runtime (Stacking)")]
+    public List<DailyQuestEntry> quests = new List<DailyQuestEntry>();
 
-    public void AssignQuestForDay(int dayNumber)
+    [Serializable]
+    public class DailyQuestEntry
     {
-        if (activeQuest != null && !completed)
-        {
-            return;
-        }
+        public DailyQuestData data;
+        public int deliveredAmount;
+        public int dayAssigned;
+        public bool completed;
+    }
 
-        if (activeQuest != null && dayAssigned == dayNumber)
-        {
+public void AssignQuestForDay(int dayNumber)
+    {
+        if (quests.Exists(q => q != null && q.dayAssigned == dayNumber))
             return;
-        }
 
         if (possibleDailyQuests == null || possibleDailyQuests.Length == 0)
         {
             Debug.LogWarning("[Quest] No possibleDailyQuests assigned.");
-            activeQuest = null;
             return;
         }
 
-        activeQuest = possibleDailyQuests[Random.Range(0, possibleDailyQuests.Length)];
-        deliveredAmount = 0;
-        completed = false;
-        dayAssigned = dayNumber;
+        List<DailyQuestData> availableQuests = new List<DailyQuestData>();
 
-        Debug.Log($"[Quest] Day {dayNumber} quest: {activeQuest.displayName}");
+        foreach (var possibleQuest in possibleDailyQuests)
+        {
+            bool isAlreadyActive = quests.Exists(q => q != null && !q.completed && q.data == possibleQuest);
+            
+            if (!isAlreadyActive)
+            {
+                availableQuests.Add(possibleQuest);
+            }
+        }
+
+        if (availableQuests.Count == 0)
+        {
+            Debug.Log($"[Quest] Day {dayNumber}: All possible quests are already active. No new quest assigned.");
+            return;
+        }
+
+        DailyQuestData picked = availableQuests[UnityEngine.Random.Range(0, availableQuests.Count)];
+
+        var entry = new DailyQuestEntry
+        {
+            data = picked,
+            deliveredAmount = 0,
+            completed = false,
+            dayAssigned = dayNumber
+        };
+
+        quests.Add(entry);
+
+        Debug.Log($"[Quest] Day {dayNumber} quest added: {picked.displayName}");
 
         if (NotificationManager.Instance != null)
         {
-            NotificationManager.Instance.ShowNotification($"New Quest: {activeQuest.displayName}", IconType.Alert);
+            NotificationManager.Instance.ShowNotification($"New Quest: {picked.displayName}", IconType.Alert);
         }
     }
-
     public bool TryTurnIn(QuestTarget target)
     {
-        if (completed || activeQuest == null || inventory == null || target == null)
+        if (inventory == null || target == null)
             return false;
 
-        // Wrong person
-        if (target.kind != activeQuest.targetKind || target.targetId != activeQuest.targetId)
-        {
-            Debug.Log("[Quest] Wrong turn-in target.");
-            if (NotificationManager.Instance != null)
-                NotificationManager.Instance.ShowNotification("Not the right person for this quest.", IconType.Cross);
+        DailyQuestEntry quest = null;
+        int bestDay = int.MaxValue;
 
+        foreach (var q in quests)
+        {
+            if (q == null || q.completed || q.data == null) continue;
+
+            if (target.kind == q.data.targetKind && target.targetId == q.data.targetId)
+            {
+                if (q.dayAssigned < bestDay)
+                {
+                    bestDay = q.dayAssigned;
+                    quest = q;
+                }
+            }
+        }
+
+        if (quest == null)
+        {
+            Debug.Log("[Quest] No matching quest for this target.");
+            if (NotificationManager.Instance != null)
+                NotificationManager.Instance.ShowNotification("Not the right person for any active quest.", IconType.Cross);
             return false;
         }
 
-        int remaining = activeQuest.requiredAmount - deliveredAmount;
+        int remaining = quest.data.requiredAmount - quest.deliveredAmount;
         if (remaining <= 0) return false;
 
-        int playerHas = inventory.CountItem(activeQuest.requiredFishItemId);
+        int playerHas = inventory.CountItem(quest.data.requiredFishItemId);
         int toRemove = Mathf.Min(playerHas, remaining);
 
         if (toRemove <= 0)
@@ -72,32 +111,31 @@ public class DailyQuestManager : MonoBehaviour
             Debug.Log("[Quest] You don't have the required fish.");
             if (NotificationManager.Instance != null)
                 NotificationManager.Instance.ShowNotification("You don't have the required fish.", IconType.Cross);
-
             return false;
         }
 
-        bool removed = inventory.RemoveItem(activeQuest.requiredFishItemId, toRemove);
+        bool removed = inventory.RemoveItem(quest.data.requiredFishItemId, toRemove);
         if (!removed)
         {
             Debug.LogWarning("[Quest] Failed to remove quest items.");
             return false;
         }
 
-        deliveredAmount += toRemove;
-        Debug.Log($"[Quest] Turned in {toRemove}. Progress {deliveredAmount}/{activeQuest.requiredAmount}");
+        quest.deliveredAmount += toRemove;
+        Debug.Log($"[Quest] Turned in {toRemove}. Progress {quest.deliveredAmount}/{quest.data.requiredAmount}");
 
-        if (deliveredAmount >= activeQuest.requiredAmount)
+        if (quest.deliveredAmount >= quest.data.requiredAmount)
         {
-            completed = true;
-            Debug.Log($"[Quest] Completed! Reward: {activeQuest.rewardGold} gold.");
+            quest.completed = true;
+            Debug.Log($"[Quest] Completed! Reward: {quest.data.rewardGold} gold.");
 
             if (NotificationManager.Instance != null)
-                NotificationManager.Instance.ShowNotification($"Quest Complete! Earned {activeQuest.rewardGold}G", IconType.Check);
+                NotificationManager.Instance.ShowNotification($"Quest Complete! Earned {quest.data.rewardGold}G", IconType.Check);
         }
         else
         {
             if (NotificationManager.Instance != null)
-                NotificationManager.Instance.ShowNotification($"Turned in {toRemove}! ({deliveredAmount}/{activeQuest.requiredAmount})", IconType.Check);
+                NotificationManager.Instance.ShowNotification($"Turned in {toRemove}! ({quest.deliveredAmount}/{quest.data.requiredAmount})", IconType.Check);
         }
 
         return true;
