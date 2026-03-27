@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b48ea62ab78171747aeeb75572c1fd3d, type: 3}
+  m_Name: Fish_Lapu-Lapu
+  m_EditorClassIdentifier: Assembly-CSharp::FishData
+  fishName: Lapu-Lapu
+  itemPrefab: {fileID: 8614498979201277711, guid: a63905b970f690b428416eb9a41d9e8a, type: 3}
+  normalSprite: {fileID: -7532603437424579502, guid: ce7fccdaaa6caae40b7196cc250e499c, type: 3}
+  goldenSprite: {fileID: -3645980937454271025, guid: 84bcfe3e6fe29b24684f7111e8da2c23, type: 3}
+  mysticSprite: {fileID: 2688839041265262184, guid: 7d8bc37c9b547e84baa674b4baa6458d, type: 3}
+  divineSprite: {fileID: 363598752991001291, guid: 88cc59049cbbebc4e9cd13a398c44bcb, type: 3}
+  basePrice: 120
+  daysToMature: 5
+  isStarving: 0
+  rarity: 5

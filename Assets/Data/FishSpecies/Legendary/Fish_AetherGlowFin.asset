@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b48ea62ab78171747aeeb75572c1fd3d, type: 3}
+  m_Name: Fish_AetherGlowFin
+  m_EditorClassIdentifier: Assembly-CSharp::FishData
+  fishName: Aether Glow Fin
+  itemPrefab: {fileID: 8614498979201277711, guid: cdf1822729b0e0c42960bc6fefbd3478, type: 3}
+  normalSprite: {fileID: 766462279990742036, guid: 04cf4123d2e334146b6481ccc45b76df, type: 3}
+  goldenSprite: {fileID: -6194462107360499297, guid: 92a6634017356074aa0ab9011d6d6f4d, type: 3}
+  mysticSprite: {fileID: -2165264143718444391, guid: c733b24fd852c0649a57ddd5e04851bf, type: 3}
+  divineSprite: {fileID: -8445762802852845550, guid: cf822710e6c8aa045b40219ab08b75f6, type: 3}
+  basePrice: 1200
+  daysToMature: 7
+  isStarving: 0
+  rarity: 10

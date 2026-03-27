@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: FIsh_LionFish
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: Lion Fish
-  fishSprite: {fileID: 0}
-  rarity: 3
-  minDailyGrowthRate: 450
-  maxDailyGrowthRate: 750
-  maxValue: 5500
-  isLegendary: 0
+  itemPrefab: {fileID: 8614498979201277711, guid: 68c805f880f6f8e4680273e9b37eee59, type: 3}
+  normalSprite: {fileID: 8680297623622488716, guid: 2476200bc4ad52648883b1b10af44d15, type: 3}
+  goldenSprite: {fileID: 3869486857531769513, guid: e572e7e035f8b57479afd68b32f71900, type: 3}
+  mysticSprite: {fileID: 3935067677725487516, guid: e73d0c76dfcd5ec4199932fe6ea592ed, type: 3}
+  divineSprite: {fileID: 9157450497137887103, guid: b12c978ab09123b4a9aae8aa6aa52dcd, type: 3}
+  basePrice: 100
+  daysToMature: 5
+  isStarving: 0
+  rarity: 5

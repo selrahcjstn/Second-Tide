@@ -12,10 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b48ea62ab78171747aeeb75572c1fd3d, type: 3}
   m_Name: FIsh_BakunawaMoonfin
   m_EditorClassIdentifier: Assembly-CSharp::FishData
-  fishName: Bakunawa Moonfin
-  fishSprite: {fileID: 0}
-  rarity: 4
-  minDailyGrowthRate: 800
-  maxDailyGrowthRate: 1900
-  maxValue: 1e+10
-  isLegendary: 1
+  fishName: Bakunawa Moon Fin
+  itemPrefab: {fileID: 8614498979201277711, guid: d17ddf881f235734cacaa7ca8ecfa604, type: 3}
+  normalSprite: {fileID: 5460334964430022302, guid: acea850beb012884dad0bb9a7867f5a8, type: 3}
+  goldenSprite: {fileID: 1185560504814601285, guid: 87bfa9d0e433b0e469c20bec59d58c6a, type: 3}
+  mysticSprite: {fileID: -3907192644390349468, guid: a7f06c332d08757418738be91f6ecc8c, type: 3}
+  divineSprite: {fileID: 4678265393281634513, guid: 3c0bbb1d03f6d8d4fab6a53501a2081e, type: 3}
+  basePrice: 1800
+  daysToMature: 7
+  isStarving: 0
+  rarity: 10

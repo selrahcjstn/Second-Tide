@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 161858504384a0149b0f5fb57965dacb, type: 3}
+  m_Name: LionFish_Roe
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  itemPrefab: {fileID: 8614498979201277711, guid: 68c805f880f6f8e4680273e9b37eee59, type: 3}
+  itemName: Lion Fish Roe
+  itemPrice: 340
+  itemIcon: {fileID: 7154983611252575575, guid: 83a899a3b51c5f44687635c9f6326b4d, type: 3}
+  itemDescription: "Spawns 1\u20134 Lionfish. Dangerous but valuable in the market."

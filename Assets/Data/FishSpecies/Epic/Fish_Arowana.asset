@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Fish_Arowana
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: Arowana
-  fishSprite: {fileID: 0}
-  rarity: 3
-  minDailyGrowthRate: 400
-  maxDailyGrowthRate: 800
-  maxValue: 8000
-  isLegendary: 0
+  itemPrefab: {fileID: 8614498979201277711, guid: 149f3eed69001df4da3b92f75b848483, type: 3}
+  normalSprite: {fileID: 796813626106375788, guid: a205a60181d8686479189afaa7039df3, type: 3}
+  goldenSprite: {fileID: 1513697290191182588, guid: 0ae6f57e23ce82949a789c06384f2327, type: 3}
+  mysticSprite: {fileID: -3919647298094515109, guid: 58819551e181a894fbebc04a22f4905e, type: 3}
+  divineSprite: {fileID: -6251197657729864863, guid: c9fe53441a3649746bd11b0fa18c9a9a, type: 3}
+  basePrice: 90
+  daysToMature: 5
+  isStarving: 0
+  rarity: 5
