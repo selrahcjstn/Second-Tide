@@ -1,44 +1,51 @@
 # Second Tide
 
-A Unity-based game development project showcasing advanced graphics rendering and game mechanics through custom C# implementations and optimized shader work.
+A charming 2D top-down fishing game developed in Unity, featuring handcrafted pixel art and relaxing gameplay mechanics. 
 
 ## Overview
 
-Second Tide is a comprehensive game project built with Unity, combining sophisticated game logic, real-time graphics rendering, and custom shader effects. The codebase demonstrates professional-grade development practices with clear separation of concerns across game systems and graphics pipeline.
+Second Tide is an indie game project focused on creating an engaging fishing experience from a classic top-down perspective. Built entirely in Unity, the project demonstrates solid 2D game architecture, custom pixel art animation, and interactive UI systems. 
 
 ## What's Included
 
 **Core Architecture**
-- Robust C# game systems and logic layers
-- Organized asset pipeline with modular components
-- Full project configuration and build setup
+- 2D character movement and interaction controllers
+- Fishing mechanics and mini-game logic
+- UI management and game state systems
 
-**Graphics & Rendering**
-- Custom ShaderLab implementations for Unity rendering
-- Low-level HLSL shader programming for advanced effects
-- Optimized rendering pipeline for performance
+**Art & Animation**
+- Custom pixel art sprites and tilemaps created in Aseprite
+- 2D animation controllers for character actions and environment
+- UI assets and menus
 
 **Project Structure**
-- Assets - Game assets, scripts, and resources
-- Packages - External and custom packages
-- ProjectSettings - Unity project configuration
-- Backup - Version history and backups
+- `Assets/Scripts/` - C# game logic and systems
+- `Assets/Art/` - Sprites, tilemaps, and Aseprite source files
+- `Assets/Prefabs/` - Reusable game objects and UI elements
+- `Assets/Scenes/` - Main game and menu scenes
 
 ## Technology Stack
 
-- **C#** (68.6%) - Game logic, systems, and core architecture
-- **ShaderLab** (22.9%) - Unity shader implementations
-- **HLSL** (4.7%) - Advanced low-level shader programming
-- **HTML** (3.8%) - Additional resources and documentation
+- **Unity (2D)** - Core game engine
+- **C#** - Game logic, player controllers, and system architecture
+- **Aseprite** - All pixel art creation and 2D frame-by-frame animations
 
 ## Features
 
-Advanced graphics rendering with custom shader effects, modular game systems architecture, performance-optimized rendering pipeline, and professional development workflow with Visual Studio integration.
+- **Top-Down Exploration:** Smooth 2D character movement and environmental interaction.
+- **Fishing Mechanics:** Cast your line and reel in various catches with custom game logic.
+- **Custom Pixel Art:** Completely original visual style, environments, and character animations.
+- **Modular Systems:** Cleanly structured C# scripts allowing for easy expansion of fish types, items, and environments.
 
-## Development
+## Development & Setup
 
-The project uses Visual Studio for C# development with full IntelliSense support. Solution files are configured for seamless IDE integration and building.
+This project is built using Unity. To explore or contribute to the project:
+
+1. Clone this repository.
+2. Open Unity Hub and click "Add project from disk".
+3. Select the cloned repository folder.
+4. Open the main scene located in `Assets/Scenes/` and hit Play!
 
 ---
 
-Explore the Assets directory to discover the core gameplay systems and graphics implementations that power Second Tide.
+Dive into the `Assets` folder to explore the scripts and pixel art that bring Second Tide to life.
