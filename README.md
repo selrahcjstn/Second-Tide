@@ -1,45 +1,44 @@
 # Second Tide
 
-A comprehensive game development and graphics rendering project leveraging modern shader technologies and C# game logic.
+A Unity-based game development project showcasing advanced graphics rendering and game mechanics through custom C# implementations and optimized shader work.
 
-## 📋 Overview
+## Overview
 
-Second Tide is a project that combines:
-- **Game Logic**: Robust C# implementations for core game mechanics and systems
-- **Graphics Pipeline**: Custom ShaderLab and HLSL shaders for advanced rendering effects
-- **Web Integration**: HTML components for UI and web-based features
+Second Tide is a comprehensive game project built with Unity, combining sophisticated game logic, real-time graphics rendering, and custom shader effects. The codebase demonstrates professional-grade development practices with clear separation of concerns across game systems and graphics pipeline.
 
-### Technology Stack
-- **C#** (68.6%) - Core game logic and systems architecture
+## What's Included
+
+**Core Architecture**
+- Robust C# game systems and logic layers
+- Organized asset pipeline with modular components
+- Full project configuration and build setup
+
+**Graphics & Rendering**
+- Custom ShaderLab implementations for Unity rendering
+- Low-level HLSL shader programming for advanced effects
+- Optimized rendering pipeline for performance
+
+**Project Structure**
+- Assets - Game assets, scripts, and resources
+- Packages - External and custom packages
+- ProjectSettings - Unity project configuration
+- Backup - Version history and backups
+
+## Technology Stack
+
+- **C#** (68.6%) - Game logic, systems, and core architecture
 - **ShaderLab** (22.9%) - Unity shader implementations
-- **HLSL** (4.7%) - Low-level shader programming
-- **HTML** (3.8%) - Web interface and documentation components
+- **HLSL** (4.7%) - Advanced low-level shader programming
+- **HTML** (3.8%) - Additional resources and documentation
 
-## 🎮 Features
-- [Add specific features here]
-- Real-time graphics rendering with optimized shaders
-- [Add more features specific to your project]
+## Features
 
-## 🚀 Getting Started
+Advanced graphics rendering with custom shader effects, modular game systems architecture, performance-optimized rendering pipeline, and professional development workflow with Visual Studio integration.
 
-### Prerequisites
-- Unity 20XX.X LTS or higher
-- .NET Framework/Core compatible system
-- Visual Studio or preferred C# IDE
+## Development
 
-### Installation
-1. Clone the repository
-2. Open the project in Unity
-3. [Add any specific setup instructions]
+The project uses Visual Studio for C# development with full IntelliSense support. Solution files are configured for seamless IDE integration and building.
 
-## 📖 Documentation
-[Link to detailed documentation]
+---
 
-## 🤝 Contributing
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-## 📄 License
-[Specify your license]
-
-## ✨ Acknowledgments
-[Credit collaborators, libraries, or inspiration]
+Explore the Assets directory to discover the core gameplay systems and graphics implementations that power Second Tide.
