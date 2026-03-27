@@ -1,22 +1,45 @@
-# Second Tide 🌊🎣
+# Second Tide
 
-A 2D top-down fishing game that invites players to cast their lines, explore diverse aquatic environments, and reel in a variety of catches. 
+A comprehensive game development and graphics rendering project leveraging modern shader technologies and C# game logic.
+
+## 📋 Overview
+
+Second Tide is a project that combines:
+- **Game Logic**: Robust C# implementations for core game mechanics and systems
+- **Graphics Pipeline**: Custom ShaderLab and HLSL shaders for advanced rendering effects
+- **Web Integration**: HTML components for UI and web-based features
+
+### Technology Stack
+- **C#** (68.6%) - Core game logic and systems architecture
+- **ShaderLab** (22.9%) - Unity shader implementations
+- **HLSL** (4.7%) - Low-level shader programming
+- **HTML** (3.8%) - Web interface and documentation components
 
 ## 🎮 Features
-* **Top-Down Exploration:** Navigate through varied 2D environments.
-* **Fishing Mechanics:** Cast, wait, and reel in catches with engaging minigame elements.
-* **Pixel Art Style:** Handcrafted sprites and environments.
-* *(Add any other specific features here, like a progression system, inventory, or story elements)*
+- [Add specific features here]
+- Real-time graphics rendering with optimized shaders
+- [Add more features specific to your project]
 
-## 🛠️ Built With
-* **Game Engine:** [Unity](https://unity.com/) 
-* **Art & Animation:** [Aseprite](https://www.aseprite.org/)
+## 🚀 Getting Started
 
-## 📸 Screenshots
-*(It's highly recommended to add a few GIFs or screenshots of your gameplay here once you have them!)*
+### Prerequisites
+- Unity 20XX.X LTS or higher
+- .NET Framework/Core compatible system
+- Visual Studio or preferred C# IDE
+
+### Installation
+1. Clone the repository
+2. Open the project in Unity
+3. [Add any specific setup instructions]
+
+## 📖 Documentation
+[Link to detailed documentation]
 
 ## 🤝 Contributing
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](link-to-your-issues-page).
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-## 📝 License
-This project is licensed under the [MIT License](LICENSE) - see the LICENSE file for details.
+## 📄 License
+[Specify your license]
+
+## ✨ Acknowledgments
+[Credit collaborators, libraries, or inspiration]
