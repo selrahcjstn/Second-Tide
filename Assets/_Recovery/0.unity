@@ -2349,6 +2349,16 @@ MonoBehaviour:
   - {fileID: 1332562073440555340, guid: e1a078bcae351684abb2812f6661d55d, type: 3}
   - {fileID: 1332562073440555340, guid: 353e910f8ca4d8146ba5ef44d88dfc70, type: 3}
   - {fileID: 1332562073440555340, guid: 8b83afc0dbf8a054ba309f857fa1b925, type: 3}
+  - {fileID: 8614498979201277711, guid: 149f3eed69001df4da3b92f75b848483, type: 3}
+  - {fileID: 8614498979201277711, guid: a63905b970f690b428416eb9a41d9e8a, type: 3}
+  - {fileID: 8614498979201277711, guid: 68c805f880f6f8e4680273e9b37eee59, type: 3}
+  - {fileID: 8614498979201277711, guid: cdf1822729b0e0c42960bc6fefbd3478, type: 3}
+  - {fileID: 8614498979201277711, guid: d17ddf881f235734cacaa7ca8ecfa604, type: 3}
+  - {fileID: 3218637875952553301, guid: 7f4c4dc20f5f3ba45bb23cf9d9bfdc93, type: 3}
+  - {fileID: 3218637875952553301, guid: a30a03bb0a4e8e6469a4a768639f08cc, type: 3}
+  - {fileID: 3218637875952553301, guid: 6c05d62091ef4ab41a96e0fecdc05d36, type: 3}
+  - {fileID: 3218637875952553301, guid: 7f00c2bd51d655041ac8f232036020a2, type: 3}
+  - {fileID: 3218637875952553301, guid: e42138603980aac49acbab58a5ae9827, type: 3}
   allSlots: []
   selectedHotbarIndex: 0
 --- !u!114 &429473774
@@ -2408,7 +2418,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -20}
+  m_AnchoredPosition: {x: 0, y: -20.00003}
   m_SizeDelta: {x: -40, y: -80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &437513655
@@ -17504,6 +17514,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4349338236109380013, guid: 6545a7ca1c1ba404da1d4603d222dd98, type: 3}
+      propertyPath: itemsForSale.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4349338236109380013, guid: 6545a7ca1c1ba404da1d4603d222dd98, type: 3}
+      propertyPath: 'itemsForSale.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f5fc5681a4f947d47b4369600d4254b7, type: 2}
     - target: {fileID: 4615631517623905867, guid: 6545a7ca1c1ba404da1d4603d222dd98, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

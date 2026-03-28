@@ -5,9 +5,14 @@ using UnityEngine.InputSystem;
 
 public class FishingManager : MonoBehaviour
 {
+    [Header("Core References")]
+    public TimeAndEconomyManager economyManager; 
     public LocationData currentLocation;
     public InventoryController inventoryController;
     public Animator animator;
+
+    [Header("Settings")]
+    public int energyCostPerFish = 5; 
     public float movementThreshold = 0.2f;
     public bool forceCommonOnly = true;
 
@@ -42,6 +47,13 @@ public class FishingManager : MonoBehaviour
 
     public void TryStartFishing()
     {
+        // ENERGY CHECK: Prevent fishing if exhausted
+        if (economyManager != null && economyManager.currentEnergy < energyCostPerFish)
+        {
+            CancelFishing("Too tired to fish!", IconType.Alert);
+            return;
+        }
+
         if (currentLocation == null)
         {
             CancelFishing("No Location assigned!", IconType.Cross);
@@ -104,6 +116,12 @@ public class FishingManager : MonoBehaviour
         if (biteIndicator != null) biteIndicator.SetActive(false);
         FishData species = null;
 
+        // ENERGY DEDUCTION: Only happens on a successful reaction
+        if (economyManager != null)
+        {
+            economyManager.UseEnergy(energyCostPerFish);
+        }
+
         if (currentPond != null)
         {
             int caughtID = currentPond.CatchMatureFish();
@@ -129,7 +147,7 @@ public class FishingManager : MonoBehaviour
 
         if (species == null || species.itemPrefab == null)
         {
-            CancelFishing("Nothing bit... The fish might not be fully grown yet!", IconType.Alert);
+            CancelFishing("Nothing bit...", IconType.Alert);
             return;
         }
 
@@ -162,22 +180,18 @@ public class FishingManager : MonoBehaviour
     {
         if (currentLocation == null) return null;
 
-        if (currentLocation.commonFish != null)
-            foreach (var f in currentLocation.commonFish)
-                if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) return f;
+        // Cleaned up lookup logic
+        List<List<FishData>> lists = new List<List<FishData>> { 
+            currentLocation.commonFish, currentLocation.rareFish, 
+            currentLocation.epicFish, currentLocation.legendaryFish 
+        };
 
-        if (currentLocation.rareFish != null)
-            foreach (var f in currentLocation.rareFish)
+        foreach (var list in lists)
+        {
+            if (list == null) continue;
+            foreach (var f in list)
                 if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) return f;
-
-        if (currentLocation.epicFish != null)
-            foreach (var f in currentLocation.epicFish)
-                if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) return f;
-
-        if (currentLocation.legendaryFish != null)
-            foreach (var f in currentLocation.legendaryFish)
-                if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) return f;
-
+        }
         return null;
     }
 
@@ -310,9 +324,7 @@ public class FishingManager : MonoBehaviour
         }
 
         FishData.FishType forcedQuality = FishData.FishType.Normal;
-
         int addedCount = 0;
-
         List<PlantedFish> leftovers = new List<PlantedFish>();
 
         foreach (PlantedFish planted in removedMature)
@@ -332,7 +344,6 @@ public class FishingManager : MonoBehaviour
 
             Sprite look = species.normalSprite;
             float price = species.basePrice * (float)forcedQuality * (float)species.rarity;
-
             int realFishID = species.itemPrefab.GetComponent<Item>().Id;
 
             bool added = inventoryController.AddCaughtFish(realFishID, look, price, (int)forcedQuality);
@@ -341,7 +352,6 @@ public class FishingManager : MonoBehaviour
                 leftovers.Add(planted);
                 continue;
             }
-
             addedCount++;
         }
 
@@ -351,11 +361,11 @@ public class FishingManager : MonoBehaviour
         if (NotificationManager.Instance != null)
         {
             if (addedCount > 0 && leftovers.Count > 0)
-                NotificationManager.Instance.ShowNotification($"Hatched {addedCount} fish (Normal). Inventory full — some fish remain in pond.", IconType.Alert);
+                NotificationManager.Instance.ShowNotification($"Hatched {addedCount} fish. Inventory full — some remain.", IconType.Alert);
             else if (addedCount > 0)
-                NotificationManager.Instance.ShowNotification($"Hatched {addedCount} fish (Normal).", IconType.Check);
+                NotificationManager.Instance.ShowNotification($"Hatched {addedCount} fish!", IconType.Check);
             else
-                NotificationManager.Instance.ShowNotification("Inventory full — no fish hatched. Fish remain in pond.", IconType.Cross);
+                NotificationManager.Instance.ShowNotification("Inventory full — no fish hatched.", IconType.Cross);
         }
     }
 }
