@@ -128,6 +128,13 @@ public class Pond : MonoBehaviour
         return -1;
     }
 
+    public int GetStarvingFishCount()
+    {
+        // For now, it just returns 0 so your UI script stops throwing errors.
+        // Once you are ready to build the actual starving logic, you can update this!
+        return 0;
+    }
+
     public List<int> GetMatureFishIndices()
     {
         if (timeManager == null)
@@ -161,7 +168,7 @@ public class Pond : MonoBehaviour
             fishList.RemoveAt(idx);
         }
 
-        // 🔄 Refresh UI
+
         FindFirstObjectByType<PondUIController>()?.Refresh();
 
         return removed;
@@ -172,7 +179,6 @@ public class Pond : MonoBehaviour
         if (fishes == null || fishes.Count == 0) return;
         fishList.AddRange(fishes);
 
-        // 🔄 Refresh UI
         FindFirstObjectByType<PondUIController>()?.Refresh();
     }
 }

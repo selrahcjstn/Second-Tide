@@ -9,8 +9,9 @@ public class PondUIController : MonoBehaviour
 
     [Header("UI")]
     public TextMeshProUGUI pondLevelText;
-    public TextMeshProUGUI totalFishText; // now = mature fish
+    public TextMeshProUGUI totalFishText; 
     public TextMeshProUGUI growingText;
+    public TextMeshProUGUI starvingText; 
 
     private void OnEnable()
     {
@@ -33,17 +34,21 @@ public class PondUIController : MonoBehaviour
 
         int total = targetPond.fishList != null ? targetPond.fishList.Count : 0;
         int mature = targetPond.GetMatureFishCount();
-        int growing = total - mature;
+        int starving = targetPond.GetStarvingFishCount(); 
+
+        int growing = total - mature - starving; 
 
         if (pondLevelText)
             pondLevelText.text = $"Pond Level: {targetPond.pondLevel}";
 
-        // 🔥 TOTAL FISH NOW = MATURE FISH
         if (totalFishText)
             totalFishText.text = $"Total Fish: {mature}x";
 
         if (growingText)
             growingText.text = $"Growing: {growing}x";
+
+        if (starvingText)
+            starvingText.text = $"Starving: {starving}x"; 
     }
 
     private void ResolveTargetPond()

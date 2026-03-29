@@ -176,23 +176,34 @@ public class FishingManager : MonoBehaviour
         StartCoroutine(ResetAfterCatching());
     }
 
+    // 🔥 THIS IS THE ONLY METHOD THAT WAS CHANGED
     FishData FindFishDataById(int id)
     {
-        if (currentLocation == null) return null;
+        // Search BOTH locations so it never misses a fish!
+        LocationData[] locationsToSearch = { pondLocation, oceanLocation };
 
-        // Cleaned up lookup logic
-        List<List<FishData>> lists = new List<List<FishData>> { 
-            currentLocation.commonFish, currentLocation.rareFish, 
-            currentLocation.epicFish, currentLocation.legendaryFish 
-        };
-
-        foreach (var list in lists)
+        foreach (LocationData loc in locationsToSearch)
         {
-            if (list == null) continue;
-            foreach (var f in list)
-                if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) return f;
+            if (loc == null) continue;
+
+            List<List<FishData>> lists = new List<List<FishData>> { 
+                loc.commonFish, loc.rareFish, 
+                loc.epicFish, loc.legendaryFish 
+            };
+
+            foreach (var list in lists)
+            {
+                if (list == null) continue;
+                foreach (var f in list)
+                {
+                    if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) 
+                    {
+                        return f; // Found it!
+                    }
+                }
+            }
         }
-        return null;
+        return null; // Still not found
     }
 
     IEnumerator ResetAfterCatching()
@@ -335,6 +346,7 @@ public class FishingManager : MonoBehaviour
                 continue;
             }
 
+            // This now uses the newly upgraded FindFishDataById!
             FishData species = FindFishDataById(planted.fishID);
             if (species == null || species.itemPrefab == null)
             {
