@@ -176,10 +176,8 @@ public class FishingManager : MonoBehaviour
         StartCoroutine(ResetAfterCatching());
     }
 
-    // 🔥 THIS IS THE ONLY METHOD THAT WAS CHANGED
-    FishData FindFishDataById(int id)
+    public FishData FindFishDataById(int id)
     {
-        // Search BOTH locations so it never misses a fish!
         LocationData[] locationsToSearch = { pondLocation, oceanLocation };
 
         foreach (LocationData loc in locationsToSearch)

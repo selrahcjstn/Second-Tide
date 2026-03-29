@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -7584680798709044338, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
+      propertyPath: Id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7584680798709044338, guid: a7066f854bb6cba4ca51572fbfa38c94, type: 3}
       propertyPath: category
       value: 1
       objectReference: {fileID: 0}
