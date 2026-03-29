@@ -36,6 +36,13 @@ public class Pond : MonoBehaviour
         return count;
     }
 
+    public int GetGrowingFishCount()
+    {
+        int total = fishList == null ? 0 : fishList.Count;
+        int mature = GetMatureFishCount();
+        return total - mature;
+    }
+
     public bool TryPlantFish(Item item, Slot sourceSlot)
     {
         if (item != null && item.category == ItemCategory.Binhi && item.fishDataAsset != null && item.fishDataAsset.itemPrefab != null)
@@ -52,23 +59,25 @@ public class Pond : MonoBehaviour
                     totalFishToSpawn += spawnAmount;
                     roeUsed++;
                 }
-                else
-                {
-                    break;
-                }
+                else break;
             }
 
             if (roeUsed > 0)
             {
-                if (timeManager == null) timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
+                if (timeManager == null)
+                    timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
 
                 int currentDay = timeManager != null ? timeManager.currentDay : 1;
-                int specificHarvestDay = currentDay + item.fishDataAsset.daysToMature;
-                int realFishID = item.fishDataAsset.itemPrefab.GetComponent<Item>().Id;
+                int harvestDay = currentDay + item.fishDataAsset.daysToMature;
+                int fishID = item.fishDataAsset.itemPrefab.GetComponent<Item>().Id;
 
                 for (int i = 0; i < totalFishToSpawn; i++)
                 {
-                    fishList.Add(new PlantedFish { fishID = realFishID, harvestDay = specificHarvestDay });
+                    fishList.Add(new PlantedFish
+                    {
+                        fishID = fishID,
+                        harvestDay = harvestDay
+                    });
                 }
 
                 InventoryController inventory = Object.FindFirstObjectByType<InventoryController>();
@@ -78,11 +87,15 @@ public class Pond : MonoBehaviour
                 }
 
                 Debug.Log($"Planted {roeUsed} Roe! {totalFishToSpawn} fish added.");
+
+                // 🔄 Refresh UI
+                FindFirstObjectByType<PondUIController>()?.Refresh();
+
                 return roeUsed == countInStack;
             }
             else
             {
-                Debug.LogWarning("Pond is completely full! Cannot plant any more.");
+                Debug.LogWarning("Pond is completely full!");
                 return false;
             }
         }
@@ -96,48 +109,39 @@ public class Pond : MonoBehaviour
         List<PlantedFish> matureFish = new List<PlantedFish>();
         foreach (var fish in fishList)
         {
-            if (timeManager.currentDay >= fish.harvestDay) matureFish.Add(fish);
+            if (timeManager.currentDay >= fish.harvestDay)
+                matureFish.Add(fish);
         }
 
         if (matureFish.Count > 0)
         {
             int randomIndex = Random.Range(0, matureFish.Count);
-            PlantedFish caughtFish = matureFish[randomIndex];
-            fishList.Remove(caughtFish);
-            return caughtFish.fishID;
+            PlantedFish caught = matureFish[randomIndex];
+            fishList.Remove(caught);
+
+            // 🔄 Refresh UI
+            FindFirstObjectByType<PondUIController>()?.Refresh();
+
+            return caught.fishID;
         }
 
         return -1;
     }
 
-    public PondSaveData GetSaveData()
-    {
-        PondSaveData data = new PondSaveData();
-        data.pondName = this.pondName;
-        data.pondLevel = this.pondLevel;
-        data.fishList = new List<PlantedFish>(this.fishList);
-        return data;
-    }
-
-    public void LoadFromSaveData(PondSaveData data)
-    {
-        this.pondName = data.pondName;
-        this.pondLevel = data.pondLevel;
-        this.fishList = new List<PlantedFish>(data.fishList);
-    }
-
-    // Returns a list of indices in fishList that are mature (based on current day).
     public List<int> GetMatureFishIndices()
     {
-        if (timeManager == null) timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
-        if (timeManager == null) return new List<int>();
+        if (timeManager == null)
+            timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
 
         List<int> indices = new List<int>();
+        if (timeManager == null) return indices;
+
         for (int i = 0; i < fishList.Count; i++)
         {
             if (timeManager.currentDay >= fishList[i].harvestDay)
                 indices.Add(i);
         }
+
         return indices;
     }
 
@@ -145,20 +149,20 @@ public class Pond : MonoBehaviour
     {
         List<PlantedFish> removed = new List<PlantedFish>();
 
-        if (timeManager == null) timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
-        if (timeManager == null) return removed;
-
         List<int> matureIndices = GetMatureFishIndices();
         if (matureIndices.Count == 0) return removed;
 
         int toRemove = (maxCount <= 0) ? matureIndices.Count : Mathf.Min(maxCount, matureIndices.Count);
 
-        for (int k = toRemove - 1; k >= 0; k--)
+        for (int i = toRemove - 1; i >= 0; i--)
         {
-            int idx = matureIndices[k];
+            int idx = matureIndices[i];
             removed.Add(fishList[idx]);
             fishList.RemoveAt(idx);
         }
+
+        // 🔄 Refresh UI
+        FindFirstObjectByType<PondUIController>()?.Refresh();
 
         return removed;
     }
@@ -167,6 +171,8 @@ public class Pond : MonoBehaviour
     {
         if (fishes == null || fishes.Count == 0) return;
         fishList.AddRange(fishes);
-    }
 
+        // 🔄 Refresh UI
+        FindFirstObjectByType<PondUIController>()?.Refresh();
+    }
 }

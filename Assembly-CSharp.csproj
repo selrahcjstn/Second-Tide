@@ -60,6 +60,7 @@
     <Compile Include="Assets\Scripts\Quest\QuestUIController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs" />
     <Compile Include="Assets\Scripts\Quest\QuestTurnInInteract.cs" />
+    <Compile Include="Assets\Scripts\Pond\PondUIController.cs" />
     <Compile Include="Assets\Scripts\Pond\Pond.cs" />
     <Compile Include="Assets\Scripts\Fishing\FishingManager.cs" />
     <Compile Include="Assets\Scripts\Shop\ShopItemUI.cs" />
