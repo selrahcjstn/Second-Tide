@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e509c2354e035604c972dd1b88eab8a1, type: 3}
   m_Name: Loc_Main Island Pond
   m_EditorClassIdentifier: Assembly-CSharp::Map
-  locationName: Main Island Ocean
+  locationName: Main Island pOND
   commonChance: 60
   rareChance: 25
   epicChance: 10
@@ -24,6 +24,15 @@ MonoBehaviour:
   commonFish:
   - {fileID: 11400000, guid: b0d952116b03eaf43b0e0ecbe9edc6e6, type: 2}
   - {fileID: 11400000, guid: 029b2e5776900084b894bad72ed080a7, type: 2}
-  rareFish: []
-  epicFish: []
-  legendaryFish: []
+  - {fileID: 11400000, guid: f8f1c1acc648f7648aca3060b228dcfd, type: 2}
+  rareFish:
+  - {fileID: 11400000, guid: 07136e6c099d13f4a8abd8aaa2a320fa, type: 2}
+  - {fileID: 11400000, guid: ae409ee266330b04e961089fa9b1cac3, type: 2}
+  - {fileID: 11400000, guid: d8091da2fe1f4cb43bb996a2d6c05105, type: 2}
+  epicFish:
+  - {fileID: 11400000, guid: f94a2b3a851c75f43b259d853f92dc8b, type: 2}
+  - {fileID: 11400000, guid: 43d247fcc9294ed41b3663c5257fc81d, type: 2}
+  - {fileID: 11400000, guid: 1bfb836d62c0e5242bc26b6878613087, type: 2}
+  legendaryFish:
+  - {fileID: 11400000, guid: ef017fb9e9cd7024daf934cf45df44ec, type: 2}
+  - {fileID: 11400000, guid: e9ed9d2955c3b75428ea5828efaec3b4, type: 2}

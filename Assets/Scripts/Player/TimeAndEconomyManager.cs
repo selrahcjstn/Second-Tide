@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro; // Added for Gold text
+using TMPro; 
 
 public class TimeAndEconomyManager : MonoBehaviour
 {
@@ -12,12 +12,16 @@ public class TimeAndEconomyManager : MonoBehaviour
     [Header("UI References")]
     public Image energyFill; 
     public TextMeshProUGUI goldText; 
+    
+
+    public TextMeshProUGUI dayText;
+    public TextMeshProUGUI timeText;
 
     [Header("Time System")]
     public int currentDay = 1;
     public float timeOfDay = 6f;
 
-    [Tooltip("How many REAL LIFE minutes does it take to complete one full 24-hour in-game day?")]
+    [Tooltip("How many REAL LIFE minutes does it take to complete one full in-game day (6 AM to 12 AM)?")]
     public float realMinutesPerDay = 15f;
 
     private float timeScale;
@@ -27,7 +31,7 @@ public class TimeAndEconomyManager : MonoBehaviour
 
     void Start()
     {
-        timeScale = 24f / (realMinutesPerDay * 60f);
+        timeScale = 18f / (realMinutesPerDay * 60f);
 
         Debug.Log("[Time] TimeAndEconomyManager Start()");
         Debug.Log("[Time] dailyQuestManager is " + (dailyQuestManager == null ? "NULL" : "SET"));
@@ -40,18 +44,18 @@ public class TimeAndEconomyManager : MonoBehaviour
 
     void Update()
     {
-        // Handle Time Logic
         timeOfDay += Time.deltaTime * timeScale;
+        
+
         if (timeOfDay >= 24f)
         {
-            timeOfDay = 0f;
+            timeOfDay = 6f; 
             currentDay++;
             Debug.Log($"A new day begins! It is now Day {currentDay}.");
             if (dailyQuestManager != null)
                 dailyQuestManager.AssignQuestForDay(currentDay);
         }
 
-        // Keep UI Updated
         UpdateUI();
     }
 
@@ -59,15 +63,33 @@ public class TimeAndEconomyManager : MonoBehaviour
     {
         if (energyFill != null)
         {
-            // Calculate 0 to 1 value for the fill bar
             float targetFill = (float)currentEnergy / maxEnergy;
-            // Smoothly move the bar (Lerp)
             energyFill.fillAmount = Mathf.Lerp(energyFill.fillAmount, targetFill, Time.deltaTime * 5f);
         }
 
         if (goldText != null)
         {
             goldText.text = currentGold.ToString();
+        }
+
+        if (dayText != null)
+        {
+            dayText.text = "Day " + currentDay;
+        }
+
+        if (timeText != null)
+        {
+            int hours = Mathf.FloorToInt(timeOfDay);
+            int minutes = Mathf.FloorToInt((timeOfDay - hours) * 60f);
+
+            string amPm = (hours >= 12 && hours < 24) ? "PM" : "AM";
+            int displayHours = hours % 12;
+            if (displayHours == 0) 
+            {
+                displayHours = 12; 
+            }
+
+            timeText.text = $"{displayHours}:{minutes:00} {amPm}";
         }
     }
 
