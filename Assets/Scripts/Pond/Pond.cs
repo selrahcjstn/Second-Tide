@@ -14,14 +14,97 @@ public class Pond : MonoBehaviour
     public List<PlantedFish> fishList = new List<PlantedFish>();
     public int pondLevel = 1;
 
+    [Header("Pond Species Source (LocationData asset for THIS pond)")]
+    public LocationData assetPond; 
+
     public int MaxCapacity => pondLevel == 1 ? 50 : (pondLevel == 2 ? 100 : 200);
     public int currentFishCount => fishList.Count;
 
     private TimeAndEconomyManager timeManager;
 
+    private Dictionary<int, FishData> fishDataById;
+
     void Start()
     {
         timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
+        BuildFishLookup();
+    }
+
+    private void BuildFishLookup()
+    {
+        fishDataById = new Dictionary<int, FishData>();
+
+        if (assetPond == null) return;
+
+        List<List<FishData>> lists = new List<List<FishData>> {
+            assetPond.commonFish, assetPond.rareFish, assetPond.epicFish, assetPond.legendaryFish
+        };
+
+        foreach (var list in lists)
+        {
+            if (list == null) continue;
+            foreach (var f in list)
+            {
+                if (f == null || f.itemPrefab == null) continue;
+
+                Item item = f.itemPrefab.GetComponent<Item>();
+                if (item == null) continue;
+
+                if (!fishDataById.ContainsKey(item.Id))
+                    fishDataById.Add(item.Id, f);
+            }
+        }
+    }
+
+    public FishData GetFishDataFromThisPond(int id)
+    {
+        if (fishDataById == null || fishDataById.Count == 0)
+            BuildFishLookup();
+
+        if (fishDataById == null) return null;
+
+        fishDataById.TryGetValue(id, out var data);
+        return data;
+    }
+
+    public void GetRarityCountsFromThisPond(out int common, out int rare, out int epic, out int legendary, bool matureOnly = true)
+    {
+        common = rare = epic = legendary = 0;
+        if (fishList == null) return;
+
+        if (matureOnly)
+        {
+            List<int> matureIndices = GetMatureFishIndices();
+            foreach (int index in matureIndices)
+            {
+                FishData data = GetFishDataFromThisPond(fishList[index].fishID);
+                if (data == null) continue;
+
+                switch (data.rarity)
+                {
+                    case FishData.Rarity.Common: common++; break;
+                    case FishData.Rarity.Rare: rare++; break;
+                    case FishData.Rarity.Epic: epic++; break;
+                    case FishData.Rarity.Legendary: legendary++; break;
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < fishList.Count; i++)
+            {
+                FishData data = GetFishDataFromThisPond(fishList[i].fishID);
+                if (data == null) continue;
+
+                switch (data.rarity)
+                {
+                    case FishData.Rarity.Common: common++; break;
+                    case FishData.Rarity.Rare: rare++; break;
+                    case FishData.Rarity.Epic: epic++; break;
+                    case FishData.Rarity.Legendary: legendary++; break;
+                }
+            }
+        }
     }
 
     public int GetMatureFishCount()
@@ -88,9 +171,7 @@ public class Pond : MonoBehaviour
 
                 Debug.Log($"Planted {roeUsed} Roe! {totalFishToSpawn} fish added.");
 
-                // 🔄 Refresh UI
                 FindFirstObjectByType<PondUIController>()?.Refresh();
-
                 return roeUsed == countInStack;
             }
             else
@@ -119,9 +200,7 @@ public class Pond : MonoBehaviour
             PlantedFish caught = matureFish[randomIndex];
             fishList.Remove(caught);
 
-            // 🔄 Refresh UI
             FindFirstObjectByType<PondUIController>()?.Refresh();
-
             return caught.fishID;
         }
 
@@ -130,8 +209,6 @@ public class Pond : MonoBehaviour
 
     public int GetStarvingFishCount()
     {
-        // For now, it just returns 0 so your UI script stops throwing errors.
-        // Once you are ready to build the actual starving logic, you can update this!
         return 0;
     }
 
@@ -168,9 +245,7 @@ public class Pond : MonoBehaviour
             fishList.RemoveAt(idx);
         }
 
-
         FindFirstObjectByType<PondUIController>()?.Refresh();
-
         return removed;
     }
 
