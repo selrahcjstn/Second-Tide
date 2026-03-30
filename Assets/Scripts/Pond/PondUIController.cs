@@ -31,10 +31,10 @@ public class PondUIController : MonoBehaviour
     {
         if (targetPond == null) return;
 
-        int total = targetPond.fishList != null ? targetPond.fishList.Count : 0;
+        int totalInPond = targetPond.fishList != null ? targetPond.fishList.Count : 0;
         int mature = targetPond.GetMatureFishCount();
         int starving = targetPond.GetStarvingFishCount();
-        int growing = total - mature - starving;
+        int growing = totalInPond - mature;
 
         if (pondLevelText) pondLevelText.text = $"Pond Level: {targetPond.pondLevel}";
         if (totalFishText) totalFishText.text = $"Total Fish: {mature}x";

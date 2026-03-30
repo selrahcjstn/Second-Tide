@@ -6,7 +6,8 @@ public enum ItemCategory
     Fish,
     Binhi,
     Material,
-    Rod
+    Rod,
+    Feed // 1. Added Feed category here
 }
 
 public class Item : MonoBehaviour
@@ -23,4 +24,8 @@ public class Item : MonoBehaviour
     public int qualityIndex;
     public FishData fishDataAsset;
     public FishingRodData rodDataAsset;
+
+    [Header("Feed Data")]
+
+    public int nutritionValue = 10; 
 }

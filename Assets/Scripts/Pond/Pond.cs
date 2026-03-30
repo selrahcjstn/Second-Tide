@@ -6,6 +6,7 @@ public class PlantedFish
 {
     public int fishID;
     public int harvestDay;
+    public int lastFedDay;
 }
 
 public class Pond : MonoBehaviour
@@ -15,13 +16,15 @@ public class Pond : MonoBehaviour
     public int pondLevel = 1;
 
     [Header("Pond Species Source (LocationData asset for THIS pond)")]
-    public LocationData assetPond; 
+    public LocationData assetPond;
+
+    [Header("Feeding Settings")]
+    [Min(0)] public int feedEnergyCost = 3;
 
     public int MaxCapacity => pondLevel == 1 ? 50 : (pondLevel == 2 ? 100 : 200);
     public int currentFishCount => fishList.Count;
 
     private TimeAndEconomyManager timeManager;
-
     private Dictionary<int, FishData> fishDataById;
 
     void Start()
@@ -126,6 +129,102 @@ public class Pond : MonoBehaviour
         return total - mature;
     }
 
+    public bool TryFeed(Item item, Slot sourceSlot)
+    {
+        if (item == null) return false;
+
+        FeedItem feed = item.GetComponent<FeedItem>();
+        if (feed == null) return false;
+
+        if (timeManager == null)
+            timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
+
+        int currentDay = timeManager != null ? timeManager.currentDay : 1;
+
+        if (feedEnergyCost > 0)
+        {
+            if (timeManager == null || !timeManager.UseEnergy(feedEnergyCost))
+            {
+                if (NotificationManager.Instance != null)
+                    NotificationManager.Instance.ShowNotification("Not enough energy to feed.", IconType.Cross);
+                return false;
+            }
+        }
+
+        if (fishList == null || fishList.Count == 0)
+            return false;
+
+        int capacity = feed.feedType switch
+        {
+            FeedType.Basic => 10,
+            FeedType.Standard => 20,
+            FeedType.Gold => int.MaxValue,
+            _ => 0
+        };
+
+        if (capacity <= 0) return false;
+
+        int fed = 0;
+
+        for (int i = 0; i < fishList.Count && fed < capacity; i++)
+        {
+            if (fishList[i].lastFedDay < currentDay)
+            {
+                fishList[i].lastFedDay = currentDay;
+                fed++;
+            }
+        }
+
+        for (int i = 0; i < fishList.Count && fed < capacity; i++)
+        {
+            if (fishList[i].lastFedDay != currentDay)
+            {
+                fishList[i].lastFedDay = currentDay;
+                fed++;
+            }
+        }
+
+        if (fed <= 0) return false;
+
+        InventoryController inventory = Object.FindFirstObjectByType<InventoryController>();
+        if (inventory != null && sourceSlot != null)
+        {
+            inventory.ConsumeItemInSlot(sourceSlot, 1);
+        }
+
+        int starvingLeft = GetStarvingFishCount();
+        if (starvingLeft == 0 && NotificationManager.Instance != null)
+        {
+            NotificationManager.Instance.ShowNotification("All fish are fed for today.", IconType.Cross);
+        }
+
+        FindFirstObjectByType<PondUIController>()?.Refresh();
+        return true;
+    }
+
+    public int ProcessDailyStarvation()
+    {
+        if (timeManager == null)
+            timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
+
+        int currentDay = timeManager != null ? timeManager.currentDay : 1;
+
+        int died = 0;
+        for (int i = fishList.Count - 1; i >= 0; i--)
+        {
+            if (fishList[i].lastFedDay < currentDay)
+            {
+                fishList.RemoveAt(i);
+                died++;
+            }
+        }
+
+        if (died > 0)
+            FindFirstObjectByType<PondUIController>()?.Refresh();
+
+        return died;
+    }
+
     public bool TryPlantFish(Item item, Slot sourceSlot)
     {
         if (item != null && item.category == ItemCategory.Binhi && item.fishDataAsset != null && item.fishDataAsset.itemPrefab != null)
@@ -159,7 +258,8 @@ public class Pond : MonoBehaviour
                     fishList.Add(new PlantedFish
                     {
                         fishID = fishID,
-                        harvestDay = harvestDay
+                        harvestDay = harvestDay,
+                        lastFedDay = currentDay
                     });
                 }
 
@@ -168,8 +268,6 @@ public class Pond : MonoBehaviour
                 {
                     inventory.ConsumeItemInSlot(sourceSlot, roeUsed);
                 }
-
-                Debug.Log($"Planted {roeUsed} Roe! {totalFishToSpawn} fish added.");
 
                 FindFirstObjectByType<PondUIController>()?.Refresh();
                 return roeUsed == countInStack;
@@ -209,7 +307,19 @@ public class Pond : MonoBehaviour
 
     public int GetStarvingFishCount()
     {
-        return 0;
+        if (timeManager == null)
+            timeManager = Object.FindFirstObjectByType<TimeAndEconomyManager>();
+
+        int currentDay = timeManager != null ? timeManager.currentDay : 1;
+
+        int count = 0;
+        for (int i = 0; i < fishList.Count; i++)
+        {
+            if (fishList[i].lastFedDay < currentDay)
+                count++;
+        }
+
+        return count;
     }
 
     public List<int> GetMatureFishIndices()
@@ -236,9 +346,27 @@ public class Pond : MonoBehaviour
         List<int> matureIndices = GetMatureFishIndices();
         if (matureIndices.Count == 0) return removed;
 
-        int toRemove = (maxCount <= 0) ? matureIndices.Count : Mathf.Min(maxCount, matureIndices.Count);
+        if (maxCount <= 0) return removed;
+
+        int toRemove = Mathf.Min(maxCount, matureIndices.Count);
 
         for (int i = toRemove - 1; i >= 0; i--)
+        {
+            int idx = matureIndices[i];
+            removed.Add(fishList[idx]);
+            fishList.RemoveAt(idx);
+        }
+
+        FindFirstObjectByType<PondUIController>()?.Refresh();
+        return removed;
+    }
+
+    public List<PlantedFish> RemoveAllMatureFish()
+    {
+        List<int> matureIndices = GetMatureFishIndices();
+        List<PlantedFish> removed = new List<PlantedFish>();
+
+        for (int i = matureIndices.Count - 1; i >= 0; i--)
         {
             int idx = matureIndices[i];
             removed.Add(fishList[idx]);

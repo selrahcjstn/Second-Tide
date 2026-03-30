@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro; 
+using TMPro;
 
 public class TimeAndEconomyManager : MonoBehaviour
 {
@@ -10,9 +10,8 @@ public class TimeAndEconomyManager : MonoBehaviour
     public int maxEnergy = 100;
 
     [Header("UI References")]
-    public Image energyFill; 
-    public TextMeshProUGUI goldText; 
-    
+    public Image energyFill;
+    public TextMeshProUGUI goldText;
 
     public TextMeshProUGUI dayText;
     public TextMeshProUGUI timeText;
@@ -38,20 +37,24 @@ public class TimeAndEconomyManager : MonoBehaviour
 
         if (dailyQuestManager != null)
             dailyQuestManager.AssignQuestForDay(currentDay);
-            
+
         UpdateUI();
     }
 
     void Update()
     {
         timeOfDay += Time.deltaTime * timeScale;
-        
 
         if (timeOfDay >= 24f)
         {
-            timeOfDay = 6f; 
+            timeOfDay = 6f;
             currentDay++;
             Debug.Log($"A new day begins! It is now Day {currentDay}.");
+
+            // NEW: starvation check for ALL ponds (fish not fed today will die)
+            foreach (var pond in Object.FindObjectsByType<Pond>(FindObjectsSortMode.None))
+                pond.ProcessDailyStarvation();
+
             if (dailyQuestManager != null)
                 dailyQuestManager.AssignQuestForDay(currentDay);
         }
@@ -84,10 +87,8 @@ public class TimeAndEconomyManager : MonoBehaviour
 
             string amPm = (hours >= 12 && hours < 24) ? "PM" : "AM";
             int displayHours = hours % 12;
-            if (displayHours == 0) 
-            {
-                displayHours = 12; 
-            }
+            if (displayHours == 0)
+                displayHours = 12;
 
             timeText.text = $"{displayHours}:{minutes:00} {amPm}";
         }

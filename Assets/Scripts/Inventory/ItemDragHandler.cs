@@ -23,7 +23,6 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     public void OnBeginDrag(PointerEventData eventData)
     {
         OriginalSlot = GetComponentInParent<Slot>();
-
         if (OriginalSlot == null) return;
 
         transform.SetParent(dragLayer, true);
@@ -58,20 +57,29 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
                 if (pond != null)
                 {
-                    // THE FIX: Snap the item back to the inventory slot FIRST.
-                    // This allows the Inventory Controller to safely do the math and update your text!
+                    // Snap the item back to the inventory slot FIRST.
+                    // This allows the Inventory Controller to safely do the math and update UI safely.
                     if (OriginalSlot != null)
                     {
                         SnapToSlot(OriginalSlot);
                         OriginalSlot.currentItem = gameObject;
                     }
 
-                    // Now that it's safe in the pocket, let the Pond eat what it needs
+                    // NEW: Feeding (feeds must have FeedItem component)
+                    // If your FeedItem is on a child, switch to GetComponentInChildren<FeedItem>()
+                    if (item != null && item.GetComponent<FeedItem>() != null)
+                    {
+                        pond.TryFeed(item, OriginalSlot);
+                        return;
+                    }
+
+                    // Existing: Plant Roe
                     pond.TryPlantFish(item, OriginalSlot);
                     return;
                 }
             }
 
+            // Undroppable protection: snap back
             if (item != null && item.isUndroppable)
             {
                 if (OriginalSlot != null)
@@ -88,6 +96,7 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             return;
         }
 
+        // Dropped back into UI (or no valid drop)
         if (transform.parent == dragLayer)
         {
             if (OriginalSlot != null)

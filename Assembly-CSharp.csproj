@@ -50,6 +50,7 @@
   <ItemGroup>
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventHandler.cs" />
     <Compile Include="Assets\Scripts\DataDefinitions\FishingRodData.cs" />
+    <Compile Include="Assets\Scripts\Feeds\FeedType.cs" />
     <Compile Include="Assets\Scripts\Shop\ShopInteract.cs" />
     <Compile Include="Assets\Scripts\Inventory\InventoryController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />

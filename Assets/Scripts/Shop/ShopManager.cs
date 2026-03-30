@@ -92,15 +92,23 @@ public class ShopManager : MonoBehaviour
     {
         buyGridPanel.SetActive(true);
         buyDescriptionPanel.SetActive(true);
+
         sellGridPanel.SetActive(false);
         sellDescriptionPanel.SetActive(false);
+
+        SellDescriptionPanel sellPanel = Object.FindFirstObjectByType<SellDescriptionPanel>(FindObjectsInactive.Include);
+        if (sellPanel != null) sellPanel.gameObject.SetActive(false);
     }
 
     public void SwitchToSellMode()
     {
         buyGridPanel.SetActive(false);
         buyDescriptionPanel.SetActive(false);
+
         sellGridPanel.SetActive(true);
-        sellDescriptionPanel.SetActive(false);
+        sellDescriptionPanel.SetActive(true);
+
+        SellDescriptionPanel sellPanel = Object.FindFirstObjectByType<SellDescriptionPanel>(FindObjectsInactive.Include);
+        if (sellPanel != null) sellPanel.gameObject.SetActive(false);
     }
 }
