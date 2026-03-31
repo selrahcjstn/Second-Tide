@@ -36,7 +36,6 @@ public class FishingInput : MonoBehaviour
             heldItem = fishingManager.inventoryController.GetSelectedItem();
         }
 
-        // CLICK on pond edge: plant roe OR feed
         if (Mouse.current.leftButton.wasPressedThisFrame && isAtEdge)
         {
             Pond hitPond = waterHit.GetComponent<Pond>();
@@ -126,8 +125,6 @@ public class FishingInput : MonoBehaviour
         float x = animator.GetFloat("LastInputX");
         float y = animator.GetFloat("LastInputY");
 
-        // (rest of your existing method continues here in your repo)
-        // leaving unchanged
     }
 
     private void OnDrawGizmosSelected()

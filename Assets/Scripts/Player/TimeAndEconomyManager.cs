@@ -51,7 +51,6 @@ public class TimeAndEconomyManager : MonoBehaviour
             currentDay++;
             Debug.Log($"A new day begins! It is now Day {currentDay}.");
 
-            // NEW: starvation check for ALL ponds (fish not fed today will die)
             foreach (var pond in Object.FindObjectsByType<Pond>(FindObjectsSortMode.None))
                 pond.ProcessDailyStarvation();
 

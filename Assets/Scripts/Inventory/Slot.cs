@@ -58,8 +58,6 @@ public class Slot : MonoBehaviour, IDropHandler, IPointerClickHandler
                 return; 
             }
 
-            // (Later, if you want clicking an item in your normal bag to equip it or show its stats, 
-            // you can add that code right here!)
         }
     }
 

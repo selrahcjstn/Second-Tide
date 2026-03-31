@@ -47,7 +47,6 @@ public class FishingManager : MonoBehaviour
 
     public void TryStartFishing()
     {
-        // ENERGY CHECK: Prevent fishing if exhausted
         if (economyManager != null && economyManager.currentEnergy < energyCostPerFish)
         {
             CancelFishing("Too tired to fish!", IconType.Alert);
@@ -116,7 +115,6 @@ public class FishingManager : MonoBehaviour
         if (biteIndicator != null) biteIndicator.SetActive(false);
         FishData species = null;
 
-        // ENERGY DEDUCTION: Only happens on a successful reaction
         if (economyManager != null)
         {
             economyManager.UseEnergy(energyCostPerFish);
@@ -196,12 +194,12 @@ public class FishingManager : MonoBehaviour
                 {
                     if (f.itemPrefab != null && f.itemPrefab.GetComponent<Item>().Id == id) 
                     {
-                        return f; // Found it!
+                        return f; 
                     }
                 }
             }
         }
-        return null; // Still not found
+        return null; 
     }
 
     IEnumerator ResetAfterCatching()

@@ -410,8 +410,6 @@ public class InventoryController : MonoBehaviour
         }
     }
 
-    // Counts total amount of an itemId across all inventory slots (including hotbar slots,
-    // since allSlots contains both).
     public int CountItem(int itemId)
     {
         int total = 0;
