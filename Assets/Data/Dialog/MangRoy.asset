@@ -10,8 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 0}
-  m_Name: OldManDialog
+  m_Name: MangRoy
   m_EditorClassIdentifier: Assembly-CSharp::DialogAsset
   dialogLines:
-  - npcName: Kuromi
-    dialogText: ' Hello worldHello worldHello worldHello worldHello worldHello world'
+  - npcName: Mang Roy
+    dialogText: "Ahoy. Mang Roy\u2019s the name. I captain the boat and I know these
+      waters better than most."
+  - npcName: Mang Roy
+    dialogText: "When you\u2019re ready to travel, you tell me. Tide, wind, or worry\u2014I\u2019ll
+      handle"

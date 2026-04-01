@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Coral
+  m_EditorClassIdentifier: Assembly-CSharp::DialogAsset
+  dialogLines:
+  - npcName: Coral
+    dialogText: "Welcome to the mainland. I\u2019m Coral, and I keep the trade moving
+      around here."
+  - npcName: Coral
+    dialogText: "Sell what you\u2019ve hauled in, buy what you\u2019re missing\u2014simple
+      and fair."
