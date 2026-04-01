@@ -66,6 +66,7 @@
     <Compile Include="Assets\Scripts\Fishing\FishingManager.cs" />
     <Compile Include="Assets\Scripts\Shop\ShopItemUI.cs" />
     <Compile Include="Assets\Scripts\SaveController.cs" />
+    <Compile Include="Assets\Scripts\Npc\NPC.cs" />
     <Compile Include="Assets\Scripts\Shop\SellDescription.cs" />
     <Compile Include="Assets\Scripts\DebugFisher.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
@@ -94,6 +95,7 @@
     <Compile Include="Assets\Scripts\Fishing\PlacedFish.cs" />
     <Compile Include="Assets\Scripts\Shop\ShopFishUI.cs" />
     <Compile Include="Assets\Scripts\Fishing\PondManager.cs" />
+    <Compile Include="Assets\Scripts\Npc\DialogManager.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark04.cs" />
@@ -107,6 +109,7 @@
     <Compile Include="Assets\Scripts\Inventory\TabController.cs" />
     <Compile Include="Assets\Scripts\Inventory\InventorySaveData.cs" />
     <Compile Include="Assets\Scripts\DataDefinitions\FIshData.cs" />
+    <Compile Include="Assets\Scripts\DataDefinitions\DialogData.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
     <Compile Include="Assets\Scripts\Inventory\ItemDictionary.cs" />
@@ -120,6 +123,7 @@
     <Compile Include="Assets\Scripts\Notification\NotificationManager.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ObjectSpin.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs" />
+    <Compile Include="Assets\Scripts\Npc\PlayerInteraction.cs" />
     <Compile Include="Assets\Scripts\Inventory\ItemDragHandler.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextConsoleSimulator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TeleType.cs" />
