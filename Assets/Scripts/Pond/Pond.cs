@@ -141,6 +141,30 @@ public class Pond : MonoBehaviour
 
         int currentDay = timeManager != null ? timeManager.currentDay : 1;
 
+        if (fishList == null || fishList.Count == 0)
+        {
+            if (NotificationManager.Instance != null)
+                NotificationManager.Instance.ShowNotification("There are no fish in the pond to feed.", IconType.Cross);
+            return false;
+        }
+
+        bool needsFeeding = false;
+        foreach (var f in fishList)
+        {
+            if (f.lastFedDay < currentDay)
+            {
+                needsFeeding = true;
+                break;
+            }
+        }
+
+        if (!needsFeeding)
+        {
+            if (NotificationManager.Instance != null)
+                NotificationManager.Instance.ShowNotification("All fish are already full for today!", IconType.Cross);
+            return false;
+        }
+
         if (feedEnergyCost > 0)
         {
             if (timeManager == null || !timeManager.UseEnergy(feedEnergyCost))
@@ -150,9 +174,6 @@ public class Pond : MonoBehaviour
                 return false;
             }
         }
-
-        if (fishList == null || fishList.Count == 0)
-            return false;
 
         int capacity = feed.feedType switch
         {
@@ -175,15 +196,6 @@ public class Pond : MonoBehaviour
             }
         }
 
-        for (int i = 0; i < fishList.Count && fed < capacity; i++)
-        {
-            if (fishList[i].lastFedDay != currentDay)
-            {
-                fishList[i].lastFedDay = currentDay;
-                fed++;
-            }
-        }
-
         if (fed <= 0) return false;
 
         InventoryController inventory = Object.FindFirstObjectByType<InventoryController>();
@@ -192,10 +204,10 @@ public class Pond : MonoBehaviour
             inventory.ConsumeItemInSlot(sourceSlot, 1);
         }
 
-        int starvingLeft = GetStarvingFishCount();
-        if (starvingLeft == 0 && NotificationManager.Instance != null)
+        if (NotificationManager.Instance != null)
         {
-            NotificationManager.Instance.ShowNotification("All fish are fed for today.", IconType.Cross);
+            // Note: If you have an IconType.Check or similar success icon, use that instead of Cross here!
+            NotificationManager.Instance.ShowNotification($"Successfully fed {fed} fish!", IconType.Cross); 
         }
 
         FindFirstObjectByType<PondUIController>()?.Refresh();
@@ -274,7 +286,8 @@ public class Pond : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("Pond is completely full!");
+                if (NotificationManager.Instance != null)
+                    NotificationManager.Instance.ShowNotification("Pond is completely full!", IconType.Cross);
                 return false;
             }
         }

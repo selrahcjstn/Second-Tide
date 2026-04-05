@@ -47,39 +47,56 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
         if (droppedOutsideUI)
         {
-            Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Collider2D[] hits = Physics2D.OverlapPointAll(mouseWorldPos);
-
-            foreach (Collider2D hit in hits)
+            Camera cam = Camera.main;
+            if (cam == null)
             {
+                if (OriginalSlot != null)
+                {
+                    SnapToSlot(OriginalSlot);
+                    OriginalSlot.currentItem = gameObject;
+                }
+                return;
+            }
+
+            Vector2 dropWorldPos = cam.ScreenToWorldPoint(eventData.position);
+
+            Collider2D[] hits = Physics2D.OverlapPointAll(dropWorldPos);
+            if (hits == null || hits.Length == 0)
+                hits = Physics2D.OverlapCircleAll(dropWorldPos, 0.25f);
+
+            for (int i = 0; i < hits.Length; i++)
+            {
+                Collider2D hit = hits[i];
+                if (hit == null) continue;
+
                 Pond pond = hit.GetComponent<Pond>();
                 if (pond == null) pond = hit.GetComponentInParent<Pond>();
 
-                if (pond != null)
+                if (pond == null)
                 {
-                    // Snap the item back to the inventory slot FIRST.
-                    // This allows the Inventory Controller to safely do the math and update UI safely.
-                    if (OriginalSlot != null)
-                    {
-                        SnapToSlot(OriginalSlot);
-                        OriginalSlot.currentItem = gameObject;
-                    }
+                    PondWaterEdge edge = hit.GetComponent<PondWaterEdge>();
+                    if (edge == null) edge = hit.GetComponentInParent<PondWaterEdge>();
+                    if (edge != null) pond = edge.pond;
+                }
 
-                    // NEW: Feeding (feeds must have FeedItem component)
-                    // If your FeedItem is on a child, switch to GetComponentInChildren<FeedItem>()
-                    if (item != null && item.GetComponent<FeedItem>() != null)
-                    {
-                        pond.TryFeed(item, OriginalSlot);
-                        return;
-                    }
+                if (pond == null) continue;
 
-                    // Existing: Plant Roe
-                    pond.TryPlantFish(item, OriginalSlot);
+                if (OriginalSlot != null)
+                {
+                    SnapToSlot(OriginalSlot);
+                    OriginalSlot.currentItem = gameObject;
+                }
+
+                if (item != null && item.GetComponent<FeedItem>() != null)
+                {
+                    pond.TryFeed(item, OriginalSlot);
                     return;
                 }
+
+                pond.TryPlantFish(item, OriginalSlot);
+                return;
             }
 
-            // Undroppable protection: snap back
             if (item != null && item.isUndroppable)
             {
                 if (OriginalSlot != null)
@@ -90,13 +107,11 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
                 return;
             }
 
-            // Throw away logic
             if (OriginalSlot != null) OriginalSlot.currentItem = null;
             Destroy(gameObject);
             return;
         }
 
-        // Dropped back into UI (or no valid drop)
         if (transform.parent == dragLayer)
         {
             if (OriginalSlot != null)
