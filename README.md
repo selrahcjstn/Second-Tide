@@ -1,6 +1,6 @@
 # Second Tide
 
-A charming 2D top-down fishing game developed in Unity, featuring handcrafted pixel art and relaxing gameplay mechanics. 
+A simple 2D top-down fishing game developed in Unity, featuring handcrafted pixel art and relaxing gameplay mechanics. 
 
 ## Overview
 
@@ -35,17 +35,4 @@ Second Tide is an indie game project focused on creating an engaging fishing exp
 - **Top-Down Exploration:** Smooth 2D character movement and environmental interaction.
 - **Fishing Mechanics:** Cast your line and reel in various catches with custom game logic.
 - **Custom Pixel Art:** Completely original visual style, environments, and character animations.
-- **Modular Systems:** Cleanly structured C# scripts allowing for easy expansion of fish types, items, and environments.
-
-## Development & Setup
-
-This project is built using Unity. To explore or contribute to the project:
-
-1. Clone this repository.
-2. Open Unity Hub and click "Add project from disk".
-3. Select the cloned repository folder.
-4. Open the main scene located in `Assets/Scenes/` and hit Play!
-
----
-
-Dive into the `Assets` folder to explore the scripts and pixel art that bring Second Tide to life.
+- **Modular Systems:** Cleanly structured C# scripts allowing for easy expansion of fish types, items, and environments
