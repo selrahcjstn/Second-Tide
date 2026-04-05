@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 59cb9e12eb004b1478fecdc5ade460e1
+guid: d1ffd1a135c27274880b3afd928b7484
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4736449065902978594
-    second: ship 1_0
+      213: -6819400733565875409
+    second: Banchetto_Myster_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ship 1_0
+      name: Banchetto_Myster_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 8
-        width: 136
-        height: 59
+        x: 0
+        y: 0
+        width: 64
+        height: 48
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 226b0e5a45f3bb140800000000000000
-      internalID: 4736449065902978594
+      spriteID: f2b84ced92f9c51a0800000000000000
+      internalID: -6819400733565875409
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ship 1_0: 4736449065902978594
+      Banchetto_Myster_0: -6819400733565875409
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
