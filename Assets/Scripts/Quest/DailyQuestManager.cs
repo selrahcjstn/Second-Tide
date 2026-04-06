@@ -13,6 +13,8 @@ public class DailyQuestManager : MonoBehaviour
     [Header("Runtime (Stacking)")]
     public List<DailyQuestEntry> quests = new List<DailyQuestEntry>();
 
+    public event Action OnAllQuestsCompleted;
+
     [Serializable]
     public class DailyQuestEntry
     {
@@ -22,7 +24,7 @@ public class DailyQuestManager : MonoBehaviour
         public bool completed;
     }
 
-public void AssignQuestForDay(int dayNumber)
+    public void AssignQuestForDay(int dayNumber)
     {
         if (quests.Exists(q => q != null && q.dayAssigned == dayNumber))
             return;
@@ -38,7 +40,7 @@ public void AssignQuestForDay(int dayNumber)
         foreach (var possibleQuest in possibleDailyQuests)
         {
             bool isAlreadyActive = quests.Exists(q => q != null && !q.completed && q.data == possibleQuest);
-            
+
             if (!isAlreadyActive)
             {
                 availableQuests.Add(possibleQuest);
@@ -69,7 +71,10 @@ public void AssignQuestForDay(int dayNumber)
         {
             NotificationManager.Instance.ShowNotification($"New Quest: {picked.displayName}", IconType.Alert);
         }
+
+        CheckAllQuestsCompleted();
     }
+
     public bool TryTurnIn(QuestTarget target)
     {
         if (inventory == null || target == null)
@@ -131,6 +136,8 @@ public void AssignQuestForDay(int dayNumber)
 
             if (NotificationManager.Instance != null)
                 NotificationManager.Instance.ShowNotification($"Quest Complete! Earned {quest.data.rewardGold}G", IconType.Check);
+
+            CheckAllQuestsCompleted();
         }
         else
         {
@@ -139,5 +146,22 @@ public void AssignQuestForDay(int dayNumber)
         }
 
         return true;
+    }
+
+    private void CheckAllQuestsCompleted()
+    {
+        bool hasAny = false;
+
+        for (int i = 0; i < quests.Count; i++)
+        {
+            var q = quests[i];
+            if (q == null || q.data == null) continue;
+            hasAny = true;
+            if (!q.completed) return;
+        }
+
+        if (!hasAny) return;
+
+        OnAllQuestsCompleted?.Invoke();
     }
 }
