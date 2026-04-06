@@ -36,7 +36,7 @@ public class Slot : MonoBehaviour, IDropHandler, IPointerClickHandler
         }
     }
 
-    public void OnPointerClick(PointerEventData eventData)
+ public void OnPointerClick(PointerEventData eventData)
     {
         if (currentItem != null)
         {
@@ -48,16 +48,26 @@ public class Slot : MonoBehaviour, IDropHandler, IPointerClickHandler
 
                 if (itemData != null && itemData.category == ItemCategory.Fish)
                 {
-                    SellDescriptionPanel sellPanel = Object.FindFirstObjectByType<SellDescriptionPanel>(FindObjectsInactive.Include);
-                    if (sellPanel != null)
+                    ShopManager localShop = GetComponentInParent<ShopManager>();
+                    
+                    if (localShop != null)
                     {
-                        sellPanel.ShowItemToSell(this, itemData);
+    
+                        SellDescriptionPanel sellPanel = localShop.GetComponentInChildren<SellDescriptionPanel>(true);
+                        
+                        if (sellPanel != null)
+                        {
+                            sellPanel.ShowItemToSell(this, itemData);
+                        }
+                        else
+                        {
+                            Debug.LogWarning("Local shop found, but it is missing a SellDescriptionPanel!");
+                        }
                     }
                 }
 
                 return; 
             }
-
         }
     }
 
