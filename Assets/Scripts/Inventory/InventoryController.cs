@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class InventoryController : MonoBehaviour
 {
@@ -22,6 +23,9 @@ public class InventoryController : MonoBehaviour
 
     [Header("Hotbar Selection")]
     public int selectedHotbarIndex = 0;
+    
+    private MobileHotbarController mobileHotbarController;
+
     void Awake()
     {
         itemDictionary = Object.FindFirstObjectByType<ItemDictionary>();
@@ -32,8 +36,24 @@ public class InventoryController : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        // Get or add mobile hotbar controller
+        mobileHotbarController = GetComponent<MobileHotbarController>();
+        if (mobileHotbarController == null)
+        {
+            mobileHotbarController = gameObject.AddComponent<MobileHotbarController>();
+        }
+
+        if (startingRodID != -1 && GetInventoryItems().Count == 0)
+        {
+            AddItemToInventory(startingRodID, 0, 0, 1);
+        }
+    }
+
     void Update()
     {
+        // Keyboard controls (Desktop)
         if (Input.GetKeyDown(KeyCode.Alpha1)) SelectHotbarSlot(0);
         if (Input.GetKeyDown(KeyCode.Alpha2)) SelectHotbarSlot(1);
         if (Input.GetKeyDown(KeyCode.Alpha3)) SelectHotbarSlot(2);
@@ -348,14 +368,6 @@ public class InventoryController : MonoBehaviour
             slot.currentItem = null;
         }
         slot.UpdateSlotUI();
-    }
-
-    void Start()
-    {
-        if (startingRodID != -1 && GetInventoryItems().Count == 0)
-        {
-            AddItemToInventory(startingRodID, 0, 0, 1);
-        }
     }
 
     public void OpenShopInventory(Transform targetShopUI)
