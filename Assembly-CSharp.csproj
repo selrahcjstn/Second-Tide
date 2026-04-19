@@ -75,6 +75,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
     <Compile Include="Assets\Scripts\Shop\Exit.cs" />
+    <Compile Include="Assets\Scripts\Inventory\MenuButtonHandler.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
     <Compile Include="Assets\Scripts\Map\ScreenFader.cs" />
     <Compile Include="Assets\Scripts\DataDefinitions\DailyQuestData.cs" />
@@ -123,6 +124,7 @@
     <Compile Include="Assets\Scripts\Quest\QuestRowUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
+    <Compile Include="Assets\Scripts\Fishing\MobileFishingController.cs" />
     <Compile Include="Assets\Scripts\Pond\HatchAllInteract.cs" />
     <Compile Include="Assets\Scripts\Quest\DisableRocksWhenAllQuestsCompleted.cs" />
     <Compile Include="Assets\Scripts\Inventory\InventoryManager.cs" />
