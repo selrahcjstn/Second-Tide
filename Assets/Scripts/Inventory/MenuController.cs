@@ -13,7 +13,16 @@ public class MenuController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Tab))
         {
-            menuCanvas.SetActive(!menuCanvas.activeSelf);
+            bool opening = !menuCanvas.activeSelf;
+            menuCanvas.SetActive(opening);
+
+            if (PauseManager.Instance != null)
+            {
+                if (opening)
+                    PauseManager.Instance.Pause();
+                else
+                    PauseManager.Instance.Resume();
+            }
         }
     }
 }

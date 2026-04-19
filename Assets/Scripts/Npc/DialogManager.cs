@@ -123,7 +123,8 @@ public class DialogManager : MonoBehaviour
 
         if (dialogPanel != null) dialogPanel.SetActive(false);
         OnDialogStateChanged?.Invoke(false);
-        Time.timeScale = 1f;
+        if (PauseManager.Instance == null || !PauseManager.Instance.IsPaused)
+            Time.timeScale = 1f;
 
         if (currentNPC != null) currentNPC.OnDialogEnd();
         currentDialog = null;
