@@ -69,15 +69,18 @@ public class GameController : MonoBehaviour
             pondsData = pondList
         };
 
-        File.WriteAllText(saveLocation, JsonUtility.ToJson(data));
-        Debug.Log("Game Saved Successfully!");
+        File.WriteAllText(saveLocation, JsonUtility.ToJson(data, true)); // true = pretty print for debugging
+        Debug.Log("Game Saved Successfully to: " + saveLocation);
     }
 
     public void LoadGame()
     {
         if (File.Exists(saveLocation))
         {
-            SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation));
+            string json = File.ReadAllText(saveLocation);
+            SaveData saveData = JsonUtility.FromJson<SaveData>(json);
+
+            Debug.Log("Loading game from: " + saveLocation);
 
             if (playerTransform != null && saveData.playerPosition != Vector3.zero)
             {
@@ -128,7 +131,16 @@ public class GameController : MonoBehaviour
         }
         else
         {
-            SaveGame();
+            Debug.Log("No save file found. Starting fresh game.");
+        }
+    }
+
+    public void DeleteSaveFile()
+    {
+        if (File.Exists(saveLocation))
+        {
+            File.Delete(saveLocation);
+            Debug.Log("Save file deleted!");
         }
     }
 }

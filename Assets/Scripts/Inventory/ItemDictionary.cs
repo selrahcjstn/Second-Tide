@@ -27,8 +27,17 @@ public class ItemDictionary : MonoBehaviour
                 continue;
             }
 
-            item.Id = i;
-            dict[i] = prefabs[i];
+            // IMPORTANT: Don't reassign the ID - use the ID that's already set on the prefab!
+            // item.Id = i;  // <-- REMOVE THIS LINE
+            
+            // Only assign ID if it's 0 (uninitialized)
+            if (item.Id == 0)
+            {
+                item.Id = i;
+            }
+
+            dict[item.Id] = prefabs[i];
+            Debug.Log($"[ItemDictionary] Registered item '{prefabs[i].name}' with ID {item.Id}");
         }
 
         Debug.Log($"[ItemDictionary] Built with {dict.Count} items.");
@@ -36,11 +45,12 @@ public class ItemDictionary : MonoBehaviour
 
     public GameObject GetItemPrefab(int itemId)
     {
-        dict.TryGetValue(itemId, out GameObject prefab);
+        if (dict.TryGetValue(itemId, out GameObject prefab))
+        {
+            return prefab;
+        }
 
-        if (prefab == null)
-            Debug.LogWarning($"[ItemDictionary] ID {itemId} not found.");
-
-        return prefab;
+        Debug.LogWarning($"[ItemDictionary] ID {itemId} not found.");
+        return null;
     }
 }

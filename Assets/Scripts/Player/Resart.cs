@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.IO;
 
 public class RestartGameManager : MonoBehaviour
 {
@@ -16,79 +17,67 @@ public class RestartGameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Restart the game by reloading the current scene
+    /// Restart the game fresh (delete save)
     /// </summary>
     public void RestartGame()
     {
-        // Unpause the game first
+        // Delete the save file for fresh start
+        string saveLocation = Path.Combine(Application.persistentDataPath, "savefile.json");
+        if (File.Exists(saveLocation))
+        {
+            File.Delete(saveLocation);
+            Debug.Log("Save file deleted for fresh restart!");
+        }
+
+        // Unpause the game
         PauseManager pauseManager = PauseManager.Instance;
         if (pauseManager != null && pauseManager.IsPaused)
         {
             pauseManager.Resume();
         }
 
-        // Reset time scale to normal
+        // Reset time scale
         Time.timeScale = 1f;
 
-        // Reload the current scene
+        // Reload scene
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         
-        Debug.Log("Game restarted!");
+        Debug.Log("Game restarted fresh!");
     }
 
     /// <summary>
-    /// Restart and load from save file
+    /// Continue from save file
     /// </summary>
-    public void RestartGameFromSave()
+    public void ContinueGame()
     {
-        // Unpause the game first
+        // Unpause the game
         PauseManager pauseManager = PauseManager.Instance;
         if (pauseManager != null && pauseManager.IsPaused)
         {
             pauseManager.Resume();
         }
 
-        // Reset time scale to normal
+        // Reset time scale
         Time.timeScale = 1f;
 
-        // Reload scene (SaveController will automatically load the save file)
+        // Reload scene (will load from save automatically)
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         
-        Debug.Log("Game restarted from save!");
+        Debug.Log("Game continued from save!");
     }
 
     /// <summary>
-    /// Delete save file and start fresh
-    /// </summary>
-    public void DeleteSaveAndRestart()
-    {
-        string saveLocation = System.IO.Path.Combine(Application.persistentDataPath, "savefile.json");
-        
-        if (System.IO.File.Exists(saveLocation))
-        {
-            System.IO.File.Delete(saveLocation);
-            Debug.Log("Save file deleted!");
-        }
-
-        RestartGame();
-    }
-
-    /// <summary>
-    /// Load main menu (if you have one)
+    /// Load main menu
     /// </summary>
     public void LoadMainMenu()
     {
-        // Unpause the game first
         PauseManager pauseManager = PauseManager.Instance;
         if (pauseManager != null && pauseManager.IsPaused)
         {
             pauseManager.Resume();
         }
 
-        // Reset time scale to normal
         Time.timeScale = 1f;
-
-        // Load main menu scene (adjust scene name as needed)
         SceneManager.LoadScene("MainMenu");
         
         Debug.Log("Loading main menu...");

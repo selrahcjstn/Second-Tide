@@ -19,7 +19,6 @@ public class SaveData
 public class PondSaveData
 {
     public string pondName;
-    // CHANGED: Match the new list type!
     public List<PlantedFish> fishList;
     public int pondLevel;
 }
