@@ -118,6 +118,7 @@
     <Compile Include="Assets\Scripts\DataDefinitions\DialogData.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+    <Compile Include="Assets\Scripts\Player\Resart.cs" />
     <Compile Include="Assets\Scripts\Inventory\ItemDictionary.cs" />
     <Compile Include="Assets\Scripts\Fishing\FishingInput.cs" />
     <Compile Include="Assets\Scripts\Inventory\ItemDragSource.cs" />
