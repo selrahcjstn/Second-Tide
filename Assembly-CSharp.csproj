@@ -96,9 +96,9 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
     <Compile Include="Assets\Scripts\Fishing\PlacedFish.cs" />
+    <Compile Include="Assets\Scripts\Player\PauseManager.cs" />
     <Compile Include="Assets\Scripts\Shop\ShopFishUI.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerMovementController.cs" />
-    <Compile Include="Assets\Scripts\Player\PauseManager.cs" />
     <Compile Include="Assets\Scripts\Fishing\PondManager.cs" />
     <Compile Include="Assets\Scripts\Player\IndicatorVisuals.cs" />
     <Compile Include="Assets\Scripts\Npc\DialogManager.cs" />
